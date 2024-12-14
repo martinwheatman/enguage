@@ -16,60 +16,91 @@ public class Intention {
 	
 	private static final String       NAME = "intention";
 	private static final Audit       audit = new Audit( NAME );
-
-	public  static final String   RUN_HOOK = "run";
-	public  static final String    DO_HOOK = "perform";
-	public  static final String REPLY_HOOK = "reply";
-	public  static final String FNLLY_HOOK = "finally";
-
-	public  static final String        POS = "+"; // "ok,    ..." & "yes, ..."
-	public  static final String        NEG = "-"; // "sorry, ..." & "no,  ..."
-	public  static final String        NEU = "";
 	
-	public  static final String      THINK = "t";
-	public  static final String THEN_THINK = THINK + POS; // t+="do i need a coffee";
-	public  static final String ELSE_THINK = THINK + NEG;
+	private static final class Types {
+		public  static final String      THINK = "t";
+		public  static final String         DO = "d";
+		public  static final String        RUN = "n";
+		public  static final String      REPLY = "r";
+	}
+	private static final class Modifiers {
+		public  static final String        POS = "+"; // "ok,    ..." & "yes, ..."
+		public  static final String        NEG = "-"; // "sorry, ..." & "no,  ..."
+		public  static final String       YEAH = "y"; // "yes,   ..."
+		public  static final String        NAH = "n"; // "no,    ..."
+		public  static final String        MEH = "";
+	}
 	
-	public  static final String         DO = "d";
-	public  static final String    THEN_DO = DO    + POS;
-	public  static final String    ELSE_DO = DO    + NEG;
+	public  static final String THEN_THINK = Types.THINK + Modifiers.POS; // t+="do i need a coffee";
+	public  static final String ELSE_THINK = Types.THINK + Modifiers.NEG;
+	public  static final String  YEH_THINK = Types.THINK + Modifiers.YEAH;
+	public  static final String  NAH_THINK = Types.THINK + Modifiers.NAH;
+	
+	public  static final String    THEN_DO = Types.DO    + Modifiers.POS;
+	public  static final String    ELSE_DO = Types.DO    + Modifiers.NEG;
+	public  static final String     YEH_DO = Types.DO    + Modifiers.YEAH;
+	public  static final String     NAH_DO = Types.DO    + Modifiers.NAH;
 
-	public  static final String        RUN = "n";
-	public  static final String   THEN_RUN = RUN   + POS;
-	public  static final String   ELSE_RUN = RUN   + NEG;
+	public  static final String   THEN_RUN = Types.RUN   + Modifiers.POS;
+	public  static final String   ELSE_RUN = Types.RUN   + Modifiers.NEG;
+	public  static final String    YEH_RUN = Types.RUN   + Modifiers.YEAH;
+	public  static final String    NAH_RUN = Types.RUN   + Modifiers.NAH;
 	
-	public  static final String      REPLY = "r";
-	public  static final String THEN_REPLY = REPLY + POS; // "r+="ok, this is a positive message"
-	public  static final String ELSE_REPLY = REPLY + NEG;
+	public  static final String THEN_REPLY = Types.REPLY + Modifiers.POS; // "r+="ok, this is a positive message"
+	public  static final String ELSE_REPLY = Types.REPLY + Modifiers.NEG;
+	public  static final String  YEH_REPLY = Types.REPLY + Modifiers.YEAH;
+	public  static final String  NAH_REPLY = Types.REPLY + Modifiers.NAH;
 	
 	// 'finally' intentions are run irrespective of outcome
 	public  static final String    FINALLY = "f";
-	
-	public  static final int  N_THEN       = 0x01; // 0000 0001
-	public  static final int  N_ELSE       = 0x03; // 0000 0011
-	
-	public  static final int  N_THINK      = 0x00; // 0000 00xx
-	public  static final int  N_DO         = 0x04; // 0000 01xx
-	public  static final int  N_RUN        = 0x08; // 0000 10xx
-	public  static final int  N_REPLY      = 0x0c; // 0000 11xx
-	
-	// written types
-	public  static final int UNDEFINED     = -1;
 
-	public  static final int N_THEN_THINK  = N_THEN | N_THINK; // =   1
-	public  static final int N_ELSE_THINK  = N_ELSE | N_THINK; // =   3
-	public  static final int N_THEN_DO     = N_THEN | N_DO;    // =   4
-	public  static final int N_ELSE_DO     = N_ELSE | N_DO;    // =   7
-	public  static final int N_THEN_RUN    = N_THEN | N_RUN;   // =   9
-	public  static final int N_ELSE_RUN    = N_ELSE | N_RUN;   // =  11
-	public  static final int N_THEN_REPLY  = N_THEN | N_REPLY; // =  13
-	public  static final int N_ELSE_REPLY  = N_ELSE | N_REPLY; // =  15
+	public  static final int UNDEFINED     = 255;
+
+	public  static final int N_THINK       = 0x00; // 0000 0000 = 0
+	public  static final int N_DO          = 0x01; // 0000 0001 = 1
+	public  static final int N_RUN         = 0x02; // 0000 0010 = 2
+	public  static final int N_REPLY       = 0x03; // 0000 0011 = 3
+	public  static final int N_ALLOP       = 0x04; // 0000 0100 = 4
+	private static final int N_AUTOP       = 0x05; // 0000 0101 = 5
 	
-	public  static final int N_ALLOP       = 0x10;             // =  16
-	public  static final int N_THEN_ALLOP  = N_THEN | N_ALLOP; // =  17
-	public  static final int N_ELSE_ALLOP  = N_ELSE | N_ALLOP; // =  19
-	private static final int N_AUTOP       = 0x14;             // =  20
-	public  static final int N_FINALLY     = 0xff;             // = 255
+	// intention modifiers
+	public  static final int  N_MEH        = 0x00; // 0000 0000 = 0
+	public  static final int  N_THEN       = 0x10; // 0001 0000 = 16
+	public  static final int  N_ELSE       = 0x20; // 0010 0000 = 32
+	public  static final int  N_YEH        = 0x30; // 0011 0000 = 48
+	public  static final int  N_NAH        = 0x40; // 0100 0000 = 64
+	
+	public  static final int N_THEN_THINK  = N_THEN | N_THINK; // = 16
+	public  static final int N_ELSE_THINK  = N_ELSE | N_THINK; // = 32
+	public  static final int N_YEAH_THINK  = N_YEH  | N_THINK; // = 48
+	public  static final int N_NADA_THINK  = N_NAH  | N_THINK; // = 64
+
+	public  static final int N_THEN_DO     = N_THEN | N_DO;    // = 17
+	public  static final int N_ELSE_DO     = N_ELSE | N_DO;    // = 33
+	public  static final int N_YEAH_DO     = N_YEH  | N_DO   ; // = 49
+	public  static final int N_NADA_DO     = N_NAH  | N_DO   ; // = 65
+
+	public  static final int N_THEN_RUN    = N_THEN | N_RUN;   // = 18
+	public  static final int N_ELSE_RUN    = N_ELSE | N_RUN;   // = 34
+	public  static final int N_YEAH_RUN    = N_YEH  | N_RUN  ; // = 50
+	public  static final int N_NADA_RUN    = N_NAH  | N_RUN  ; // = 66
+	
+	public  static final int N_THEN_REPLY  = N_THEN | N_REPLY; // = 19
+	public  static final int N_ELSE_REPLY  = N_ELSE | N_REPLY; // = 35
+	public  static final int N_YEAH_REPLY  = N_YEH  | N_REPLY; // = 51
+	public  static final int N_NADA_REPLY  = N_NAH  | N_REPLY; // = 67
+		
+	public  static final int N_THEN_ALLOP  = N_THEN | N_ALLOP; // = 20
+	public  static final int N_ELSE_ALLOP  = N_ELSE | N_ALLOP; // = 36
+	public  static final int N_YEAH_ALLOP  = N_YEH  | N_ALLOP; // = 52
+	public  static final int N_NADA_ALLOP  = N_NAH  | N_ALLOP; // = 68
+//	
+//	public  static final int N_THEN_AUTOP  = N_THEN | N_AUTOP; // = 21
+//	public  static final int N_ELSE_AUTOP  = N_ELSE | N_AUTOP; // = 
+//	public  static final int N_YEAH_AUTOP  = N_YEH  | N_AUTOP; // = 
+//	public  static final int N_NADA_AUTOP  = N_NAH  | N_AUTOP; // = 
+	
+	public  static final int N_FINALLY     = 0xfe;             // = 254
 	
 	/////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////
@@ -97,26 +128,40 @@ public class Intention {
 	private static Strings soPrefix() {return conditionalFormat( soPrefix );}
 	public  static void    soPrefix( String s ) {soPrefix = s;}
 	
-	private static String  noPrefix = "not";
+	private static String  negPrefix = "not";
+	private static Strings negPrefix() {return conditionalFormat( negPrefix );}
+	public  static void    negPrefix( String s ) {negPrefix = s;}
+	
+	private static String  yesPrefix = "yes";
+	private static Strings yesPrefix() {return conditionalFormat( yesPrefix );}
+	public  static void    yesPrefix( String s ) {yesPrefix = s;}
+	
+	private static String  noPrefix = "no";
 	private static Strings noPrefix() {return conditionalFormat( noPrefix );}
 	public  static void    noPrefix( String s ) {noPrefix = s;}
 	
-	public  static final int condType( int base, boolean isThen, boolean isElse ) {
+	public  static final int condType( int base,
+			boolean isThen, boolean isElse,
+			boolean isYes, boolean isNah ) {
 		if (isThen) return base | N_THEN;
 		if (isElse) return base | N_ELSE;
+		if (isYes) return base | N_YEH;
+		if (isNah) return base | N_NAH;
 		return base;
 	}
-	public static int condTypeFromHookStr( String hook, boolean pos, boolean neg ) {
-		if (      hook.equals(    DO_HOOK))
-			return condType( N_DO,    pos, neg );
+	private static int condTypeFromHookStr(
+			String hook, boolean pos, boolean neg, boolean yeh, boolean nah )
+	{
+		if (      hook.equals(    Hook.DO_HOOK))
+			return condType( N_DO,    pos, neg, yeh, nah );
 		
-		else  if (hook.equals(   RUN_HOOK ))
-			return condType( N_RUN,   pos, neg );
+		else  if (hook.equals(   Hook.RUN_HOOK ))
+			return condType( N_RUN,   pos, neg, yeh, nah );
 		
-		else  if (hook.equals( REPLY_HOOK ))
-			return condType( N_REPLY, pos, neg );
+		else  if (hook.equals( Hook.REPLY_HOOK ))
+			return condType( N_REPLY, pos, neg, yeh, nah );
 			
-		else  if (hook.equals( FNLLY_HOOK ))
+		else  if (hook.equals( Hook.FNLLY_HOOK ))
 			return N_FINALLY;
 		
 		return UNDEFINED;
@@ -124,12 +169,18 @@ public class Intention {
 	private static String getCond( Strings sa ) {
 		if (sa.begins( soPrefix() )) {
 			sa.remove( 0, soPrefix().size()); // e.g. 'if', 'so', ','
-			return POS;
+			return Modifiers.POS;
+		} else if (sa.begins( negPrefix() )) {
+			sa.remove( 0, negPrefix().size()); // e.g.'if', 'so', ','
+			return Modifiers.NEG;
+		} else if (sa.begins( yesPrefix() )) {
+			sa.remove( 0, yesPrefix().size()); // e.g.'if', 'so', ','
+			return Modifiers.YEAH;
 		} else if (sa.begins( noPrefix() )) {
 			sa.remove( 0, noPrefix().size()); // e.g.'if', 'so', ','
-			return NEG;
+			return Modifiers.NAH;
 		}
-		return NEU;
+		return Modifiers.MEH;
 	}
 	public static int extractType(Strings sa) {
 		// Removes strings from sa!!!  E.g.:
@@ -139,15 +190,17 @@ public class Intention {
 		//   N_ELSE_REPLY + []
 		int rc = UNDEFINED;
 		String cond = getCond( sa );
-		boolean neg = cond.equals( NEG );
-		boolean pos = cond.equals( POS );
+		boolean neg = cond.equals( Modifiers.NEG );
+		boolean pos = cond.equals( Modifiers.POS );
+		boolean yes = cond.equals( Modifiers.YEAH );
+		boolean  no = cond.equals( Modifiers.NAH );
 		
 		
 		if (sa.equals( Config.propagateReplys()) ||
 			sa.equals( Config.accumulateCmds()) )
 		{
 			// don't remove these 'specials', pass on & define in config.xml
-			rc = condType( N_REPLY, pos, neg );
+			rc = condType( N_REPLY, pos, neg, yes, no );
 			
 		} else { // reply "xyz"
 			int len = sa.size();
@@ -156,14 +209,14 @@ public class Intention {
 			
 			if (Strings.isQuoted( param )) {
 				// one should be "reply", "perform", etc.
-				rc = condTypeFromHookStr( hook, pos, neg );
+				rc = condTypeFromHookStr( hook, pos, neg, yes, no );
 				if (rc != UNDEFINED) {
 					sa.remove(0); // ["perform" | "run" | "reply" | "finally" ]
 					sa.set( 0, Strings.trim( sa.get(0), '"' ));
 		}	}	}
 		
 		if (rc == UNDEFINED)
-			rc = condType( N_THINK, pos, neg );
+			rc = condType( N_THINK, pos, neg, yes, no );
 		
 		return rc;
 	}
@@ -184,18 +237,15 @@ public class Intention {
 	public  final int    type() {return type;}
 	
 	// ***********************************************
-	// **** TODO: Should use only one of these!!! ****
-	
+	// ***********************************************
 	private       String    value;
+	private       Strings   values;
 	public        String    value() {return value;}
 	public        Intention value(String v) {
 		value  = v;
 		values = new Strings( v );
 		return this;
 	}
-	
-	private       Strings   values;
-	public        Strings   values() {return values;}
 	public        Intention values(Strings vs) {
 		values = vs;
 		value  = vs.toString();
@@ -226,70 +276,208 @@ public class Intention {
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
 	 */
-	public  void andFinally( Reply r ) {SofaPerform.perform( r, values );}
+	public  void    andFinally( Reply r ) {SofaPerform.perform( r, values );}
 	
 	private boolean skip( Reply r ) {return type != N_FINALLY && r.isDone();}
 	
-	public Reply mediate( Reply r ) {
-		if (Audit.allAreOn())
-			audit.in( "mediate", typeToString( type ) +"='"+ value +"'"+(skip( r )?" >skipping<":"" ));
-		
+	private Reply tryNoOnlyMediation( Reply previous ) {
 		switch (type) {
- 			case N_THINK: r = Thought.think( values,  r.answer() ); break;
- 			case N_DO: 	  SofaPerform.perform( r, values );         break;
- 			case N_RUN:   r = Commands.run(
- 			                       format( values, r.answer(), false ).toString(),
- 			                       r.answer()
- 			              );                                        break;
- 			case N_REPLY: r.reply( values );                        break;
- 			case N_ALLOP: r = Engine.interp( this, r );             break;
- 			default:
- 				if (Response.isFelicitous( r.type() )) {
-		 			switch (type) {
-						case N_THEN_THINK: r = Thought.think( values, r.answer() ); break;
-						case N_THEN_DO:    SofaPerform.perform( r, values );        break;
-						case N_THEN_RUN:   r = Commands.run(
-								                  format( values, r.answer(), false ).toString(),
-								                  r.answer()
-								           );                                       break;
-						case N_THEN_REPLY: r.reply( values );                       break;
-						case N_THEN_ALLOP: r = Engine.interp( this, r );            break;
-			 			default: break;
-		 			}
-	 			} else { // check for is not meh! ?
-					switch (type) {
-						case N_ELSE_THINK: r = Thought.think( values, r.answer() ); break;
-						case N_ELSE_DO:	   SofaPerform.perform( r, values );        break;
-						case N_ELSE_RUN:   r = Commands.run(
-								                   format( values, r.answer(), false ).toString(),
-								                   r.answer()
-								           );                                       break;
-						case N_ELSE_REPLY: r.reply( values );                       break;
-						case N_ELSE_ALLOP: r = Engine.interp( this, r );            break;
-			 			default:                                                    break;
-		}		}	}
-
-		if (Audit.allAreOn())
-			audit.out( r );
-		return r;
+			case N_NADA_THINK:
+				if (previous.type() == Response.Type.NO)
+					previous = Thought.think( values, previous.answer() );
+				break;
+	
+			case N_NADA_DO:
+				if (previous.type() == Response.Type.NO)
+					SofaPerform.perform( previous, values );
+				break;
+	
+			case N_NADA_RUN:
+				if (previous.type() == Response.Type.NO)
+					previous = Commands.run(
+							format( values, previous.answer(), false ).toString(),
+							previous.answer()
+					);
+				break;
+	
+			case N_NADA_REPLY:
+				if (previous.type() == Response.Type.NO)
+					previous.reply( values );
+				break;
+			
+			case N_NADA_ALLOP:
+				if (previous.type() == Response.Type.NO)
+					previous = Engine.interp( this, previous );
+				break;
+	
+			default:
+				audit.FATAL("Found unknown intention type:"+ type);		
+		}
+		return previous;
 	}
+
+	private Reply infelicitousMediation( Reply previous ) {
+		switch (type) {
+			case N_ELSE_THINK:
+				if (!previous.isFelicitous())
+					previous = Thought.think( values, previous.answer() );
+				break;
+				
+			case N_ELSE_DO:
+				if (!previous.isFelicitous())
+					SofaPerform.perform( previous, values );
+				break;
+				
+			case N_ELSE_RUN:
+				if (!previous.isFelicitous())
+					previous = Commands.run(
+							format( values, previous.answer(), false ).toString(),
+							previous.answer()
+					);
+				break;
+				
+			case N_ELSE_REPLY:
+				if (!previous.isFelicitous())
+					previous.reply( values );
+				break;
+			
+			case N_ELSE_ALLOP:
+				if (!previous.isFelicitous())
+					previous = Engine.interp( this, previous );
+				break;
+			
+			default:
+ 				previous = tryNoOnlyMediation( previous );
+		}
+		return previous;
+	}
+	private Reply tryYesOnlyMediation( Reply previous ) {
+		switch (type) {
+			case N_YEAH_THINK:
+				if (previous.type() == Response.Type.YES)
+					previous = Thought.think( values, previous.answer() );
+				break;
+		
+			case N_YEAH_DO:
+				if (previous.type() == Response.Type.YES)
+					SofaPerform.perform( previous, values );
+				break;
+		
+			case N_YEAH_RUN:
+				if (previous.type() == Response.Type.YES)
+					previous = Commands.run(
+							format( values, previous.answer(), false ).toString(),
+							previous.answer()
+					);
+				break;
+		
+			case N_YEAH_REPLY:
+				if (previous.type() == Response.Type.YES)
+					previous.reply( values );
+				break;
+				
+			case N_YEAH_ALLOP:
+				if (previous.type() == Response.Type.YES)
+					previous = Engine.interp( this, previous );
+				break;
+				
+			default:
+ 				previous = infelicitousMediation( previous );
+		}
+
+		return previous;
+	}
+	private Reply conditionalMediation( Reply previous ) {
+		switch (type) {
+			case N_THEN_THINK:
+ 				if (previous.isFelicitous())
+ 					previous = Thought.think( values, previous.answer() );
+				break;
+				
+ 			case N_THEN_DO:
+ 				if (previous.isFelicitous())
+ 					SofaPerform.perform( previous, values );
+ 				break;
+			
+ 			case N_THEN_RUN:
+ 				if (previous.isFelicitous())
+	 				previous = Commands.run(
+	 						format( values, previous.answer(), false ).toString(),
+	 						previous.answer()
+	 				);
+ 				break;
+ 				
+ 			case N_THEN_REPLY:
+ 				if (previous.isFelicitous())
+ 					previous.reply( values );
+ 				break;
+ 				
+ 			case N_THEN_ALLOP:
+ 				if (previous.isFelicitous())
+	 				previous = Engine.interp( this, previous );
+ 				break;
+
+ 			default:
+ 				previous = tryYesOnlyMediation( previous );
+		}
+		return previous;
+	}
+	public Reply mediate( Reply previous ) {
+		audit.in( "mediate", typeToString( type ) +"='"+ value +"'"+(skip( previous )?" >skipping<":"" ));
+		switch (type) { // run whatever...
+ 			case N_THINK:
+ 				previous = Thought.think( values,  previous.answer() );
+ 				break;
+ 				
+ 			case N_DO:
+ 				SofaPerform.perform( previous, values );
+ 				break;
+ 				
+ 			case N_RUN:
+ 				previous = Commands.run(
+						format( values, previous.answer(), false ).toString(),
+						previous.answer()
+				);
+ 				break;
+ 				
+ 			case N_REPLY: previous.reply( values );
+ 				break;
+ 				
+ 			case N_ALLOP: previous = Engine.interp( this, previous );
+ 				break;
+ 				
+			default:
+				previous = conditionalMediation( previous );
+ 		}
+		audit.out( previous );
+		return previous;
+	}
+	
 	/* ------------------------------------------------------------------------
 	 * Printy bits
 	 */
 	public static String typeToString( int type ) {
 		switch (type) {
-			case N_REPLY      : return REPLY;
+			case N_REPLY      : return Types.REPLY;
 			case N_THEN_REPLY : return THEN_REPLY;
 			case N_ELSE_REPLY : return ELSE_REPLY;
-			case N_THINK      : return THINK;
+			case N_YEAH_REPLY : return THEN_REPLY;
+			case N_NADA_REPLY : return ELSE_REPLY;
+			case N_THINK      : return Types.THINK;
 			case N_THEN_THINK : return THEN_THINK;
 			case N_ELSE_THINK : return ELSE_THINK;
-			case N_DO         : return DO;
+			case N_YEAH_THINK : return THEN_THINK;
+			case N_NADA_THINK : return ELSE_THINK;
+			case N_DO         : return Types.DO;
 			case N_THEN_DO    : return THEN_DO;
 			case N_ELSE_DO    : return ELSE_DO;
-			case N_RUN        : return RUN;
+			case N_YEAH_DO    : return THEN_DO;
+			case N_NADA_DO    : return ELSE_DO;
+			case N_RUN        : return Types.RUN;
 			case N_THEN_RUN   : return THEN_RUN;
 			case N_ELSE_RUN   : return ELSE_RUN;
+			case N_YEAH_RUN   : return THEN_RUN;
+			case N_NADA_RUN   : return ELSE_RUN;
 			case N_ALLOP      : return Engine.NAME;
 			case N_AUTOP      : return NAME;
 			case N_FINALLY    : return FINALLY;
@@ -307,10 +495,18 @@ public class Intention {
 			case N_THEN_DO    : return "if so, perform \""+ value +"\"";
 			case N_THEN_RUN   : return "if so, run \""+ value +"\"";
 			case N_THEN_REPLY : return "if so, reply \""+ value +"\"";
+			case N_YEAH_THINK : return "if yes, "+  value;
+			case N_YEAH_DO    : return "if yes, perform \""+ value +"\"";
+			case N_YEAH_RUN   : return "if yes, run \""+ value +"\"";
+			case N_YEAH_REPLY : return "if yes, reply \""+ value +"\"";
 			case N_ELSE_THINK : return "if not, "+ value;
 			case N_ELSE_DO    : return "if not, perform \""+ value +"\"";
 			case N_ELSE_RUN   : return "if not, run \""+ value +"\"";
 			case N_ELSE_REPLY : return "if not, reply \""+ value +"\"";
+			case N_NADA_THINK : return "if no, "+ value;
+			case N_NADA_DO    : return "if no, perform \""+ value +"\"";
+			case N_NADA_RUN   : return "if no, run \""+ value +"\"";
+			case N_NADA_REPLY : return "if no, reply \""+ value +"\"";
 			case N_FINALLY    : return "finally \""+ value +"\"";
 			default : return Attribute.asString( typeToString( type ), value() );
 	}	}

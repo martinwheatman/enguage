@@ -6,6 +6,7 @@ import java.util.Locale;
 import org.enguage.repertoires.Repertoires;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Sign;
+import org.enguage.sign.interpretant.Hook;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.Response;
 import org.enguage.sign.object.sofa.Overlay;
@@ -127,7 +128,7 @@ public class Spoken {
 					Strings intentions = Strings.markedUppercaser(
 							THAT,
 							voiced.pattern().names(), 
-							i.values()
+							new Strings( i.value() )
 						);
 					i.values( intentions );
 			}	}
@@ -180,7 +181,11 @@ public class Spoken {
 		audit.out( output );
 		return output;
 	}
-	private static void doIntention( int intent, Strings intents, boolean isThen, boolean isElse ) {
+	private static void doIntention(
+			int intent, Strings intents,
+			boolean isThen, boolean isElse,
+			boolean isYes,  boolean isNo)
+	{
 		if (voiced != null) {
 			voiced = rereadVoiceFromValue();
 			
@@ -198,26 +203,30 @@ public class Spoken {
 				
 			voiced.insert(
 					new Intention(
-							Intention.condType( intent, isThen, isElse ),
+							Intention.condType( intent, isThen, isElse, isYes, isNo ),
 							intentions
 			)		);
 			saveVoicedAsValue();
 	}	}
-	private static void doFinally( Strings args, boolean isThen, boolean isElse ) {
+	private static void doFinally(
+			Strings args,
+			boolean isThen, boolean isElse, 
+			boolean isYes,  boolean isNo)
+	{
 		if (voiced != null) {
 			voiced = rereadVoiceFromValue();
 			
 			// N.B. this method is not currently exercised!!!
 			String cmd = args.get( 0 ); // don't remove it
 			int base = Intention.N_THINK;
-			if (cmd.equals( Intention.DO_HOOK ))
+			if (cmd.equals( Hook.DO_HOOK ))
 				base = Intention.N_DO;
-			else if (cmd.equals( Intention.REPLY_HOOK ))
+			else if (cmd.equals( Hook.REPLY_HOOK ))
 				base = Intention.N_REPLY;
 			
 			voiced.append( // all finals at the end :)
 					new Intention(
-							Intention.condType( base, isThen, isElse ),
+							Intention.condType( base, isThen, isElse, isYes, isNo ),
 							Pattern.toPattern( new Strings( args.toString() ))
 					)
 			);
@@ -243,6 +252,8 @@ public class Spoken {
 	
 	private static boolean isElse( String cmd ) {return cmd.equals( "else" );}
 	private static boolean isThen( String cmd ) {return cmd.equals( "then" );}
+	private static boolean isYes(  String cmd ) {return cmd.equals(  "yes" );}
+	private static boolean isNo(   String cmd ) {return cmd.equals(   "no" );}
 
 	/*
 	 * This will handle:
@@ -261,8 +272,10 @@ public class Spoken {
 		String     cmd = args.remove( 0 );
 		boolean isElse = isElse( cmd );
 		boolean isThen = isThen( cmd );
+		boolean isYes  = isYes(  cmd );
+		boolean isNo   = isNo(   cmd );
 		
-		if (isThen || isElse)
+		if (isThen || isElse || isYes || isNo)
 			cmd = args.remove( 0 );
 			
 		if (cmd.equals( "create" ))
@@ -281,28 +294,31 @@ public class Spoken {
 			rc = doList();
 			
 		else if (cmd.equals( "perform" ))
-			doIntention(  Intention.N_DO,   args, isThen, isElse );
+			doIntention(  Intention.N_DO,   args, isThen, isElse, isYes, isNo );
 			
 		else if (cmd.equals( "think" ))
-			doIntention( Intention.N_THINK, args, isThen, isElse );
+			doIntention( Intention.N_THINK, args, isThen, isElse, isYes, isNo );
 			
 		else if (cmd.equals( "imply" ))
-			doIntention( Intention.N_THINK, args, isThen, isElse );
+			doIntention( Intention.N_THINK, args, isThen, isElse, isYes, isNo );
 			
 		else if (cmd.equals( "run" ))
-			doIntention( Intention.N_RUN,   args, isThen, isElse );
+			doIntention( Intention.N_RUN,   args, isThen, isElse, isYes, isNo );
 			
 		else if (cmd.equals( "reply" ))
-			doIntention( Intention.N_REPLY, args, isThen, isElse );
+			doIntention( Intention.N_REPLY, args, isThen, isElse, isYes, isNo );
 			
-		else if (cmd.equals( "temporal"))
-			voiced.temporalIs( true );
+//		else if (cmd.equals( "temporal"))
+//			voiced.temporalIs( true );
+//			
+//		else if (cmd.equals( "spatial"))
+//			voiced.spatialIs( true );
 			
 		else if (cmd.equals( "finally" ))
-			doFinally( args, isThen, isElse );
+			doFinally( args, isThen, isElse, isYes, isNo );
 			
 		else {
-			rc = Response.notOkay();
+			rc = Response.notOkay( cmd +" is an unknown command" );
 			audit.error( "Unknown Sign.interpret() command: "+ cmd );
 		}
 		audit.out( rc );

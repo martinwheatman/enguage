@@ -45,7 +45,7 @@ public class Config {
 		else if (name.equals( "CONDFORMAT" )) Intention.conditionalFormat( new Strings( value, ':' ));
 		else if (name.equals( "CLASSPATH" )) Commands.classpath( value );
 		else if (name.equals( "CONDPOS" )) Intention.soPrefix( value );
-		else if (name.equals( "CONDNEG" )) Intention.noPrefix( value );
+		else if (name.equals( "CONDNEG" )) Intention.negPrefix( value );
 		else if (name.equals( "SUCCESS" )) Response.Type.OK.value( value );
 		else if (name.equals( "FAILURE" )) Response.Type.SOZ.value( value );
 		else if (name.equals(  "ANSWER" )) placeholder( new Strings( value ));

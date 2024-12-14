@@ -1,5 +1,5 @@
-# Unifying Speech and Computation
-
+# Machine Understanding
+## Unifying Speech and Computation
 Enguage is a _Turing Complete_ speech interpreter;
 so, you can _do_ things with words.
 
