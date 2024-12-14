@@ -17,36 +17,43 @@ public class Intention {
 	private static final String       NAME = "intention";
 	private static final Audit       audit = new Audit( NAME );
 
-	public  static final String   RUN_HOOK = "run";
-	public  static final String    DO_HOOK = "perform";
-	public  static final String REPLY_HOOK = "reply";
-	public  static final String FNLLY_HOOK = "finally";
-
 	public  static final String        POS = "+"; // "ok,    ..." & "yes, ..."
 	public  static final String        NEG = "-"; // "sorry, ..." & "no,  ..."
-	public  static final String        NEU = "";
+	public  static final String        YEH = "y"; // "yes,   ..."
+	public  static final String        NAH = "n"; // "no,    ..."
+	public  static final String        MEH = "";
 	
 	public  static final String      THINK = "t";
 	public  static final String THEN_THINK = THINK + POS; // t+="do i need a coffee";
 	public  static final String ELSE_THINK = THINK + NEG;
+	public  static final String  YEH_THINK = THINK + YEH;
+	public  static final String  NAH_THINK = THINK + NAH;
 	
 	public  static final String         DO = "d";
 	public  static final String    THEN_DO = DO    + POS;
 	public  static final String    ELSE_DO = DO    + NEG;
+	public  static final String     YEH_DO = DO    + YEH;
+	public  static final String     NAH_DO = DO    + NAH;
 
 	public  static final String        RUN = "n";
 	public  static final String   THEN_RUN = RUN   + POS;
 	public  static final String   ELSE_RUN = RUN   + NEG;
+	public  static final String    YEH_RUN = RUN   + YEH;
+	public  static final String    NAH_RUN = RUN   + NAH;
 	
 	public  static final String      REPLY = "r";
 	public  static final String THEN_REPLY = REPLY + POS; // "r+="ok, this is a positive message"
 	public  static final String ELSE_REPLY = REPLY + NEG;
+	public  static final String  YEH_REPLY = REPLY + YEH;
+	public  static final String  NAH_REPLY = REPLY + NAH;
 	
 	// 'finally' intentions are run irrespective of outcome
 	public  static final String    FINALLY = "f";
 	
 	public  static final int  N_THEN       = 0x01; // 0000 0001
 	public  static final int  N_ELSE       = 0x03; // 0000 0011
+	public  static final int  N_YEH        = 0x00; // 0000 TBD
+	public  static final int  N_NAH        = 0x00; // 0000 TBD
 	
 	public  static final int  N_THINK      = 0x00; // 0000 00xx
 	public  static final int  N_DO         = 0x04; // 0000 01xx
@@ -97,26 +104,40 @@ public class Intention {
 	private static Strings soPrefix() {return conditionalFormat( soPrefix );}
 	public  static void    soPrefix( String s ) {soPrefix = s;}
 	
-	private static String  noPrefix = "not";
+	private static String  negPrefix = "not";
+	private static Strings negPrefix() {return conditionalFormat( negPrefix );}
+	public  static void    negPrefix( String s ) {negPrefix = s;}
+	
+	private static String  yesPrefix = "yes";
+	private static Strings yesPrefix() {return conditionalFormat( yesPrefix );}
+	public  static void    yesPrefix( String s ) {yesPrefix = s;}
+	
+	private static String  noPrefix = "no";
 	private static Strings noPrefix() {return conditionalFormat( noPrefix );}
 	public  static void    noPrefix( String s ) {noPrefix = s;}
 	
-	public  static final int condType( int base, boolean isThen, boolean isElse ) {
+	public  static final int condType( int base,
+			boolean isThen, boolean isElse,
+			boolean isYes, boolean isNah ) {
 		if (isThen) return base | N_THEN;
 		if (isElse) return base | N_ELSE;
+		if (isYes) return base | N_YEH;
+		if (isNah) return base | N_NAH;
 		return base;
 	}
-	public static int condTypeFromHookStr( String hook, boolean pos, boolean neg ) {
-		if (      hook.equals(    DO_HOOK))
-			return condType( N_DO,    pos, neg );
+	private static int condTypeFromHookStr(
+			String hook, boolean pos, boolean neg, boolean yeh, boolean nah )
+	{
+		if (      hook.equals(    Hook.DO_HOOK))
+			return condType( N_DO,    pos, neg, yeh, nah );
 		
-		else  if (hook.equals(   RUN_HOOK ))
-			return condType( N_RUN,   pos, neg );
+		else  if (hook.equals(   Hook.RUN_HOOK ))
+			return condType( N_RUN,   pos, neg, yeh, nah );
 		
-		else  if (hook.equals( REPLY_HOOK ))
-			return condType( N_REPLY, pos, neg );
+		else  if (hook.equals( Hook.REPLY_HOOK ))
+			return condType( N_REPLY, pos, neg, yeh, nah );
 			
-		else  if (hook.equals( FNLLY_HOOK ))
+		else  if (hook.equals( Hook.FNLLY_HOOK ))
 			return N_FINALLY;
 		
 		return UNDEFINED;
@@ -125,11 +146,17 @@ public class Intention {
 		if (sa.begins( soPrefix() )) {
 			sa.remove( 0, soPrefix().size()); // e.g. 'if', 'so', ','
 			return POS;
+		} else if (sa.begins( negPrefix() )) {
+			sa.remove( 0, negPrefix().size()); // e.g.'if', 'so', ','
+			return NEG;
+		} else if (sa.begins( yesPrefix() )) {
+			sa.remove( 0, yesPrefix().size()); // e.g.'if', 'so', ','
+			return YEH;
 		} else if (sa.begins( noPrefix() )) {
 			sa.remove( 0, noPrefix().size()); // e.g.'if', 'so', ','
-			return NEG;
+			return NAH;
 		}
-		return NEU;
+		return MEH;
 	}
 	public static int extractType(Strings sa) {
 		// Removes strings from sa!!!  E.g.:
@@ -141,13 +168,15 @@ public class Intention {
 		String cond = getCond( sa );
 		boolean neg = cond.equals( NEG );
 		boolean pos = cond.equals( POS );
+		boolean yes = cond.equals( YEH );
+		boolean  no = cond.equals( NAH );
 		
 		
 		if (sa.equals( Config.propagateReplys()) ||
 			sa.equals( Config.accumulateCmds()) )
 		{
 			// don't remove these 'specials', pass on & define in config.xml
-			rc = condType( N_REPLY, pos, neg );
+			rc = condType( N_REPLY, pos, neg, yes, no );
 			
 		} else { // reply "xyz"
 			int len = sa.size();
@@ -156,14 +185,14 @@ public class Intention {
 			
 			if (Strings.isQuoted( param )) {
 				// one should be "reply", "perform", etc.
-				rc = condTypeFromHookStr( hook, pos, neg );
+				rc = condTypeFromHookStr( hook, pos, neg, yes, no );
 				if (rc != UNDEFINED) {
 					sa.remove(0); // ["perform" | "run" | "reply" | "finally" ]
 					sa.set( 0, Strings.trim( sa.get(0), '"' ));
 		}	}	}
 		
 		if (rc == UNDEFINED)
-			rc = condType( N_THINK, pos, neg );
+			rc = condType( N_THINK, pos, neg, yes, no );
 		
 		return rc;
 	}
@@ -226,11 +255,11 @@ public class Intention {
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
 	 */
-	public  void andFinally( Reply r ) {SofaPerform.perform( r, values );}
+	public  void    andFinally( Reply r ) {SofaPerform.perform( r, values );}
 	
 	private boolean skip( Reply r ) {return type != N_FINALLY && r.isDone();}
 	
-	public Reply mediate( Reply r ) {
+	public  Reply   mediate( Reply r ) {
 		if (Audit.allAreOn())
 			audit.in( "mediate", typeToString( type ) +"='"+ value +"'"+(skip( r )?" >skipping<":"" ));
 		
@@ -244,7 +273,7 @@ public class Intention {
  			case N_REPLY: r.reply( values );                        break;
  			case N_ALLOP: r = Engine.interp( this, r );             break;
  			default:
- 				if (Response.isFelicitous( r.type() )) {
+ 				if (r.type().felicitous()) {
 		 			switch (type) {
 						case N_THEN_THINK: r = Thought.think( values, r.answer() ); break;
 						case N_THEN_DO:    SofaPerform.perform( r, values );        break;

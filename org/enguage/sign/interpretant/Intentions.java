@@ -32,6 +32,18 @@ public class Intentions extends ArrayList<Intention> {
 		return this;
 	}
 
+	private String getSep( String sep, String line ) {
+		if (line.startsWith( Intention.IF_SEP )
+				&& (sep.equals( Intention.THEN_SEP ) ||
+					sep.equals( Intention.AND_THEN_SEP )))
+		{ // X, and, if so Y
+			sep = Intention.AND_SEP;
+		}
+		return sep;
+	}
+
+	// ------------------------------------------------------------------------
+	// Printing list in various formats...
 	public String toXml() {
 		StringBuilder intentions = new StringBuilder();
 		Audit.incr();
@@ -47,6 +59,7 @@ public class Intentions extends ArrayList<Intention> {
 		Audit.decr();
 		return intentions.toString();
 	}
+	// ------------------------------------------------------------------------
 	public String toStringIndented( boolean auditIntents ) {
 		StringBuilder sb = new StringBuilder();
 		int sz = size();
@@ -62,12 +75,9 @@ public class Intentions extends ArrayList<Intention> {
 		}
 		return sb.toString();
 	}
-	private static boolean allUpperCase( String s ) {
-		for (char ch : s.toCharArray())
-			if (Character.isLowerCase( ch ))
-				return false;
-		return true;
-	}
+	// ------------------------------------------------------------------------
+	// simple printing of list of intentions, "what does this imply"
+	// called from Spoken factory - perform().doList()
 	public Strings toSpokenList() {
 		Strings sb = new Strings();
 		if (this.isEmpty()) {
@@ -77,16 +87,11 @@ public class Intentions extends ArrayList<Intention> {
 			String sep = "";
 			for (Intention in : this) {
 				String str = in.toString();
-				if (str.startsWith( Intention.IF_SEP )
-						&& (sep.equals( Intention.THEN_SEP ) ||
-							sep.equals( Intention.AND_THEN_SEP )))
-				{ // X, and, if so Y
-					sep = Intention.AND_SEP;
-				}
+				sep = getSep( sep, str );
 				sb.append( sep );
 				// "SOMETHING" -> "that something"
 				for (String s : new Strings( str )) { // English-isms
-					if (allUpperCase( s ) && !s.equals("A")
+					if (Strings.isUpperCase( s ) && !s.equals("A")
 							&& !s.equals("I") && !s.equals(",")) // I is ok
 						sb.append( "that" );
 					sb.append( s.toLowerCase() );
@@ -97,24 +102,16 @@ public class Intentions extends ArrayList<Intention> {
 		}	}
 		return sb;
 	}
-	
-	private String getSep( String sep, String line ) {
-		if (line.startsWith( Intention.IF_SEP )
-				&& (sep.equals( Intention.THEN_SEP ) ||
-					sep.equals( Intention.AND_THEN_SEP )))
-		{ // X, and, if so Y
-			sep = Intention.AND_SEP;
-		}
-		return sep;
-	}
-	
+	// ------------------------------------------------------------------------
+	// ------------------------------------------------------------------------
+	// to implies description... "what does X imply"
+	// called from Repertoires.perform().Signs.listIntents()
 	private Strings toSpoken( String s, Attributes matches ) {
-		//Audit.log( "toString: "+ s );
 		Strings strs = new Strings();
 		if (s.equals( "..." )) // lets not put in Config.placeholder()!
 			strs.append( "whatever-it-was" );
 			
-		else if (allUpperCase( s ) && !s.equals("A")
+		else if (Strings.isUpperCase( s ) && !s.equals("A")
 				&& !s.equals("I") && !s.equals(","))
 		{ // I is ok
 			String tmp = matches.deref( s );
@@ -128,7 +125,7 @@ public class Intentions extends ArrayList<Intention> {
 
 		return strs;
 	}
-	private Strings toSpoken( Attributes matches, String str ) {
+	private Strings fromRemovedQuotes( Attributes matches, String str ) {
 		Strings strs = new Strings();
 		for (String s : new Strings( str )) {
 			if (Strings.isQuoted( s )) {
@@ -153,14 +150,14 @@ public class Intentions extends ArrayList<Intention> {
 				sep = getSep( sep, str );
 				strs.append( sep );
 				
-				strs.addAll( toSpoken( matches, str ));
+				strs.addAll( fromRemovedQuotes( matches, str ));
 				
 				sep = in.sep( line==0 );
 				line = sep.equals( Intention.ELSE_SEP ) ? 0 : ++line;
 		}	}
 		return strs;
 	}
-	
+	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
 	
 	public Reply mediate() {

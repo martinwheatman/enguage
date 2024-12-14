@@ -7,36 +7,35 @@ import org.enguage.util.strings.Strings;
 public class Response {
 
 	public enum Type {
-		DNU( "DNU"   ), // DO NOT UNDERSTAND
-		UDU( "UDU"   ), // user does not understand
-		DNK( "DNK"   ), // NOT KNOWN -- init
-		SOZ( "sorry" ), // SORRY -- -ve
-		NO(  "no"    ), // FALSE -- -ve
-		OK(  "ok"    ), // TRUE  -- +ve identical to 'yes'
-		YES( "yes"   ), // TRUE  -- +ve identical to 'yes'
-		CHS( "chs"   ); // narrative verdict - meh!
+		DNU( "DNU"   , false ), // DO NOT UNDERSTAND
+		UDU( "UDU"   , false ), // user does not understand
+		DNK( "DNK"   , false ), // NOT KNOWN -- init
+		SOZ( "sorry" , false ), // SORRY -- -ve
+		NO(  "no"    , false ), // FALSE -- -ve
+		OK(  "ok"    ,  true ), // TRUE  -- +ve identical to 'yes'
+		YES( "yes"   ,  true ), // TRUE  -- +ve identical to 'yes'
+		CHS( "chs"   ,  true ); // narrative verdict - meh!
 		
 		private Strings value;
 		public  void    value( String s ) {value = new Strings( s.toLowerCase( Locale.getDefault() ));}
 		public  Strings value() {return value;}
 		
-		private Type( String s ) {value = new Strings( s );}
-	}
+		private final boolean felicitous;
+		public  final boolean felicitous() {return felicitous;}
+		
+		private Type( String s, boolean f ) {
+			value = new Strings( s );
+			felicitous = f;
+	}	}
 	
-	public static final boolean isFelicitous( Response.Type type ) {
-		return  Response.Type.YES == type ||
-				Response.Type.OK  == type ||
-				Response.Type.CHS == type;
-	}
-
 	public static final Type typeFromStrings( Strings uttr ) {
-		     if (uttr.begins( yes()     )) return Type.YES;
-		else if (uttr.begins( okay()    )) return Type.OK;
+		     if (uttr.begins(     yes() )) return Type.YES;
+		else if (uttr.begins(    okay() )) return Type.OK;
 		else if (uttr.begins( notOkay() )) return Type.SOZ;
-		else if (uttr.begins( dnu()     )) return Type.DNU; // sorry, i don't think...
-		else if (uttr.begins( udu()     )) return Type.UDU;
-		else if (uttr.begins( no()      )) return Type.NO;
-		else if (uttr.begins( dnk()     )) return Type.DNK;
+		else if (uttr.begins(     dnu() )) return Type.DNU; // sorry, i don't think...
+		else if (uttr.begins(     udu() )) return Type.UDU;
+		else if (uttr.begins(      no() )) return Type.NO;
+		else if (uttr.begins(     dnk() )) return Type.DNK;
 		else return Type.CHS;
 	}
 

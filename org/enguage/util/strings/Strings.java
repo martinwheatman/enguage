@@ -695,12 +695,13 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		}	}
 		return false;
 	}
-	public static boolean isUpperCase( String a ) {
-		for (int i=0, sz=a.length(); i<sz; i++)
-			if (!Character.isUpperCase( a.charAt( i )) )
+	public static boolean isUpperCase( String s ) {
+		for (char ch : s.toCharArray())
+			if (Character.isLowerCase( ch ))
 				return false;
 		return true;
 	}
+
 	public boolean areLowerCase() {
 		for (String a : this )
 			if (isUpperCase( a ))
