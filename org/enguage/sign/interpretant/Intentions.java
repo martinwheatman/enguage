@@ -53,7 +53,8 @@ public class Intentions extends ArrayList<Intention> {
 			intentions.append(
 					"\n"+ indent +
 					Attribute.asString( 
-							Intention.typeToString( in.type() ), in.value()
+							Intention.typeToString( in.type() ),
+							in.value()
 			)		);
 		
 		Audit.decr();

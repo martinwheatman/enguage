@@ -128,7 +128,7 @@ public class Spoken {
 					Strings intentions = Strings.markedUppercaser(
 							THAT,
 							voiced.pattern().names(), 
-							i.values()
+							new Strings( i.value() )
 						);
 					i.values( intentions );
 			}	}

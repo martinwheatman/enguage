@@ -43,14 +43,13 @@ public class Response {
 		Strings rc = new Strings( t.value() );
 		rc.add( "," );
 		for (String str : new Strings( s.toLowerCase( Locale.getDefault() )))
-			rc. add( str );
+			rc.add( str );
 		return rc;
 	}
 	private static Strings build( Type t, Strings s ) {
 		Strings rc = new Strings( t.value() );
 		rc.add( "," );
-		for (String str : s )
-			rc. add( str );
+		rc.addAll( s );
 		return rc;
 	}
 

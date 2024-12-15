@@ -31,6 +31,11 @@ public class Reply {
 	public  Response.Type  type() {return type;}
 	public  Reply          type( Response.Type t ) {type = t; return this;}
 	
+	public boolean isFelicitous() {
+		return  type == Response.Type.YES ||
+				type == Response.Type.OK  ||
+				type == Response.Type.CHS;
+	}
 	/* ------------------------------------------------------------------------
 	 * Say list
 	 */

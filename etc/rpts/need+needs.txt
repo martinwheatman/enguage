@@ -220,11 +220,8 @@ On "how many PHRASE-THIS does SUBJECT need":
 #########################################
 
 On "i need PHRASE-THIS":
-	set subject to i;
-	THIS exists in SUBJECT needs list;
-	if so, reply "yes, i know"; ## need on yes
-	if not, add THIS to SUBJECT needs list;
-	if not, append THIS onto SUBJECT needs list;
+	i needs THIS;
+	if yes, reply "yes, i know";
 	reply ok, you need ... .
 
 On "i need AND-LIST-THESE": #a cup of coffee and some biscuits

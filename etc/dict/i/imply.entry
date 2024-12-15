@@ -38,11 +38,8 @@ On "what does PHRASE-UTTERANCE imply":
 #] forget this.
 #] what does this imply.
 
-#] what does i need coffee imply: so, set subject to i;
-#]              then, coffee exists in subject needs list;
-#]              and, if so , reply yes, i know;
-#]              otherwise, if not , add coffee to subject needs list;
-#]              and, if not , append coffee onto subject needs list;
+#] what does i need coffee imply: so, i needs coffee;
+#]              and, if yes , reply yes, i know;
 #]              and then, reply ok , you need whatever-it-was.
 
 #] what does what do i need imply:
