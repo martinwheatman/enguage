@@ -15,3 +15,19 @@
         I have eaten 2 packets of crisps.
         What have I eaten today.
 </pre>
+
+- [Programming](doc/programming.md)
+- [Examples](doc/examples.md)
+- [MySql Example](doc/mySql.md)
+
+## Consumers of Enguage
+
+- [Android](doc/android.md)
+- [docker Webserver](doc/container.md)
+- [Running the plain jarfile](doc/jarfile.md)
+- [Web Server](doc/httpd.md)
+- [Shar](doc/shar.md)
+- SNAP (WIP)
+- [flatpak](doc/flatpak.md)
+- [Java Swing](doc/swing.md)
+

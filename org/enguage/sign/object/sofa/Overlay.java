@@ -285,17 +285,16 @@ public class Overlay {
 	//          - if not found, or if the file has been deleted, the (non-existing) write filename is returned
 	//          - if rename found (e.g. old^new), change return the old NAME.
 	public static String fname( String vfname, int modeChs ) {
-		//
-		// one-off hack! To help remove the _user and _host 3rd-Party virt. users.
+		// real symbolic links aren't available in CIFS/JavaFS
+		// one-off hack! To help remove _user and _host as 3rd-Party virt. users.
 		if (vfname.equals ( "me" ))
 			vfname = "i";
-		else if (vfname.startsWith( "me/" )) {
+		else if (vfname.startsWith( "me/" ))
 			vfname = "i/" + vfname.substring( 3 );
-		} else if (vfname.equals ( "my" )) 
+		else if (vfname.equals ( "my" )) 
 			vfname = "i";
-		else if (vfname.startsWith( "my/" )) {
+		else if (vfname.startsWith( "my/" ))
 			vfname = "i/" + vfname.substring( 3 );
-		}
 		//
 		//
 		if (attached() && overlay.isOverlaid( vfname ))

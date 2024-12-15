@@ -4,10 +4,10 @@ import org.enguage.Enguage;
 
 public class Interpreter implements Runnable {
 
-    private MainActivity context;
-    private String utterance;
+    private final MainActivity context;
+    private final String utterance;
 
-    private Callback callback;
+    private final Callback callback;
 
     public Interpreter(MainActivity m, String u, Callback cb) {
         context = m;
@@ -15,10 +15,13 @@ public class Interpreter implements Runnable {
         callback = cb;
     }
 
-    public void run() {
-        String location = context.getExternalFilesDir( null ).getPath();
-        Enguage interpreter = new Enguage( location );
-        String reply = interpreter.mediateDefaultDebug( utterance );
-        callback.callback( reply );
-    }
-}
+	public void run() {
+		String location = Enguage.RW_SPACE;
+		try {
+			location = Objects.requireNonNull(context.getExternalFilesDir(null)).getPath();
+		} catch (NullPointerException ignore) {}
+		
+		callback.callback(
+			new Enguage( location ).mediateDefaultDebug( utterance )
+		);
+}	}
