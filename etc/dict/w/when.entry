@@ -37,13 +37,14 @@ On "when did PHRASE-THIS_PERSON die":
 #]			Sorry, Tom Cruise is not dead.
 
 #]	what does when was she born imply:
-#]		so, when was this person born.
+#]		so, this implies,
+#]			when was this person born.
 
 #]	what does when was Queen Elizabeth the second born imply:
-#] 		so, get the Queen Elizabeth the second page from wikipedia; 
-#] 		and, if not, reply sorry, I don't know Queen Elizabeth 
-#]		the second;
-#] 		otherwise, retrieve the born date from the cached page; 
-#] 		and, if not, reply say so;
-#] 		otherwise, reply ok, Queen Elizabeth the second 
-#]		was born on whatever-it-was.
+#] 		so, this implies,
+#]			get the Queen Elizabeth the second page from wikipedia; 
+#] 			and, if not, reply sorry, I don't know Queen Elizabeth the second;
+#] 			otherwise, retrieve the born date from the cached page; 
+#] 			and, if not, reply say so;
+#] 			otherwise, reply ok, Queen Elizabeth the second 
+#]			was born on whatever-it-was.

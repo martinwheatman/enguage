@@ -3,7 +3,7 @@
 ## Dualism
 To reconcile his Rational method with his Catholic faith, Rene Decartes
 (who coined the rationalist phrase, "I think therefore I am")
-proposed two fundamintal substances:
+proposed two fundamental substances:
 the **physical** and the **spiritual**.
 
 This can be seen in the **dyadic** Semiologie of Ferdinand de Saussure,
@@ -12,7 +12,7 @@ is described as a physical **Signifier** (a sound packet or written word),
 and mental **Signified** object. 
 So the image of a horse is invoked by the use of the word "horse".
 
-This, in turn has influenced 20th century thought through Saussure's Strucuralism.
+This, in turn has influenced 20th century thought through Saussure's Structuralism.
 This can be seen, for example, in the design of computer in memory:
 * a name, a physical location in memory, is the address of
 * a byte of data, an ephemeral value, which relates to some external concept.

@@ -43,7 +43,7 @@ public class Enguage {
 	public  Enguage( String root ) {
 		Audit.suspend();
 		Fs.root( root );
-		Concept.addNames( Concept.list());
+		Concept.addNames( Concept.list() );
 		Config.load( "config.xml" );
 		Audit.resume();
 		// we should be attached here =b

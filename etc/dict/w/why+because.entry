@@ -46,6 +46,14 @@ On "why should we PHRASE-ACTION":
 	set cause to ...;
 	reply "because EXT-CAUSE".
 
+On "why should you PHRASE-ACTION":
+	should you ACTION;
+	if not, say so;
+	get the cause of you should ACTION from i causal list;
+	if not, reply "i don't know";
+	set cause to ...;
+	reply "because EXT-CAUSE".
+
 On "do SAID-EFFECT because SAID-CAUSE":
 	does EFFECT exist in i causal list;
 	if not, reply "sorry, it is not the case that EXT-EFFECT";
