@@ -133,7 +133,7 @@ public final class Engine {
 			r.answer( cmds.toString() );
 		
 		} else if (cmd.equals( "echo" )) {
-			r.format( cmds.toString() );
+			r.format( cmds );
 		
 		} else if (cmd.equals( IGNORE_STR )) {
 			Repertoires.signs().ignore( cmds );
@@ -166,7 +166,7 @@ public final class Engine {
 				Reply.say( Variable.deref( new Strings( cmds )));
 			
 		} else
-			r.format( Response.dnu() +":"+ cmd +" "+ cmds );
+			r.format( Response.dnu( cmd +" "+ cmds ));
 		
 		return r;
 }	}

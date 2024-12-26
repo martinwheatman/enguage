@@ -95,7 +95,7 @@ public class Config {
 		return audit.out( rc );
 	}
 
-	private static String  repeatFormat = "i said, ... .";
+	private static String  repeatFormat = "i said, ... ";
 	public  static void    repeatFormat( String s ) {repeatFormat = s.toLowerCase( Locale.getDefault() );}
 	public  static String  repeatFormat() {return repeatFormat;}
 

@@ -1,5 +1,6 @@
 package org.enguage.util.http;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ListIterator;
 
 import org.enguage.repertoires.Repertoires;
@@ -15,11 +16,14 @@ import org.enguage.util.strings.Strings;
 import org.enguage.util.token.TokenStream;
 
 public class InfoBox {
+	
+	private InfoBox() {} // 'static' class
+	
 	public  static final int      ID = 113445711;
 	private static final String NAME = "Infobox";
 	private static final Audit audit = new Audit( NAME );
 
-	private static String INFO_BOX_CONCEPT = "InfoBoxGen";
+	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
 	
 	private static String wsrc = "";
 	public  static String wikiSource() {return wsrc;}
@@ -44,8 +48,7 @@ public class InfoBox {
 	private static String decodeTopic( String fname ) {
 		String[] source = fname.split( "\\." );
 		String[]   path = source[ source.length - 2 ].split( "/" );
-		String    topic = path[ path.length - 1 ].replace( "_", " " );
-		return topic;
+		return  path[ path.length - 1 ].replace( "_", " " );
 	}
 	private static Attributes listHeaderAttributes( String name, Attributes attrs ) {
 		Attributes rc = new Attributes();
@@ -61,11 +64,7 @@ public class InfoBox {
 		}
 		return rc;
 	}
-	private static Strings retrieveValue( Strings name, Attributes attrs ) {
-		Strings rc = null;
-		// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
-		// attrs => [name="value", name1="value1", ... ]
-		
+	private static String getType( Strings name ) {
 		String  type = name.get( name.size()-1 ); // [value|date|name|address]
 		if (type.equals( "date") ||
 			type.equals("place") ||
@@ -75,6 +74,14 @@ public class InfoBox {
 			type = name.remove( name.size()-1 );
 		else
 			type = "name";
+		return type;
+	}
+	private static Strings retrieveValue( Strings name, Attributes attrs ) {
+		Strings rc = null;
+		// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
+		// attrs => [name="value", name1="value1", ... ]
+
+		String type = getType( name );
 		
 		// Obtain the named value - split into sub-values
 		String value = attrs.match( name );
@@ -82,7 +89,6 @@ public class InfoBox {
 			rc = Response.notOkay( topic() +" does not have a '"+ name +"' attribute" );
 		
 		else {
-			//Audit.log( "Value is >"+ value +"<" );
 			Strings  subvals = new Strings( value.split( ";" ));
 			
 			rc = new Strings( "sorry, I don't know" );
@@ -108,8 +114,8 @@ public class InfoBox {
 	}
 	private static String removeJunkBeforeColon( String name ) {
 		String tmp = "";
-		try {
-			TokenStream ts = new TokenStream( name.getBytes("UTF-8") );
+		try (TokenStream ts = new TokenStream( name.getBytes(StandardCharsets.UTF_8) ))
+		{
 			while (ts.hasNext()) {
 				String str = ts.getString(); 
 				if (str.equals( ";" ))
@@ -117,9 +123,7 @@ public class InfoBox {
 				else
 					tmp += (tmp.equals("") ? "" :" ") + str;
 			}
-			//Audit.log( "tmp is "+ tmp );
-			ts.close();
-		} catch (Exception x ) {
+		} catch (Exception x) {
 			Audit.log( "ex:"+ x );
 		}
 		return tmp;
@@ -237,7 +241,6 @@ public class InfoBox {
 			
 		} else if (cmd.equals( "header" )) {
 
-			rc = new Strings();
 			String param = args.remove( 0 ); // "value"
 			param = args.remove( 0 );        // ATTR
 			

@@ -14,7 +14,6 @@ import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.sign.symbol.where.Where;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.http.InfoBox;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
 import org.enguage.util.sys.Fs;
@@ -67,36 +66,14 @@ public class Enguage {
 
 		// once processed, keep a copy
 		Utterance.previous( utterance );
-
-		completeTransaction( r.sayThis() );
-		
-		// auto-unload here - autoloading() in Repertoire.interpret() 
-		// asymmetry: load as we go; tidy-up once finished
+		//asymmetry: loaded as we've gone; tidy-up once here
 		Autoload.unloadAged();
-
-		reply = Reply.say().appendAll( r.sayThis() );
-		Reply.say( null );
 		Overlay.detach();
-			
-		// According to Wikipedia, ...  (set in config.xml)
-		// If we've picked up a source, attribute it!
-		reply = InfoBox.attributeSource( reply );
-
 		
-		// final outgoing - swap pronoun direction!
-		// remove my/your from colloquia.txt + use this code...
-		// holding hands falls over, so turn debug on ;-)
-//		Strings tmp = new Strings();
-//		for (String str : reply ) {
-//			for (String s : new Strings(str )) {
-//				if (s.equals( "my" ))
-//					tmp.append( "your" );
-//				else if (s.equals( "your" ))
-//					tmp.append( "my" );
-//				else
-//					tmp.append( s );
-//		}	}
-//		reply = tmp;
+		// both these need to be called... :-/
+		completeTransaction( r.toStrings() );
+		reply = Reply.say().appendAll( r.toStrings() );
+		Reply.say( null );
 		
 		audit.out();
 		return reply;

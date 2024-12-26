@@ -4,6 +4,7 @@ import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.Response;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.attr.Context;
+import org.enguage.util.http.InfoBox;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
 
@@ -61,12 +62,29 @@ public class Reply {
 	 */
 	private Strings format = new Strings();
 
-	public  String  format() {return format.toString();}
-	public  Reply   format( String  f ) {return format( new Strings( f ));}
+	public  Strings format() {
+		if (format.isEmpty())
+			format = answer().isEmpty() ?
+					Response.dnu() : new Strings( answer() ); 
+			
+		// if required put in answer (verbatim!)
+		else if (format.contains( Strings.ELLIPSIS ))
+			format.replace( Strings.ellipsis, answer() );
+		
+		else if (format.contains( Config.placeholder() ))
+			format.replace( Config.placeholder(), answer() );
+		
+		// According to Wikipedia, ...  (set in config.xml)
+		// If we've picked up a source, attribute it!
+		format = InfoBox.attributeSource( format );
+		
+		return format;
+	}
 	public  Reply   format( Strings f ) {
 		format = Context.deref( f );
 		return this;
 	}
+	// ------------------------------------------------------
 	
 	private static  boolean verbatim = false; // set to true in handleDNU()
 	private static  boolean isVerbatim() {return verbatim;}
@@ -102,31 +120,20 @@ public class Reply {
 	/* ------------------------------------------------------------------------
 	 * To strings....
 	 */
-	private Strings replyToStrings() {
-		if (format.isEmpty())
-			format = answer().isEmpty() ? Response.dnu() : new Strings( answer() ); 
-			
-		else if (format.contains( Strings.ELLIPSIS )) // if required put in answer (verbatim!)
-			format.replace( Strings.ellipsis, answer() );
+	public Strings toStrings() {
+
+		Strings reply = Utterance.externalise( format(), isVerbatim() );
 		
-		else if (format.contains( Config.placeholder() ))
-			format.replace( Config.placeholder(), answer() );
-		
-		return  Utterance.externalise( format, isVerbatim() );
-	}
-	public Strings sayThis() {
-		Strings reply = replyToStrings();
 		if (Utterance.understoodIs( type() != Response.Type.DNU )) {
 			// used in disambiguation ordering :/
 			if (!repeated())
-				previous( reply ); // never used
+				previous( reply );
 			
 		} else
 			toDnu( Utterance.previous() );
 		
 		return reply;
 	}
-	public String toString() {return replyToStrings().toString();}
 	
 	/* ------------------------------------------------------------------------
 	 *  Intention
@@ -134,7 +141,7 @@ public class Reply {
 	public Reply reply( Strings values ) {
 		// Accumulate reply - currently "say this"
 		if (values.equals( Config.accumulateCmds() )) // say so -- possibly need new intention type?
-			Reply.say( sayThis());
+			Reply.say( toStrings() );
 		
 		// propagate reply and return - currently "say so"
 		else if (values.equals( Config.propagateReplys() ))

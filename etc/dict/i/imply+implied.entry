@@ -14,6 +14,8 @@ On "what does PHRASE-UTTERANCE imply":
 	perform "repertoire show intents UTTERANCE";
 	reply "so, this implies, ...".
 
+On "what is implied by PHRASE-THIS", what does THIS imply.
+
 #]	i can say i need something:
 #]			ok, you can say i need something.
 #]	where that something is a phrase:
@@ -48,3 +50,10 @@ On "what does PHRASE-UTTERANCE imply":
 #]				and , if not , reply you don't need anything;
 #]				otherwise , reply you need whatever-it-was.
 
+#] how old is Barack Obama :
+#]		According to wikipedia ,
+#]		Barack Obama was born on August 4 , 1961 ( age 63 ).
+
+#] what is implied by how old is Barack Obama:
+#]		so , this implies , when did Barack Obama die ; 
+#]		and , if not , when was Barack Obama born.

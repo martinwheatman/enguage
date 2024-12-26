@@ -49,7 +49,14 @@ public class Commands {
 	 	 * No room for other response types
 	 	 */
 	 	r.type( rc == 0 ? Response.Type.OK : Response.Type.SOZ );
-	 	r.format( rc == 0 ? "ok, ..." : "sorry, ..." );
+	 	r.format(
+ 			new Strings(
+	 			(rc == 0 ?
+	 					Response.Type.OK.value() :
+	 					Response.Type.SOZ.value())
+	 			+", ..."
+ 			)
+	 	);
 		
 		//audit.out( "run result: "+ r )
 	 	return r;
