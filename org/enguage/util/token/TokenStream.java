@@ -123,7 +123,8 @@ public class TokenStream implements AutoCloseable {
 	private boolean    wasEquals = false;
 	
 	private Token getToken() {
-		int row = 0, col = 0;
+		int rowN = 0;
+		int colN = 0;
 		String wsp;
 		StringBuilder wspbuf = new StringBuilder();
 		StringBuilder strbuf = new StringBuilder();
@@ -137,10 +138,10 @@ public class TokenStream implements AutoCloseable {
 			while (-1 != (ch = getChar())) 
 				if (Character.isWhitespace( ch )) {
 					if (ch=='\n') {
-						row++;
-						col = 0;
+						rowN++;
+						colN = 0;
 					} else
-						col++;
+						colN++;
 					wspbuf.append( (char)ch );
 				} else {
 					strbuf.append( (char)ch ); // 1st non-whitespace
@@ -178,14 +179,15 @@ public class TokenStream implements AutoCloseable {
 						strbuf.append( (char)ch );
 					} else {
 						strbuf.append( (char)ch );
-						{	/* a bug in wikipedia places a double quote at
-							 * the end of the mobile 'search' input widget.
-							 * e.g.:  <input .... name="value"">
-							 */
-							ch = getChar();
-							if ('"' != ch )
-								readAhead( ch );
-						}
+						
+						/* a bug in wikipedia places a double quote at
+						 * the end of the mobile 'search' input widget.
+						 * e.g.:  <input .... name="value"">
+						 */
+						ch = getChar();
+						if ('"' != ch )
+							readAhead( ch );
+						
 						break;
 					}
 			
@@ -204,13 +206,13 @@ public class TokenStream implements AutoCloseable {
 					}
 			}
 			
-		} catch(IOException ignore) {
+		} catch (IOException ignore) {
 			wsp = "";
 			audit.error( "doPrefix(): error reading chars" );
 		}
 		String str = strbuf.toString();
-		col += str.length();
-		return new Token( wsp, str, row, col, gotch );
+		colN += str.length();
+		return new Token( wsp, str, rowN, colN, gotch );
 	}
 	
 	// *** Location
@@ -387,12 +389,12 @@ public class TokenStream implements AutoCloseable {
 				
 				Audit.log( s +": counted = "+ size );
 				
-			} catch (Exception ex) {}
+			} catch (Exception ex) {/* ignore */}
 			
 			try (TokenStream ts = new TokenStream( s.getBytes( "UTF-8" ))) {
 				ts.skipToken( size - 1 );
 				int ch = ts.getChar();
 				Audit.log( "last char = "+ ch + " >" + ((char)ch) +"< (skipped: "+ (size-1) +")");
-			} catch (Exception ex) {}
+			} catch (Exception ex) {/* ignore */}
 		}
 }	}

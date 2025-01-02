@@ -381,7 +381,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	}
 	public Strings remove( int i, int n ) {
 		Strings strs = new Strings();
-		for (int j=0; j<n; j++ ) 
+		while (n-- > 0)
 			strs.add( remove( i ));
 		return strs;
 	}

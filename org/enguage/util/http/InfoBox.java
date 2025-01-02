@@ -143,8 +143,6 @@ public class InfoBox {
 		
 		if (cmd.equals( "group" )) {
 
-			//Audit.log( "IN GROUP: ["+ args.toString( Strings.DQCSV) +"]" );
-			
 			boolean checkMe = false;
 			String group = args.remove(0);
 			String attrName = args.remove(0);
@@ -156,10 +154,7 @@ public class InfoBox {
 					checkMe = attr.value().equalsIgnoreCase(group);
 				else if (checkMe && attr.name().contains( attrName ))
 					rc = new Strings( attr.value());
-
-				//Audit.log( "name="+ attr.name() +", value="+ attr.value());
 			}
-			
 			
 		} else if (cmd.equals( "list" )) {
 			String option = args.remove( 0 ); // "values" or "header"
@@ -213,36 +208,10 @@ public class InfoBox {
 			rc = retrieveValue( name, attrs );
 			
 			
-		} else if (cmd.equals( "exists" )) {
-			
-			Audit.log( "args: ["+ args.toString( Strings.DQCSV ) +"]" );
-			if (args.size() != 2 ) 
-				rc = Response.notOkay( "exists method needs two parameters, got: "+ args );
-			else {
-				Strings name  = new Strings( args.get( 0 ));
-				Strings value = new Strings( args.get( 1 ));
-				
-				rc = retrieveValue( name, attrs );
-				
-				rc.prepend( "is" );
-				rc.prepend( "value" );
-				for (String s : name )
-					rc.add( 0, s );
-				rc.prepend( "the" );
-				for (String s : InfoBox.attributing())
-					rc.add( 0, s.equals( "X" ) ? InfoBox.wikiSource() : s );
-
-				rc.prepend( "," );
-				if (rc.equals( value ))
-					rc.prepend( "Yes" );
-				else
-					rc.prepend( "Sorry" ); // No isn't negative enough?
-			}
-			
 		} else if (cmd.equals( "header" )) {
 
-			String param = args.remove( 0 ); // "value"
-			param = args.remove( 0 );        // ATTR
+			               args.remove( 0 ); // "value"
+			String param = args.remove( 0 );        // ATTR
 			
 			Attributes headerAttrs = listHeaderAttributes( param, attrs );
 			if (headerAttrs.size() == 1)
@@ -265,17 +234,15 @@ public class InfoBox {
 	}
 	// this is only called directly from Enguage.java - on replying to the user
 	public static Strings attributeSource( Strings reply ) {
-		// TODO: de-hardcode these prefixes
 		if (!wikiSource().equals( "" ) ) {
 			// only attribute successful replies...
-			if (!(reply.get(0).equalsIgnoreCase( "sorry" ) &&
-			      reply.get(1).equals( "," )))
+			if (!(reply.begins( Response.Type.SOZ.value() ) &&
+			      reply.get( Response.Type.SOZ.value().size() ).equals( "," )))
 			{
-				if (reply.get(0).equalsIgnoreCase( "ok" ) &&
-					reply.get(1).equals( "," ))
+				if (reply.begins( Response.Type.OK.value() ) &&
+					reply.get( Response.Type.OK.value().size() ).equals( "," ))
 				{
-					reply.remove(0);
-					reply.remove(0);
+					reply.remove( 0, 1 + Response.Type.OK.value().size() );
 				}
 				
 				for (String s : attributing)

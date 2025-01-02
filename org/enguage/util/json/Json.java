@@ -15,7 +15,7 @@ public class Json {
 	public Json() {}
 	public Json( String json ){
 		try {
-			load( json.getBytes( Token.byteEncoding ));
+			load( json.getBytes( Token.BYTE_ENCODING ));
 		} catch( UnsupportedEncodingException x ) {
 			// object will be 'empty' only if UTF-8 is deprecated!
 	}	}

@@ -2,7 +2,7 @@ package org.enguage.util.token;
 
 public class Token {
 	
-	public  static final String byteEncoding = "UTF-8";
+	public  static final String BYTE_ENCODING = "UTF-8";
 			
 	private final String string;
 	private final String  space;

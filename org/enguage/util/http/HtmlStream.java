@@ -39,7 +39,7 @@ public class HtmlStream {
 			if (ts.getString().equalsIgnoreCase(  "<" )) {
 				html.name( ts.getString() );
 				if (html.name().equals("/")) {
-					html.type( Html.Type.end );
+					html.type( Html.Type.END );
 					html.name( ts.getString() );
 					ts.expectLiteral( ">" );
 				} else {
@@ -50,7 +50,7 @@ public class HtmlStream {
 					}
 					String word = ts.getString();
 					if (word.equals( "/" )) {
-						html.type( Type.standalone );
+						html.type( Type.STANDALONE );
 						ts.getString();
 					}
 				}
@@ -73,8 +73,8 @@ public class HtmlStream {
 	public static void main( String [] args) {
 		String fname = "table.html";
 		Audit.on();
-		String table = "junk in here<table class='infobox'><tbody>"
-				+ "<tr><th colspan='2'>Elizabeth ii</th></tr>"
+		String table = "junk in here<table class=\"infobox\"><tbody>"
+				+ "<tr><th colspan=\"2\">Elizabeth ii</th></tr>"
 				+ "<tr><th>Born</th><td>Princess Elizabeth of York<br/>21 April, 1926<br/>Mayfair, London</td>"
 				+ "</tbody></table>";
 		Fs.stringToFile( fname, table );

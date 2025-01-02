@@ -1,4 +1,4 @@
-On "retrieve the PHRASE-VALUE from the cached page",
+On "retrieve the PHRASE-VALUE from this page",
 	retrieve the VALUE from CACHED_PAGE.
 
 On "retrieve the PHRASE-VALUE from CACHED_PAGE":
@@ -6,13 +6,7 @@ On "retrieve the PHRASE-VALUE from CACHED_PAGE":
 	if not, say so;
 	reply "ok, the VALUE is ...".
 
-## Query
-## On "retrieve the attribute ATTRIBUTE PHRASE-VALUE":
-##	perform "infobox exists ATTRIBUTE VALUE CACHED_PAGE";
-##	if not, say so;
-##	reply "ok, ...".
-
-On "retrieve the header list PHRASE-ATTR from the cached page",
+On "retrieve the header list PHRASE-ATTR from this page",
 	retrieve the header list ATTR from CACHED_PAGE.
 	
 On "retrieve the header list PHRASE-ATTR from CACHED_PAGE",
@@ -21,12 +15,10 @@ On "retrieve the header list PHRASE-ATTR from CACHED_PAGE",
 On "retrieve the header value PHRASE-ATTR from CACHED_PAGE",
 	perform "infobox header value ATTR CACHED_PAGE".
 
-On "retrieve the PHRASE-ATTRIBUTE from the PHRASE-GROUP group on the cached page":
+On "retrieve the PHRASE-ATTRIBUTE from the PHRASE-GROUP group on this page":
 	perform "infobox group GROUP ATTRIBUTE CACHED_PAGE";
 	if so, reply "ok, ...";
 	reply "sorry not done".
-	
-
 
 # currently used on...
 On "retrieve the attribute values":

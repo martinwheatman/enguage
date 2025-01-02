@@ -19,19 +19,30 @@ public class HtmlTable {
 	private Attributes attributes = new Attributes();
 	public  Attributes attributes() {return attributes;}
 	
+	private static Html consumeHtml( HtmlStream hs, Html html ) {
+		int n = 1;
+		while (n>0) {
+			html = hs.getHtml(); // this consumes text :)
+			if (html.type() == Html.Type.END)
+				n--;
+			else if (html.type() == Html.Type.BEGIN)
+				n++;
+		}
+		return html;
+	}
+	
 	private static String doCell( HtmlStream hs, String type ) {
 		// "<td>Princess Elizabeth<br/>21 April, 1926<br/>Mayfair, London</td>
 		//		=> ["Princess Elizabeth", "", ""]
 		Strings s = hs.getText();
-		//audit.in( "doCell", "Cell content starts: "+ s );
+		boolean skipping = false;
 		Html html = hs.getHtml();
-		//audit.debug( "html="+ html.toString() );
 		while ( !html.isEmpty() &&
 				!(html.name().equalsIgnoreCase( type ) &&
-				html.type()==Html.Type.end))
+				html.type()==Html.Type.END))
 		{
-			// don't put the html tag into the text
-			// s.append( html.toString());
+			// don't put the HTML tag into the text
+			// s.append( html.toString())
 			// however, ...
 			
 			// deal with tables within <td/> - collapsible boxes
@@ -42,38 +53,29 @@ public class HtmlTable {
 				s.append( ";" );
 
 			// Consume non-displayable text
-			if (html.attributes().contains( "style", "display:none" )) {
-				int n = 1;
-				while (n>0) {
-					html = hs.getHtml(); // this consumes text :)
-					if (html.type() == Html.Type.end)
-						n--;
-					else if (html.type() == Html.Type.begin)
-						n++;
-			}	}
-			
-			
-//			if (html.name().equals( "sup" )) {
-//				html = hs.getHtml();
-//				while (!html.name().equals("sup") && html.type() != Html.Type.end)
-//					html = hs.getHtml();
-//			}
+			if (html.attributes().contains( "style", "display:none" ))
+				html = consumeHtml( hs, html );
 			
 			// skip script and style tags
-			if (!html.name().equals(   "script" ) &&
-				!html.name().equals(    "style" )    )
+			if (!html.name().equals( "script" ) &&
+			    !html.name().equals( "style" ))
 			{
-				Strings text = hs.getText();
-				// need top get rid of [1] but nothing after "]"
-				if (!text.toString().startsWith( "& # 91" )) { // '['
-					//audit.debug( "Cell content continues: "+ text );
-					s.appendAll( text );
+				if (html.name().equals( "sup" ) &&
+					html.type() == Html.Type.BEGIN)
+					skipping = true;
+				
+				else if (html.name().equals( "sup" ) &&
+					     html.type() == Html.Type.END)
+					skipping = false;
+				
+				else {
+					Strings text = hs.getText();
+					if (!skipping)
+						s.appendAll( text );
 			}	}
 			
 			html = hs.getHtml();
-			//audit.debug( "html="+ html.toString());
 		}
-		//audit.out( s );
 		return s.toString();
 	}
 	private static Attribute doTr( HtmlStream hs, boolean mergedTopRow ) {
@@ -81,36 +83,35 @@ public class HtmlTable {
 		String value = "";      // default value if no data
 		
 		Html html = hs.getHtml();
-		//audit.in( "doTr", "html="+ html );
 		while (!html.isEmpty()) {
-			if (html.name().equalsIgnoreCase( "th" ))
-				if (html.attributes().contains("colspan","2") || mergedTopRow)
+			if (html.name().equalsIgnoreCase( "th" )) {
+				
+				if (html.attributes().contains("colspan","2") ||
+						mergedTopRow)
 					value = doCell( hs, "th" );
 				else
 					name = doCell( hs, "th" );
 			
-			else if (html.name().equalsIgnoreCase( "td" ))
+			} else if (html.name().equalsIgnoreCase( "td" ))
 				value = doCell( hs, "td" );
 			
 			else if (html.name().equalsIgnoreCase( "tr" ) 
-					&& html.type() == Html.Type.end)
+					&& html.type() == Html.Type.END)
 				break;
 			
 			mergedTopRow = false;
 			html = hs.getHtml();
 		}
 		
-		//audit.out( name +"=\""+ value +"\"" );
 		return new Attribute( name, value );
 	}
 	private static Attributes doTBody( HtmlStream hs ) {
 		Attributes attrs = new Attributes();
 		Html html = hs.getHtml();
-		//audit.in( "doTBody", "html="+ html );
 		while (!html.isEmpty()) {
 			
 			if (html.name().equals("tr"))
-				if (html.type() == Html.Type.end)
+				if (html.type() == Html.Type.END)
 					break;
 				else {
 					Attribute attr = doTr( hs, html.attributes().contains( "class",  "mergedtoprow") );

@@ -1,19 +1,20 @@
 get the queen elizabeth the second page from wikipedia:
-		Ok, the queen elizabeth the second page has been cached.
+		Ok, got the queen elizabeth the second page from wikipedia.
 
 retrieve the attribute values .
 
-retrieve the born date from the cached page:
+retrieve the born date from this page:
 		According to wikipedia , the born date is 21 April 1926.
 
 
 get the france page from wikipedia:
-		Ok, the france page has been cached.
+		Ok, got the france page from wikipedia.
 
-retrieve the capital name from the cached page:
+retrieve the capital name from this page:
 		According to wikipedia , the capital name is Paris.
 		
-get the eiffel tower page from wikipedia: ok, the eiffel tower page has been cached.
+get the eiffel tower page from wikipedia:
+		ok, got the eiffel tower page from wikipedia.
 retrieve the header list height.
 
 retrieve the attribute values.

@@ -2,13 +2,15 @@ package org.enguage.util.http;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.audit.Audit;
 
 public class Html {
 	public  static final int      ID = 154478; // "html"
 	
-	public static enum Type {begin, standalone, end};
-	private Type type = Type.begin;
+	public  enum Type {BEGIN,      // <...>
+	                   STANDALONE, // <../>
+	                   END}        // </..>
+	
+	private Type type = Type.BEGIN;
 	public  Type type() {return type;}
 	public  Html type( Type b ) {type = b; return this;}
 	
@@ -24,16 +26,9 @@ public class Html {
 	
 	public String toString() {
 		return "<"
-				+ (type==Type.end?"/":"")
+				+ (type==Type.END?"/":"")
 				+ name
 				+ attributes
-				+ (type() == Type.standalone?"/":"")
+				+ (type() == Type.STANDALONE?"/":"")
 				+ ">";
-	}
-	public static void main( String [] args) {
-		Html html = new Html();
-		html.name( "hello" );
-		html.type( Type.standalone );
-		html.add( new Attribute( "name", "martin" ));
-		Audit.log( "text="+ html );
 }	}
