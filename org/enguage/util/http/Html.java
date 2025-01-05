@@ -2,6 +2,7 @@ package org.enguage.util.http;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
+import org.enguage.util.sys.Fs;
 
 public class Html {
 	public  static final int      ID = 154478; // "html"
@@ -31,4 +32,16 @@ public class Html {
 				+ attributes
 				+ (type() == Type.STANDALONE?"/":"")
 				+ ">";
+	}
+	public static void main( String[] args) {
+		String fname = args.length == 0 ? "table.html" : args[ 0 ];
+		if (args.length == 0) {
+			String table = "junk in here<table class=\"infobox\"><tbody>"
+					+ "<tr><th colspan=\"2\">Elizabeth ii</th></tr>"
+					+ "<tr><th>Born</th><td>Princess Elizabeth of York<br/>21 April, 1926<br/>Mayfair, London</td>"
+					+ "</tr></tbody></table>";
+			Fs.stringToFile( fname, table );
+		}
+		HtmlStream hs = new HtmlStream( fname );
+		hs.prettyPrint();
 }	}

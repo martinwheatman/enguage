@@ -61,9 +61,9 @@ public class Http implements AutoCloseable {
 	private static String url = "https://en.wikipedia.org/w/index.php?title=";
 	public  static void   url( String u ) {url=u;}
 
-	public static String source = "";
-	public static String source() {return source;}
-	public static void   source( String s ) {source = s.toLowerCase();}
+	private static String source = "";
+	public  static String source() {return source;}
+	public  static void   source( String s ) {source = s.toLowerCase();}
 	
 	public static Strings perform( Strings cmds ) {
 		audit.in( "interprtet", "cmds="+ cmds.toString(Strings.DQCSV) );

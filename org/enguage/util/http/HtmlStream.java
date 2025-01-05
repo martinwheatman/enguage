@@ -2,9 +2,9 @@ package org.enguage.util.http;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Indentation;
 import org.enguage.util.http.Html.Type;
 import org.enguage.util.strings.Strings;
-import org.enguage.util.sys.Fs;
 import org.enguage.util.token.Token;
 import org.enguage.util.token.TokenStream;
 
@@ -17,22 +17,21 @@ public class HtmlStream {
 	
 	// ========================================================================
 	private Attribute getAttribute( TokenStream ts ) {
-		String name = ts.getString(), value = "";
+		String  name = ts.getString();
+		String value = "";
 		if (name.matches( "[a-zA-Z_]+")) {
 			if (ts.getString().equals("=")) { // '='
 				value = ts.getString();
 				value = Strings.trim( value, '\'' );
 				value =	Strings.trim( value, '"' );
-			} else {
-				value = name; // name => name'name'  
-			}
+			} else
+				value = name; // name => name'name'
 		} else { // '/' or '>'
 			ts.putBack();
 			name = "";
 		}
 		return new Attribute( name, value );
 	}
-
 	public Html getHtml() {
 		Html html = new Html();
 		while (ts.hasNext()) {
@@ -70,52 +69,28 @@ public class HtmlStream {
 		}
 		return text;
 	}
-	public static void main( String [] args) {
-		String fname = "table.html";
-		Audit.on();
-		String table = "junk in here<table class=\"infobox\"><tbody>"
-				+ "<tr><th colspan=\"2\">Elizabeth ii</th></tr>"
-				+ "<tr><th>Born</th><td>Princess Elizabeth of York<br/>21 April, 1926<br/>Mayfair, London</td>"
-				+ "</tbody></table>";
-		Fs.stringToFile( fname, table );
+	// ========================================================================
+	
+	public void prettyPrint() {
+		Indentation ind = new Indentation();
+		StringBuilder sb = new StringBuilder();
 		
-		HtmlStream hs = new HtmlStream( fname );
+		Strings strs = getText();
+		if (!strs.isEmpty())
+			sb.append( strs.toString() +"\n" );
 		
-		Audit.log( "table="+ hs.getHtml());
-		Audit.log( "tbody="+ hs.getHtml());
-		Audit.log( "tbrow="+ hs.getHtml());
-		Audit.log( "tbhdr="+ hs.getHtml());
-		
-		Strings name = hs.getText();
-		Audit.log( "\nHeader ===> "+ name +"\n" );
-		
-		Audit.log( "tehdr="+ hs.getHtml());
-		Audit.log( "terow="+ hs.getHtml());
-		Audit.log( "" );
-		Audit.log( "tbrow="+ hs.getHtml());
-		Audit.log( "tbhdr="+ hs.getHtml());
-		
-		name = hs.getText();
-		Audit.log( "\nName ===> "+ name +"\n" );
-		
-		Audit.log( "tehdr="+    hs.getHtml());
-		Audit.log( "tbval="+    hs.getHtml());
-		
-		name = hs.getText();
-		Audit.log( "\nDate  ===> "+ name +"\n" );
-		
-		Audit.log( "br="+    hs.getHtml());
-
-		name = hs.getText();
-		Audit.log( "\nPlace ===> "+ name +"\n" );
-		
-		Audit.log( "br="+    hs.getHtml());
-
-		name = hs.getText();
-		Audit.log( "\nValue ===> "+ name +"\n" );
-		
-		Audit.log( "tetd="+    hs.getHtml());
-		Audit.log( "tebdy="+    hs.getHtml());
-		Audit.log( "tetbl="+    hs.getHtml());
-		Audit.log( "is empty="+ hs.getHtml().isEmpty());
+		Html html = getHtml();
+		while (!html.isEmpty()) {
+			
+			sb.append( ind.toString() + html.toString() );
+			
+			strs = getText();
+			sb.append( strs.toString() +"\n" );
+			
+			if (html.type() == Type.BEGIN) ind.incr();
+			else if (html.type() == Type.END) ind.decr();
+			
+			html = getHtml();
+		}
+		Audit.log( sb.toString() );
 }	}

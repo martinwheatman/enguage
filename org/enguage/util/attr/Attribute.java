@@ -12,20 +12,21 @@ import org.enguage.util.token.TokenStream;
 
 public class Attribute {
 	
-	static private      Audit  audit         = new Audit( "Attribute" );
+	private static      Audit  audit         = new Audit( "Attribute" );
 	
 	// TODO: these don't seem to swap yet :( -- see colloquia.txt
-	static public final char   DEF_QUOTE_CH  = '\''; // '"';  //
-	static public final String DEF_QUOTE_STR = "'"; // "\""; //
-	static public final char   ALT_QUOTE_CH  = '"'; // '\''; //
-	static public final String ALT_QUOTE_STR = "\""; //  "'";  //
+	public static final char   DEF_QUOTE_CH  = '\''; // '"';  //
+	public static final String DEF_QUOTE_STR = "'"; // "\""; //
+	public static final char   ALT_QUOTE_CH  = '"'; // '\''; //
+	public static final String ALT_QUOTE_STR = "\""; //  "'";  //
+	
+	private static char quote( String value ) {
+		return value.indexOf( DEF_QUOTE_STR ) == -1 ? DEF_QUOTE_CH : ALT_QUOTE_CH;
+	}
 	
 	private char quote = DEF_QUOTE_CH;
 	private char quote() { return quote; }
 	private void quote( char ch ) { quote = ch; }
-	static private char quote( String value ) {
-		return value.indexOf( DEF_QUOTE_STR ) == -1 ? DEF_QUOTE_CH : ALT_QUOTE_CH;
-	}
 	
 	protected String name;
 	public    String name() { return name; }
@@ -43,7 +44,7 @@ public class Attribute {
 	// this retrieves a parameter value from a name parameter
 	// e.g. parameter="value" => "value"
 	//      value             => "value"
-	static public Strings value( Strings from ) {
+	public static Strings value( Strings from ) {
 		if (from.size() == 1 && Attribute.isAttribute( from.get( 0 ) ))
 			from = new Strings( new Attribute( from.get( 0 )).value() );
 		return from;

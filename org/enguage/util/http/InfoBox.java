@@ -29,6 +29,28 @@ public class InfoBox {
 	public  static String wikiSource() {return wsrc;}
 	public  static void   wikiSource( String s ) {wsrc = s;}
 	
+	// this is only when replying to the user...
+	public static Strings attributeSource( Strings reply ) {
+		if (!wikiSource().equals( "" ) ) {
+			// only attribute successful replies...
+			if (!(reply.begins( Response.Type.SOZ.value() ) &&
+			      reply.get( Response.Type.SOZ.value().size() ).equals( "," )))
+			{
+				if (reply.begins( Response.Type.OK.value() ) &&
+					reply.get( Response.Type.OK.value().size() ).equals( "," ))
+				{
+					reply.remove( 0, 1 + Response.Type.OK.value().size() );
+				}
+				
+				for (String s : attributing)
+					reply.add( 0, s.equals( "X" ) ? wikiSource() : s );
+			}
+			// ...and finally, we want to scrub a source whether or not it was used!
+			wikiSource( "" );
+		}
+		return reply;
+	}
+
 	// Set in Config.java/config.xml
 	private static Strings attributing = InfoBox.attributing( "according to X," );
 	public  static Strings attributing() {return attributing;}
@@ -46,9 +68,14 @@ public class InfoBox {
 	public  static void   topic( String t ) {topic = t;}
 
 	private static String decodeTopic( String fname ) {
+		// fname = "./selftest/wiki/Queen_Elizabeth_The_Second.wikipedia"
 		String[] source = fname.split( "\\." );
+		// source = ["","/selftest/wiki/Queen_Elizabeth_The_Second","wikipedia"]
 		String[]   path = source[ source.length - 2 ].split( "/" );
-		return  path[ path.length - 1 ].replace( "_", " " );
+		// path = ["", "selftest", "wiki", "Queen_Elizabeth_The_Second"]
+		String topic = path[ path.length - 1 ];
+		// return "Queen Elizabeth The Second"
+		return topic.replace( "_", " " );
 	}
 	private static Attributes listHeaderAttributes( String name, Attributes attrs ) {
 		Attributes rc = new Attributes();
@@ -171,6 +198,7 @@ public class InfoBox {
 				
 				
 			} else if (option.equals( "header" )) {
+				
 				rc = new Strings();
 				String header = args.remove( 0 );
 				Attributes headerAttrs = listHeaderAttributes( header, attrs );
@@ -183,6 +211,7 @@ public class InfoBox {
 						Attribute adjective = ai.next();
 						String name = removeJunkBeforeColon( adjective.name() );
 						
+						// e.g. "tip height", "Architectural height", ... 
 						rc.append( name +" "+ header );
 						Repertoires.signs().insert(
 								new Written( 
@@ -194,6 +223,7 @@ public class InfoBox {
 									).toSign().concept( INFO_BOX_CONCEPT )
 						);
 					}
+					// [ "tip height", "or", "Architectural height", "or", ... 
 					rc = new Strings( rc.toString( "", " or ", "" ));
 					// Let Autoload know we've signs to remove...
 					Autoload.put( INFO_BOX_CONCEPT );
@@ -211,7 +241,7 @@ public class InfoBox {
 		} else if (cmd.equals( "header" )) {
 
 			               args.remove( 0 ); // "value"
-			String param = args.remove( 0 );        // ATTR
+			String param = args.remove( 0 ); // ATTR
 			
 			Attributes headerAttrs = listHeaderAttributes( param, attrs );
 			if (headerAttrs.size() == 1)
@@ -231,25 +261,4 @@ public class InfoBox {
 		
 		audit.out( rc );
 		return rc;
-	}
-	// this is only called directly from Enguage.java - on replying to the user
-	public static Strings attributeSource( Strings reply ) {
-		if (!wikiSource().equals( "" ) ) {
-			// only attribute successful replies...
-			if (!(reply.begins( Response.Type.SOZ.value() ) &&
-			      reply.get( Response.Type.SOZ.value().size() ).equals( "," )))
-			{
-				if (reply.begins( Response.Type.OK.value() ) &&
-					reply.get( Response.Type.OK.value().size() ).equals( "," ))
-				{
-					reply.remove( 0, 1 + Response.Type.OK.value().size() );
-				}
-				
-				for (String s : attributing)
-					reply.add( 0, s.equals( "X" ) ? wikiSource() : s );
-			}
-			// ...and finally, we want to scrub a source whether or not it was used!
-			wikiSource( "" );
-		}
-		return reply;
 }	}
