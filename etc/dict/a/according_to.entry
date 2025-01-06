@@ -12,23 +12,26 @@ On "what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY according to SOURCE",
 On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY":
 	get the ENTITY page from SOURCE;
 	if not, reply "sorry, ENTITY is not on SOURCE";
-	retrieve the ATTRIBUTE from this page;
+	get the ATTRIBUTE from this page;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
-	retrieve the header value ATTRIBUTE from this page;
+	get the header value ATTRIBUTE from this page;
 	if so, reply "ok, ...";
-	retrieve the header list ATTRIBUTE from this page;
+	get the header list ATTRIBUTE from this page;
 	if so, reply "sorry, is that ...";
 	reply "sorry, ENTITY does not have a ATTRIBUTE value".
 
-## Grouped retrieval...
-On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE-ENTITY on the cached page":
+## Grouped retrieval... see Infobox.java "tip height", ...
+On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE-ENTITY":
 	get the ENTITY page from SOURCE;
 	if not, reply "sorry, ENTITY is not on SOURCE";
-	retrieve the ATTRIBUTE from the GROUP group on this page;
+	get the ATTRIBUTE from the GROUP group on this page;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
 	reply "sorry not done".
 
 ## Elaboration(!):
+
+##	According to wikipedia what is the history of leeds minster:
+##  	According to wikipedia , the Dedication history of Leeds Minster is St Peter.
 
 #]	What is the capital of France:
 #]		According to wikipedia, the capital of France is Paris.
@@ -45,6 +48,7 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		According to wikipedia, the largest city of Austrailia is Sydney ( metropolitan ).
 #]	What according to wikipedia is the capital of France:
 #]		According to wikipedia, the capital of France is Paris.
+
 #]	According to wikipedia what is the height of the Eiffel tower:
 #]		Sorry , is that Architectural height or Tip height or Top floor height.
 #]	Say again:
@@ -57,15 +61,13 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 # sign!  ] Ok.
 #        ] Top floor height: i don't understand , top floor height.
 
-## TODO: need to investigate these extra characters...
 #]	What is the architectural of the Eiffel tower:
 #]		According to wikipedia , the architectural of the Eiffel tower is 300 m ( 984 ft ).
 #]	What is the height of the eiffel tower:
 #]		Sorry , is that Architectural height or Tip height or Top floor height.
-#]	According to wikipedia what is the history of leeds minster:
-#]  		According to wikipedia , the Dedication history of Leeds Minster is St Peter.
 
-#] when was michael gove born: According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
+#] when was michael gove born:
+#]		According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
 #] What is the founded date of apple inc.
 
 #] When was apple inc founded.
@@ -77,5 +79,5 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #] 2023 estimate population: i don't understand , 2023 estimate population.
 #] 2025 estimate population: According to wikipedia , the 2025 estimate of Israel is 10 , 9 , 800 93 rd ).
 
-#] retrieve the attribute values:
-##		According to wikipedia , "Capital and largest city" , "Official language" , "Special status" , "Ethnic groups ( 2022 est . )" , "Religion ( 2022 est . )" , "Demonym ( s )" , "Government" , "â  ¢ & # 160 ; President" , "â  ¢ & # 160 ; Prime Minister" , "â  ¢ & # 160 ; Knesset Speaker" , "â  ¢ & # 160 ; Chief Justice" , "Legislature" , "â  ¢ & # 160 ; Declaration of independence" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Water ( % )" , "â  ¢ & # 160 ; 2025 estimate" , "â  ¢ & # 160 ; 2022 census" , "â  ¢ & # 160 ; Density" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "Gini & # 160 ; ( 2021 )" , "HDI & # 160 ; ( 2022 )" , "Currency" , "â  ¢ & # 160 ; Summer ( DST )" , "Drives on" , "Calling code" , "ISO 3166 code" , "Internet TLD" , "Population , 2021" , "note" , "Jerusalem" , "North" , "Haifa" , "Center" , "Tel Aviv" , "South" , "Judea and Samaria Area" , "Recognition of claim" , "Historical" , "Ongoing" , "Proposed" , "& # 160 ; v t e Largest cities in Israel ; Israel Central Bureau of Statistics" , "History" , "Geography" , "Economy".
+#] get the attribute values from this page:
+#]		According to wikipedia , "Capital and largest city" , "Official language" , "Special status" , "Ethnic groups ( 2022 est . )" , "Religion ( 2022 est . )" , "Demonym ( s )" , "Government" , "â  ¢ & # 160 ; President" , "â  ¢ & # 160 ; Prime Minister" , "â  ¢ & # 160 ; Knesset Speaker" , "â  ¢ & # 160 ; Chief Justice" , "Legislature" , "â  ¢ & # 160 ; Declaration of independence" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Water ( % )" , "â  ¢ & # 160 ; 2025 estimate" , "â  ¢ & # 160 ; 2022 census" , "â  ¢ & # 160 ; Density" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "Gini & # 160 ; ( 2021 )" , "HDI & # 160 ; ( 2022 )" , "Currency" , "â  ¢ & # 160 ; Summer ( DST )" , "Drives on" , "Calling code" , "ISO 3166 code" , "Internet TLD".

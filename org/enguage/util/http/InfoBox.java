@@ -24,6 +24,7 @@ public class InfoBox {
 	private static final Audit audit = new Audit( NAME );
 
 	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
+	private static final String           HEADER = "header";
 	
 	private static String wsrc = "";
 	public  static String wikiSource() {return wsrc;}
@@ -84,7 +85,7 @@ public class InfoBox {
 		ListIterator<Attribute> ni = attrs.listIterator();
 		while (ni.hasNext()) {
 			Attribute a = ni.next(); 
-			if (a.name().equals( "header" ))
+			if (a.name().equals( HEADER ))
 				printMe = a.value().equalsIgnoreCase( name );
 			else if (printMe)
 				rc.add( a );
@@ -103,8 +104,9 @@ public class InfoBox {
 			type = "name";
 		return type;
 	}
-	private static Strings retrieveValue( Strings name, Attributes attrs ) {
+	private static Strings doGet( Strings args, Attributes attrs ) {
 		Strings rc = null;
+		Strings name = new Strings( args.get( 0 ));
 		// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
 		// attrs => [name="value", name1="value1", ... ]
 
@@ -140,24 +142,111 @@ public class InfoBox {
 		return rc;
 	}
 	private static String removeJunkBeforeColon( String name ) {
-		String tmp = "";
+		Strings tmp = new Strings();
 		try (TokenStream ts = new TokenStream( name.getBytes(StandardCharsets.UTF_8) ))
 		{
 			while (ts.hasNext()) {
 				String str = ts.getString(); 
 				if (str.equals( ";" ))
-					tmp = "";
+					tmp = new Strings();
 				else
-					tmp += (tmp.equals("") ? "" :" ") + str;
+					tmp.append( (tmp.isEmpty() ? "" :" ") + str);
 			}
 		} catch (Exception x) {
 			Audit.log( "ex:"+ x );
 		}
-		return tmp;
+		return tmp.toString();
+	}
+	private static Strings doList( Strings args, Attributes attrs ) {
+		Strings rc = new Strings();
+		String option = args.remove( 0 ); // "values" or "header"
+
+		if (option.equals( "values" )) {
+			
+			Strings names = attrs.names();
+			ListIterator<String> ni = names.listIterator();
+			while (ni.hasNext())
+				if (ni.next().equals( HEADER ))
+					ni.remove();
+			
+			rc = new Strings( ""+ names.toString( Strings.DQCSV ));
+			
+			
+		} else if (option.equals( HEADER )) {
+			
+			rc = new Strings();
+			String header = args.remove( 0 );
+			Attributes headerAttrs = listHeaderAttributes( header, attrs );
+			
+			if (headerAttrs.isEmpty())
+				rc = Response.notOkay( "the "+ header +" is not a header" );
+			else {
+				ListIterator<Attribute> ai = headerAttrs.listIterator();
+				while (ai.hasNext()) {
+					Attribute adjective = ai.next();
+					String name = removeJunkBeforeColon( adjective.name() );
+					
+					// e.g. "tip height", "Architectural height", ... 
+					// see "according_to" dictionary entry
+					rc.append( name +" "+ header );
+					Repertoires.signs().insert(
+							new Written( 
+										"On \""+ name +" "+ header +"\""
+										+ ", according to wikipedia "
+										+ "what is the "+ name +" of "+ header 
+										+" from "+ topic()
+								).toSign().concept( INFO_BOX_CONCEPT )
+					);
+				}
+				// [ "tip height", "or", "Architectural height", "or", ... 
+				rc = new Strings( rc.toString( "", " or ", "" ));
+				// Let Autoload know we've signs to remove...
+				Autoload.put( INFO_BOX_CONCEPT );
+		}	}
+		return rc;
+	}
+	private static Strings doGroup( Strings args, Attributes attrs  ) {
+
+		String    group = args.remove(0);
+		String attrName = args.remove(0);
+		
+		Strings rc = Response.notOkay( "attribute "+ attrName +" not found in "+ group );
+		
+		boolean checkMe = false;
+		ListIterator<Attribute> ai = attrs.listIterator();
+		while (ai.hasNext()) {
+			Attribute attr = ai.next();
+			if (attr.name().equals( HEADER ))
+				checkMe = attr.value().equalsIgnoreCase(group);
+			else if (checkMe && attr.name().contains( attrName ))
+				rc = new Strings( attr.value());
+		}
+		return rc;
+	}
+	private static Strings doHeader( Strings args, Attributes attrs  ) {
+        args.remove( 0 ); // "value"
+		String param = args.remove( 0 ); // ATTR
+		
+		Attributes headerAttrs = listHeaderAttributes( param, attrs );
+		return headerAttrs.size() == 1 ?
+			Response.okay(
+					" the "
+					+ headerAttrs.get( 0 ).name() 
+					+ " "
+					+ param 
+					+ " of "
+					+ topic() 
+					+ " is "
+					+ headerAttrs.get( 0 ).value()
+			)
+			: Response.notOkay(
+					"there is more than one header value"
+			);
 	}
 	public  static Strings perform( Strings args ) {
+		
 		audit.in( "perform", "args="+ args.toString( Strings.SQCSV ));
-		Strings rc = new Strings( "sorry, i don't understand" ); // Shell.Fail
+		Strings rc = Response.notOkay( "i don't understand" );
 		String cmd = args.remove( 0 );
 
 		// get the filename- last parameter - and set the source && topic
@@ -168,97 +257,18 @@ public class InfoBox {
 
 		Attributes attrs = HtmlTable.doHtml( new HtmlStream( fname ));
 		
-		if (cmd.equals( "group" )) {
+		if (cmd.equals( "group" ))
+			rc = doGroup( args, attrs );
+			
+		else if (cmd.equals( "list" ))
+			rc = doList( args, attrs );
+			
+		else if (cmd.equals( "get" ))
+			rc = doGet( args, attrs );
+			
+		else if (cmd.equals( "header" ))
+			rc = doHeader( args, attrs );
 
-			boolean checkMe = false;
-			String group = args.remove(0);
-			String attrName = args.remove(0);
-			rc = new Strings( "sorry, attribute "+ attrName +"not found in "+ group );
-			ListIterator<Attribute> ai = attrs.listIterator();
-			while (ai.hasNext()) {
-				Attribute attr = ai.next();
-				if (attr.name().equals( "header" ))
-					checkMe = attr.value().equalsIgnoreCase(group);
-				else if (checkMe && attr.name().contains( attrName ))
-					rc = new Strings( attr.value());
-			}
-			
-		} else if (cmd.equals( "list" )) {
-			String option = args.remove( 0 ); // "values" or "header"
-
-			if (option.equals( "values" )) {
-				
-				Strings names = attrs.names();
-				ListIterator<String> ni = names.listIterator();
-				while (ni.hasNext())
-					if (ni.next().equals( "header" ))
-						ni.remove();
-				
-				rc = new Strings( ""+ names.toString( Strings.DQCSV ));
-				
-				
-			} else if (option.equals( "header" )) {
-				
-				rc = new Strings();
-				String header = args.remove( 0 );
-				Attributes headerAttrs = listHeaderAttributes( header, attrs );
-				
-				if (headerAttrs.isEmpty())
-					rc = Response.notOkay( "the "+ header +" is not a header" );
-				else {
-					ListIterator<Attribute> ai = headerAttrs.listIterator();
-					while (ai.hasNext()) {
-						Attribute adjective = ai.next();
-						String name = removeJunkBeforeColon( adjective.name() );
-						
-						// e.g. "tip height", "Architectural height", ... 
-						rc.append( name +" "+ header );
-						Repertoires.signs().insert(
-								new Written( 
-											"On \""+ name +" "+ header +"\""
-											+ ", according to wikipedia "
-											+ "what is the "+ name +" of "+ header 
-											+" from "+ topic()
-											+" on the cached page"
-									).toSign().concept( INFO_BOX_CONCEPT )
-						);
-					}
-					// [ "tip height", "or", "Architectural height", "or", ... 
-					rc = new Strings( rc.toString( "", " or ", "" ));
-					// Let Autoload know we've signs to remove...
-					Autoload.put( INFO_BOX_CONCEPT );
-			}	}
-			
-			
-		} else if (cmd.equals( "retrieve" )) {
-
-			// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
-			// attrs => [name="value", name1="value1", ... ]
-			Strings name = new Strings( args.get( 0 ));
-			rc = retrieveValue( name, attrs );
-			
-			
-		} else if (cmd.equals( "header" )) {
-
-			               args.remove( 0 ); // "value"
-			String param = args.remove( 0 ); // ATTR
-			
-			Attributes headerAttrs = listHeaderAttributes( param, attrs );
-			if (headerAttrs.size() == 1)
-				rc = new Strings(
-						" the "
-						+ headerAttrs.get( 0 ).name() 
-						+ " "
-						+ param 
-						+ " of "
-						+ topic() 
-						+ " is "
-						+ headerAttrs.get( 0 ).value()
-				);
-			else
-				rc = Response.notOkay( "there is more than one header value" );
-		}
-		
 		audit.out( rc );
 		return rc;
 }	}

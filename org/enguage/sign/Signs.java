@@ -148,9 +148,9 @@ public class Signs extends TreeMap<Integer,Sign> {
 			if (!Context.valueOf().isEmpty())
 				audit.debug( "    and: "+ Context.valueOf());
 	}	}
-	private void auditOut( String answer ) {
+	private void auditOut() {
 		if (Audit.allAreOn())
-			audit.out( answer );
+			audit.out();
 	}
 	// --- Audit end
 	// -----------------------------
@@ -187,7 +187,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 					if (r.type() != Response.Type.DNU)
 						break;
 		}	}	}
-		auditOut( r.toString() );
+		auditOut();
 		return r;
 	}
 	

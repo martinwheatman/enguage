@@ -17,10 +17,12 @@ public class Audit {
 	public  static  Strings off() {
 		auditOn = false;
 		indent.reset();
-		return Response.okay();}
+		return Response.okay();
+	}
 	public  static  Strings on() {
 		auditOn = true;
-		return Response.okay();}
+		return Response.okay();
+	}
 	public  static  boolean isOn() {return auditOn;}
 	
 	private boolean tracing = false; // per object

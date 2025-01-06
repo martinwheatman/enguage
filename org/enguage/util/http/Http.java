@@ -62,87 +62,63 @@ public class Http implements AutoCloseable {
 
 	// =====================================
 	private static HashMap<String,String> sourceLoc = new HashMap<>();
-	
-	private static String url = PROTOCOL+"en.wikipedia.org/w/index.php?title=";
-	public  static void   url( String u ) {
-		for (String s : u.split( ";" ))
-			if (!s.equals( "" )) {
-				String[] config = s.split( ":" );
-				if (config.length == 2 ) {
-					url=PROTOCOL+config[1];
-					sourceLoc.put( config[ 0 ], url );
-			}	}
+	public  static void                   url( String urls ) {
+		// "loca:urla.co.uk/query?x=;locnB:urlb.com/query?x=;"
+		for (String spec : urls.split( ";" ))
+			if (!spec.equals( "" )) {
+				String[] config = spec.split( ":" );
+				if (config.length == 2 ) // [ "locn", "url.com/query?x=" ]
+					sourceLoc.put( config[ 0 ], PROTOCOL+config[ 1 ]);
+			}
 	}
-	// =====================================
 	
+	// =====================================
+	private static Strings doGet( Strings cmds, String location, String url ) {
+		Strings rc = Response.notOkay();
+		// "nelson mandela" => "Nelson_Mandela"
+		String title = cmds.normalise()      // => ["nelson", "mandela"]
+				.capitalise()                // => ["Nelson", "Mandela"]
+				.toString( Strings.UNDERSC );// => "Nelson_Mandela"
+		String cacheName = Fs.root()+ location +File.separator+ title +".html";
+		
+		if (new File( cacheName ).exists()) {
+			rc = new Strings( "\""+ cacheName +"\"" );
+			audit.debug( "Found: "+ rc );
+
+		} else {
+			try (Http http = new Http( url+title )) {
+				
+				audit.debug( "Downloading: "+ cacheName );
+				if (http.responseCode() == 200) {
+					Fs.stringToFile(
+							cacheName,
+							http.response()
+					);
+					rc = new Strings( "\""+ cacheName +"\"" );
+				}
+				
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+		return rc;
+	}
 	public static Strings perform( Strings cmds ) {
+		// e.g. http get X from Y
 		audit.in( "perform", "cmds="+ cmds.toString(Strings.DQCSV) );
+
 		Strings rc = Response.notOkay();
 		String cmd = cmds.remove(0);
 		
-		// Tell HTML where it came from...
+		cmds.remove(cmds.size()-2); // remove 'from'
 		String location = cmds.remove( cmds.size()-1 );
-		url = sourceLoc.get( location );
+		String url = sourceLoc.get( location );
 		if (null == url)
-			Response.notOkay( "you're using an incorrect location "+ location );
-		else {
-			String locator = cmds.remove(cmds.size()-1);
-			if (!locator.equals("from"))
-				Audit.log("wrong locator: "+ locator );
-			
-			if (cmd.equals( "get" )) {
-				// "nelson mandela" => "Nelson_Mandela"
-				String title = cmds.normalise()      // => ["nelson", "mandela"]
-						.capitalise()                // => ["Nelson", "Mandela"]
-						.toString( Strings.UNDERSC );// => "Nelson_Mandela"
-				String cacheName = Fs.root()+ location +File.separator+ title +".html";
-				
-				if (new File( cacheName ).exists()) {
-					rc = new Strings( "\""+ cacheName +"\"" );
-					audit.debug( "Found: "+ rc );
-	
-				} else {
-					try (Http http = new Http( url+title )) {
-						
-						audit.debug( "Downloading: "+ cacheName );
-						if (http.responseCode() == 200) {
-							Fs.stringToFile(
-									cacheName,
-									http.response()
-							);
-							rc = new Strings( "\""+ cacheName +"\"" );
-						}
-						
-					} catch (IOException e) {
-						e.printStackTrace();
-					}
-		}	}	}
-		audit.out( rc.toString() );
+			rc = Response.notOkay( "you're using an unknown location "+ location );
+		
+		else if (cmd.equals( "get" ))
+			rc = doGet( cmds, location, url );
+		
+		audit.out( rc );
 		return rc;
-//	}
-//	// ************************************************************************
-//	// Test code...
-//	//
-//	public static void main(String[] args) {
-//		// default url -- SAP graph
-//		String defaultUrl = "http://localhost:3004/sap.graph/";
-//		String defaultQuery = "SalesQuote?$top=2";
-//		
-//		String query = defaultQuery;
-//		if (args.length > 0)
-//			query = args[ 0 ];
-//		
-//		String url = defaultUrl + query;
-//		System.out.println( "Trying: "+ url );
-//		
-//		try (Http http = new Http( url )) {
-//			// Get the response code
-//			int responseCode = http.responseCode();
-//			System.out.println("Response Code: " + responseCode);
-//
-//			System.out.println("Response: " + http.response() );
-//			
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		}
 }	}

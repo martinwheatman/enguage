@@ -1,4 +1,4 @@
-package org.enguage.sign.pattern;
+package org.enguage.sign.symbol.pattern;
 
 import java.util.ListIterator;
 import java.util.Locale;

@@ -6,8 +6,8 @@ import java.util.ListIterator;
 import java.util.Locale;
 
 import org.enguage.sign.object.Variable;
-import org.enguage.sign.pattern.Pattern;
 import org.enguage.sign.symbol.config.Plural;
+import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.token.TokenStream;

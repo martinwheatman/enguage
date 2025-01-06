@@ -31,7 +31,7 @@ public class Intention {
 		public  static final String        MEH = "";
 	}
 	
-	public  static final String THEN_THINK = Types.THINK + Modifiers.POS; // t+="do i need a coffee";
+	public  static final String THEN_THINK = Types.THINK + Modifiers.POS; // t+="do i need a coffee"
 	public  static final String ELSE_THINK = Types.THINK + Modifiers.NEG;
 	public  static final String  YEH_THINK = Types.THINK + Modifiers.YEAH;
 	public  static final String  NAH_THINK = Types.THINK + Modifiers.NAH;
@@ -449,7 +449,7 @@ public class Intention {
 			default:
 				previous = conditionalMediation( previous );
  		}
-		audit.out( previous );
+		audit.out();
 		return previous;
 	}
 	
@@ -521,9 +521,10 @@ public class Intention {
 	
 	public String sep( boolean first ) {
 		// a REPLY will force a break in the description.
-		return type == N_REPLY      ||
-			   type == N_THEN_REPLY ||
-			   type == N_ELSE_REPLY
-			   ? ELSE_SEP : 
-				   first ? THEN_SEP : AND_THEN_SEP;
+		if (type == N_REPLY      ||
+		    type == N_THEN_REPLY ||
+		    type == N_ELSE_REPLY)
+			return ELSE_SEP;
+		else
+			return first ? THEN_SEP : AND_THEN_SEP;
 }	}

@@ -10,7 +10,7 @@ import java.util.TreeMap;
 import org.enguage.sign.interpretant.Response;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
-import org.enguage.sign.pattern.Pattern;
+import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
