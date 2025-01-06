@@ -31,20 +31,20 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 ## Elaboration(!):
 
 #]	What is the capital of France:
-#]		According to Wikipedia, the capital of France is Paris.
+#]		According to wikipedia, the capital of France is Paris.
 #]  The capital of France is London:
 #]		Ok, the capital of France is London.
 #]	What is the capital of France:
 #]		London, the capital of France is London.
-#]	According to Wikipedia what is the capital of France:
-#]		According to Wikipedia, the capital of France is Paris.
+#]	According to wikipedia what is the capital of France:
+#]		According to wikipedia, the capital of France is Paris.
 
 #]	Unset the capital of France.
 
-#]	What is according to Wikipedia the largest city of Austrailia:
-#]		According to Wikipedia, the largest city of Austrailia is Sydney ( metropolitan ).
-#]	What according to Wikipedia is the capital of France:
-#]		According to Wikipedia, the capital of France is Paris.
+#]	What is according to wikipedia the largest city of Austrailia:
+#]		According to wikipedia, the largest city of Austrailia is Sydney ( metropolitan ).
+#]	What according to wikipedia is the capital of France:
+#]		According to wikipedia, the capital of France is Paris.
 #]	According to wikipedia what is the height of the Eiffel tower:
 #]		Sorry , is that Architectural height or Tip height or Top floor height.
 #]	Say again:
@@ -70,7 +70,7 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 
 #] When was apple inc founded.
 
-#] When was Rory Stewart born: According to wikipedia , Rory Stewart was born on 3 January 1973 ( age 51 ).
+#] When was Rory Stewart born: According to wikipedia , Rory Stewart was born on 3 January 1973 ( age 52 ).
 
 
 #] what is the population of israel.

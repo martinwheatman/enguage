@@ -57,26 +57,26 @@ public class InfoBox {
 	public  static Strings attributing( String a ) {
 		attributing = new Strings( a ).reverse();
 		return attributing;
-	}	
-	private static String decodeSource( String fname ) {
-		String[] source = fname.split( "\\." );
-		return source[ source.length-1 ];
 	}
 
-	private static String topic = "";
+	private static String decodeSource( String fname ) {
+		// "./selftest/wikipedia/topic.html" => "wikipedia"
+		String[] source = fname.split( "/" );
+		return source[ 2 ];
+	}
+
+	private static String topic = ""; // e.g. "Queen Elizabeth The Second"
 	public  static String topic() {return topic;}
 	public  static void   topic( String t ) {topic = t;}
-
 	private static String decodeTopic( String fname ) {
-		// fname = "./selftest/wiki/Queen_Elizabeth_The_Second.wikipedia"
-		String[] source = fname.split( "\\." );
-		// source = ["","/selftest/wiki/Queen_Elizabeth_The_Second","wikipedia"]
-		String[]   path = source[ source.length - 2 ].split( "/" );
-		// path = ["", "selftest", "wiki", "Queen_Elizabeth_The_Second"]
-		String topic = path[ path.length - 1 ];
+		// fname = "./selftest/wikipedia/Queen_Elizabeth_The_Second.html"
 		// return "Queen Elizabeth The Second"
+		String[] source = fname.split( "\\." );
+		String[]   path = source[ source.length - 2 ].split( "/" );
+		String    topic = path[ path.length - 1 ];
 		return topic.replace( "_", " " );
 	}
+	
 	private static Attributes listHeaderAttributes( String name, Attributes attrs ) {
 		Attributes rc = new Attributes();
 		boolean printMe = false;
@@ -156,13 +156,13 @@ public class InfoBox {
 		return tmp;
 	}
 	public  static Strings perform( Strings args ) {
-		audit.in( "interpret", "args="+ args.toString( Strings.DQCSV ));
-		Strings rc = new Strings( "sorry, i don't understand" ); // Shell.Fail;
+		audit.in( "perform", "args="+ args.toString( Strings.SQCSV ));
+		Strings rc = new Strings( "sorry, i don't understand" ); // Shell.Fail
 		String cmd = args.remove( 0 );
 
 		// get the filename- last parameter - and set the source && topic
 		String fname = Strings.trim( args.remove( args.size()-1 ), '"' );
-		// source is now last portion of cached name
+		// source is now 2nd portion of cached name
 		wikiSource( decodeSource( fname )); // e.g. wikipedia
 		topic( decodeTopic( fname ));
 

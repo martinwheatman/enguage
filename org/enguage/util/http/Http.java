@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
 
 import org.enguage.sign.interpretant.Response;
 import org.enguage.util.audit.Audit;
@@ -57,56 +58,65 @@ public class Http implements AutoCloseable {
 		return response.toString();
 	}
 	
-	private static String cache = Fs.root()+"wiki"+File.separator;
-	private static String url = "https://en.wikipedia.org/w/index.php?title=";
-	public  static void   url( String u ) {url=u;}
+	private static final String PROTOCOL = "https://";
 
-	private static String source = "";
-	public  static String source() {return source;}
-	public  static void   source( String s ) {source = s.toLowerCase();}
+	// =====================================
+	private static HashMap<String,String> sourceLoc = new HashMap<>();
+	
+	private static String url = PROTOCOL+"en.wikipedia.org/w/index.php?title=";
+	public  static void   url( String u ) {
+		for (String s : u.split( ";" ))
+			if (!s.equals( "" )) {
+				String[] config = s.split( ":" );
+				if (config.length == 2 ) {
+					url=PROTOCOL+config[1];
+					sourceLoc.put( config[ 0 ], url );
+			}	}
+	}
+	// =====================================
 	
 	public static Strings perform( Strings cmds ) {
-		audit.in( "interprtet", "cmds="+ cmds.toString(Strings.DQCSV) );
+		audit.in( "perform", "cmds="+ cmds.toString(Strings.DQCSV) );
 		Strings rc = Response.notOkay();
 		String cmd = cmds.remove(0);
 		
 		// Tell HTML where it came from...
-		// for the moment this is just wikipedia 8^)
-		source( cmds.remove( cmds.size()-1 ));
-		if (!source().equals("wikipedia"))
-			Audit.log("wrong location: "+ source() );
-		
-		String locator = cmds.remove(cmds.size()-1);
-		if (!locator.equals("from"))
-			Audit.log("wrong locator: "+ locator );
-		
-		if (cmd.equals( "get" )) {
-			// "nelson mandela" => "Nelson_Mandela"
-			String title = cmds.normalise()      // => ["nelson", "mandela"]
-					.capitalise()                // => ["Nelson", "Mandela"]
-					.toString( Strings.UNDERSC );// => "Nelson_Mandela"
-			String cacheName = cache + title +"."+ source();
+		String location = cmds.remove( cmds.size()-1 );
+		url = sourceLoc.get( location );
+		if (null == url)
+			Response.notOkay( "you're using an incorrect location "+ location );
+		else {
+			String locator = cmds.remove(cmds.size()-1);
+			if (!locator.equals("from"))
+				Audit.log("wrong locator: "+ locator );
 			
-			if (new File( cacheName ).exists()) {
-				rc = new Strings( "\""+ cacheName +"\"" );
-				audit.debug( "Found: "+ rc );
-
-			} else {
-				try (Http http = new Http( url+title )) {
-					
-					audit.debug( "Downloading: "+ cache+title );
-					if (http.responseCode() == 200) {
-						Fs.stringToFile(
-								cacheName,
-								http.response()
-						);
-						rc = new Strings( "\""+ cacheName +"\"" );
+			if (cmd.equals( "get" )) {
+				// "nelson mandela" => "Nelson_Mandela"
+				String title = cmds.normalise()      // => ["nelson", "mandela"]
+						.capitalise()                // => ["Nelson", "Mandela"]
+						.toString( Strings.UNDERSC );// => "Nelson_Mandela"
+				String cacheName = Fs.root()+ location +File.separator+ title +".html";
+				
+				if (new File( cacheName ).exists()) {
+					rc = new Strings( "\""+ cacheName +"\"" );
+					audit.debug( "Found: "+ rc );
+	
+				} else {
+					try (Http http = new Http( url+title )) {
+						
+						audit.debug( "Downloading: "+ cacheName );
+						if (http.responseCode() == 200) {
+							Fs.stringToFile(
+									cacheName,
+									http.response()
+							);
+							rc = new Strings( "\""+ cacheName +"\"" );
+						}
+						
+					} catch (IOException e) {
+						e.printStackTrace();
 					}
-					
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-		}	}
+		}	}	}
 		audit.out( rc.toString() );
 		return rc;
 //	}

@@ -1,21 +1,27 @@
 get the queen elizabeth the second page from wikipedia:
 		Ok, got the queen elizabeth the second page from wikipedia.
-
-retrieve the attribute values .
-
+retrieve the attribute values:
+	According to wikipedia , "Reign" , "Coronation" , "Predecessor" , "Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue ; Detail" , "Father" , "Mother" , "Religion" , "Signature".
 retrieve the born date from this page:
 		According to wikipedia , the born date is 21 April 1926.
+retrieve the born place from this page:
+		According to wikipedia , the born place is Mayfair , London , England.
+retrieve the born name  from this page:
+		According to wikipedia , the born name is Princess Elizabeth of York.
+retrieve the born value from this page:
+		According to wikipedia , the born value is Princess Elizabeth of York ; 21 April 1926 ; Mayfair , London , England.
 
 
 get the france page from wikipedia:
 		Ok, got the france page from wikipedia.
-
 retrieve the capital name from this page:
 		According to wikipedia , the capital name is Paris.
 		
+		
 get the eiffel tower page from wikipedia:
 		ok, got the eiffel tower page from wikipedia.
-retrieve the header list height.
-
-retrieve the attribute values.
+retrieve the header list height:
+		i don't understand , retrieve the header list height.
+retrieve the attribute values:
+		According to wikipedia , "Preceded by" , "Surpassed by" , "Type" , "Location" , "Coordinates" , "Construction started" , "Completed" , "Opening" , "Owner" , "Management" , "Architectural" , "Tip" , "Top floor" , "Floor count" , "Lifts / elevators" , "Architect ( s )" , "Structural engineer" , "Main contractor".
 		
