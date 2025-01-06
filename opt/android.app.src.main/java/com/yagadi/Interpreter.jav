@@ -2,6 +2,8 @@ package com.yagadi;
 
 import org.enguage.Enguage;
 
+import java.util.Objects;
+
 public class Interpreter implements Runnable {
 
     private final MainActivity context;
@@ -15,13 +17,13 @@ public class Interpreter implements Runnable {
         callback = cb;
     }
 
-	public void run() {
-		String location = Enguage.RW_SPACE;
-		try {
-			location = Objects.requireNonNull(context.getExternalFilesDir(null)).getPath();
-		} catch (NullPointerException ignore) {}
-		
-		callback.callback(
-			new Enguage( location ).mediateDefaultDebug( utterance )
-		);
-}	}
+    public void run() {
+        String location = Enguage.RW_SPACE;
+        try {
+            location = Objects.requireNonNull(context.getExternalFilesDir(null)).getPath();
+        } catch (NullPointerException ignore) {}
+
+        callback.callback(
+                new Enguage( location ).mediateDefaultDebug( utterance )
+        );
+}   }

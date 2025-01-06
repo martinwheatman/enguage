@@ -63,7 +63,9 @@ public class InfoBox {
 	private static String decodeSource( String fname ) {
 		// "./selftest/wikipedia/topic.html" => "wikipedia"
 		String[] source = fname.split( "/" );
-		return source[ 2 ];
+		// can't be certain of the length of the path...
+		// ...so take if from the end!
+		return source[ source.length - 2 ];
 	}
 
 	private static String topic = ""; // e.g. "Queen Elizabeth The Second"

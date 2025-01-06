@@ -12,6 +12,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -54,9 +55,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         ImageButton btn_mic = findViewById(R.id.mic);
         btn_mic.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                promptSpeechInput();
-            }
+            public void onClick(View v) {promptSpeechInput();}
         });
 
         Assets.context( this );
@@ -110,7 +109,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     public void think( String utterance ) {
         //display messages in IM format in linear layout
         final LinearLayout ll_messages = findViewById( R.id.ll_messages );
-        ll_messages.addView( createTv( utterance,    getResources().getColor(R.color.colorPrimary), true ), 0);
+        final ScrollView scrollView = findViewById(R.id.scrollView);
+
+        ll_messages.addView( createTv( utterance,    getResources().getColor(R.color.colorPrimary), true ), ll_messages.getChildCount());
+        // Scroll to the bottom after adding the new message
+        scrollView.post(new Runnable() {
+            @Override
+            public void run() {
+                scrollView.fullScroll(ScrollView.FOCUS_DOWN);
+            }
+        });
         Log.e( ">>>>>>>>>>UTTERANCE>>> ", utterance);
 
         thinker = new Interpreter(this, utterance, new Callback() {
@@ -134,7 +142,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         //display messages in IM format in linear layout
         final LinearLayout ll_messages = findViewById( R.id.ll_messages );
-        ll_messages.addView( createTv( reply, getResources().getColor(R.color.colorPrimaryDark), false), 0);
+        final ScrollView scrollView = findViewById(R.id.scrollView);
+
+        ll_messages.addView( createTv( reply, getResources().getColor(R.color.colorPrimaryDark), false), ll_messages.getChildCount());
+        // Scroll to the bottom after adding the new message
+        scrollView.post(new Runnable() {
+            @Override
+            public void run() {
+                scrollView.fullScroll(ScrollView.FOCUS_DOWN);
+            }
+        });
 
         if (null != tts) {
             tts.stop();
@@ -147,17 +164,15 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        switch (requestCode) {
-            case REQUEST_SPEECH:
-                if (resultCode == RESULT_OK && null != data) {
-                    ArrayList<String> saidArray =
-                            data.getStringArrayListExtra( RecognizerIntent.EXTRA_RESULTS );
-                    think( saidArray.get( 0 ));
-                }
-                break;
-            default:
+        if (requestCode == REQUEST_SPEECH) {
+            if (resultCode == RESULT_OK && null != data) {
+                ArrayList<String> saidArray =
+                        data.getStringArrayListExtra( RecognizerIntent.EXTRA_RESULTS);
+                if (saidArray != null) think( saidArray.get(0) );
+            }
+        } else {
                 throw new IllegalStateException("Unexpected value: " + requestCode);
-        }    }
+    }   }
 
     @Override
     public void onPause() {

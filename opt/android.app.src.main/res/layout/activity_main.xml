@@ -21,6 +21,7 @@
         android:src="@drawable/enguage_logo"/>
 
     <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/grey"
@@ -30,7 +31,7 @@
         <LinearLayout
             android:id="@+id/ll_messages"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="50dp"
             android:layout_margin="10dp">
@@ -53,9 +54,11 @@
             android:background="@color/white"
             android:contentDescription="@string/imageButton"
             android:scaleType="center"
-            android:scaleX="1.5"
-            android:scaleY="1.5"
-            android:src="@mipmap/ic_mic_round" />
+            android:src="@mipmap/ic_mic_round"
+            android:visibility="visible"
+            tools:visibility="visible"
+            android:scaleX="0.5"
+            android:scaleY="0.5"/>
 
     </LinearLayout>
 
