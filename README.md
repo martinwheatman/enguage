@@ -6,11 +6,11 @@ so, you can  _compute ideas_  with words.
 Understanding is, essentially, the  _effective sharing of ideas_.
 In short, ideas can be shared with (i.e. created within) a machine using,
 the [meta-]langauge:
-+ "i can say ...",
-+ "where ... is a value",
+- "i can say ...",
+- "where ... is a value",
 
 and meaning can be added by saying
-+ "this implies ...".
+- "this implies ...".
 
 Before an utterance is made,
 and to show this has been  _effective_,
