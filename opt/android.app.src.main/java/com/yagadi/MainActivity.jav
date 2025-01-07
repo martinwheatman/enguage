@@ -1,8 +1,10 @@
 package com.yagadi;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
@@ -38,10 +40,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         return ttsInitialised && AudioManager.RINGER_MODE_NORMAL == am.getRingerMode();
     }
 
+    @SuppressLint("SourceLockedOrientationActivity")
     @Override
     protected void onCreate( Bundle savedInstanceState ) {
         super.onCreate( savedInstanceState );
         setContentView( R.layout.activity_main );
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 
         tts=new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
             @Override
@@ -76,8 +80,6 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,
                 Locale.getDefault());
-//        intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE,
-//                "org.enguage.demo");
         intent.putExtra(RecognizerIntent.EXTRA_PROMPT,
                 getString(R.string.speech_prompt));
 
@@ -106,12 +108,17 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         return tv;
     }
 
-    public void think( String utterance ) {
-        //display messages in IM format in linear layout
+    private void displayAsIM(String utterance, boolean user ) {
         final LinearLayout ll_messages = findViewById( R.id.ll_messages );
         final ScrollView scrollView = findViewById(R.id.scrollView);
-
-        ll_messages.addView( createTv( utterance,    getResources().getColor(R.color.colorPrimary), true ), ll_messages.getChildCount());
+        ll_messages.addView(
+                createTv(
+                        utterance,
+                        getResources().getColor(user?R.color.colorPrimary:R.color.colorPrimaryDark),
+                        user
+                ),
+                ll_messages.getChildCount()
+        );
         // Scroll to the bottom after adding the new message
         scrollView.post(new Runnable() {
             @Override
@@ -119,7 +126,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 scrollView.fullScroll(ScrollView.FOCUS_DOWN);
             }
         });
-        Log.e( ">>>>>>>>>>UTTERANCE>>> ", utterance);
+        // log it
+        Log.e( ">>>>>>>>>>"+(user?"UTTERANCE":"REPLY")+">>> ", utterance);
+    }
+    public void think( String utterance ) {
+        //display in IM format in linear layout
+        displayAsIM( utterance, true );
 
         thinker = new Interpreter(this, utterance, new Callback() {
             public void callback( String r ) {
@@ -135,24 +147,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         thread.start();
     }
     public void reply( String reply ) {
-
-        //Toast.makeText( getApplicationContext(), toSpeak, Toast.LENGTH_SHORT ).show();
-        Log.e ( ">>>>>>>>>>>REPLY>>> ", reply );
-        Audit.log("tts is NULL!" );
-
-        //display messages in IM format in linear layout
-        final LinearLayout ll_messages = findViewById( R.id.ll_messages );
-        final ScrollView scrollView = findViewById(R.id.scrollView);
-
-        ll_messages.addView( createTv( reply, getResources().getColor(R.color.colorPrimaryDark), false), ll_messages.getChildCount());
-        // Scroll to the bottom after adding the new message
-        scrollView.post(new Runnable() {
-            @Override
-            public void run() {
-                scrollView.fullScroll(ScrollView.FOCUS_DOWN);
-            }
-        });
-
+        displayAsIM( reply, false );
         if (null != tts) {
             tts.stop();
             tts.speak( reply, TextToSpeech.QUEUE_FLUSH, null );
