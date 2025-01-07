@@ -133,7 +133,6 @@ public class Overlay {
 	
 	private static final int  DEFAULT_HIGHEST = -1; // 0, 1, ..., n => 1+n; -1 == detached
 	private static       int  highest = DEFAULT_HIGHEST; // 0, 1, ..., n => 1+n; -1 == detached
-	private static final int  highest() {return highest;}
 	private static final void highest( int n ) {highest = n;}
 	
 	private static final void countOverlays() {
@@ -148,17 +147,10 @@ public class Overlay {
 	
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
-	// --- create/delete versions
+	// --- create/delete overlays
 	// ---
-	public  static boolean exists() {
-		return Fs.exists( root + series + Link.EXT );
-	}
-	public  static void    append() {
-		new File( nth( ++highest )).mkdirs();
-	}
-	public  static void    remove() {
-		Fs.destroy( nth( highest-- ));
-	}
+	private static void append() {new File( nth( ++highest )).mkdirs();}
+	private static void remove() {Fs.destroy( nth( highest-- ));}
 	
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
@@ -174,7 +166,7 @@ public class Overlay {
 		Strings rc = Response.okay();
 		if (!attached()) {
 			attached( true );
-			//
+			
 			root( userId );
 			set( get()); // set singleton
 			String cwd = System.getProperty( "user.dir" );
@@ -182,11 +174,8 @@ public class Overlay {
 			
 			//audit.debug( "attaching to "+ new File( cwd ).getName() )
 			Link.fromString( root + series, cwd );
-			//audit.debug( "Linking: "+ root +"=+="+ series +" to"+ cwd )
-			//
+			
 			countOverlays();
-			while (highest() < LOWEST)
-				append(); // side effect - increments highest
 		}
 		if (highest < 0) {
 			audit.debug( "No such series: "+ userId );
@@ -221,9 +210,7 @@ public class Overlay {
 			combineWithLower( highest );
 			//showVersions()
 			highest--;
-		}
-		append();
-	}
+	}	}
 	private static void consolidate() {
 		if (attached()) {
 			int penultimate = highest-1;
@@ -239,8 +226,7 @@ public class Overlay {
 			
 			// reset overlay count
 			countOverlays();
-		}
-	}
+	}	}
 	
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
@@ -333,7 +319,7 @@ public class Overlay {
 	// ------------------------------------------------------------------------
 	// --- Transactions
 	// ---
-	public  static void startTxn() { append();}
+	public  static void startTxn() {append();}
 	public  static void undoTxn()  {
 		if (highest > LOWEST) {
 			remove(); // this (empty!)
@@ -349,52 +335,76 @@ public class Overlay {
 	// ------------------------------------------------------------------------
 	// --- perform "overlay [attach|detach|...] <args>"
 	// ---
-	private static Strings doCommitHelper( String value ) {
-		Strings rc = Response.okay();
+	private static Strings doCommitHelper( Strings values ) {
+		
+		String value = values.toString();
+		
 		if (value.equals( "" ))
 			commitTxn();
+		
 		else if (value.equals( "full" ))
 			commit();
+		
 		else
-			rc = Response.notOkay();
-		return rc;
+			return Response.notOkay();
+		
+		return Response.okay();
+	}
+	// ------------------------------------------------------------------------
+	// ------------------------------------------------------------------------
+	// --- user level inspection - called from interpret
+	// ---
+	private static String toStringIndented(String s) {
+		return s.replace( "\n", "\n"+Audit.indent());
+	}
+	private static void showVersions( String fname ) {
+		Audit.log( "versions: >"+ fname +"<" );
+		if (fname.equals("")) fname = "i/needs";
+		for (int n = 0; n <= highest; n++) {
+			String file = Fs.stringFromFile( "selftest/uid/"+ n +"/"+ fname );
+			file = file.equals( "" ) ? "-" : file.replace("\n     ","");
+			Audit.log( toStringIndented( n +": " +file ));
+	}	}
+	private static Strings usage( Strings argv ) {
+		audit.debug( "Usage: attach <series>\n"
+		                 +Audit.indent() +"     : detach\n"
+		                 +Audit.indent() +"     : save\n"
+		                 +Audit.indent() +"     : count\n"
+		                 +Audit.indent() +"given: "+ argv.toString( Strings.CSV ));
+		return Response.notOkay();
 	}
 	public static Strings perform( Strings argv ) {
 		
-		Strings rc = Response.okay();
-		int argc = argv.size();
+		int    argc = argv.size();
+		String cmd  = argv.remove( 0 );
 		
-		String  cmd    = argv.remove( 0 );
-		
-		if (cmd.equals( "attach" )) {
-			rc = attach( argv.toString() );
+		if (cmd.equals( "attach" ))
+			return attach( argv.toString() );
 				
-		} else if (cmd.equals( "detach" ) && (1 == argc)) {
+		else if (cmd.equals( "detach" ) && (1 == argc))
 			detach();
 			
-		} else if (cmd.equals( "count" ) && (1 == argc)) {
+		else if (cmd.equals( "count" ) && (1 == argc))
 			// Remember, 0 => 1, 0,1 => 2: should be consecutive!
-			rc = Response.okay(""+(1 + highest));
+			return Response.okay(""+(1 + highest));
 			
-		} else if (cmd.equals( "start"  ) && (1 == argc) ) {
+		else if (cmd.equals( "start"  ) && (1 == argc ))
 			startTxn();
 			
-		} else if (cmd.equals( "undo"  ) && (1 == argc) ) {
+		else if (cmd.equals( "undo"  ) && (1 == argc))
 			undoTxn();
 			
-		} else if (cmd.equals( "destroy"  ) && (1 == argc) ) {
+		else if (cmd.equals( "destroy"  ) && (1 == argc))
 			destroyTxns();
+
+		else if (cmd.equals( "versions" ))
+			showVersions( argv.toString( Strings.CONCAT ));
+	
+		else if (cmd.equals( "commit" ))
+			return doCommitHelper( argv );
 			
-		} else if (cmd.equals( "commit" )) {
-			rc = doCommitHelper( argv.toString() );
-			
-		} else {
-			rc = Response.notOkay();
-			audit.debug( "Usage: attach <series>\n"
-			                 +"     : detach\n"
-			                 +"     : save\n"
-			                 +"     : count\n"
-			                 +"given: "+ argv.toString( Strings.CSV ));
-		}
-		return rc;
+		else
+			return usage( argv );
+		
+		return Response.okay();
 }	}

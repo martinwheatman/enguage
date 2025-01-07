@@ -45,4 +45,7 @@ On "swap SELECTION to NAME":
 ## Check it works on things that don't exist...
 #] deselect fred : ok.
 #] select fred as tmp.
+
+## To clear up, all tests should end with...
+#] ok.
  
