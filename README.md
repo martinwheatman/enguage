@@ -1,7 +1,20 @@
 # Machine Understanding
 
 Enguage is a  _Turing Complete_  speech interpreter;
-so, you can  _do_  things with words.
+so, you can  _compute ideas_  with words.
+
+Understanding is, essentially, the  _effective sharing of ideas_.
+In short, ideas can be shared with (i.e. created within) a machine using,
+the [meta-]langauge:
++ "i can say ...",
++ "where ... is a value",
+
+and meaning can be added by saying
++ "this implies ...".
+
+Before an utterance is made,
+and to show this has been  _effective_,
+these implications can be listed with "what is implied by ..."
 
 [Installation Instructions](doc/install.md)
 
@@ -12,25 +25,21 @@ For example, defining a [factorial function](etc/rpts/maths/the-of-is-%2Bwhat_is
 - "The factorial of 1 is 1."
 - "The factorial of N is N times the factorial of N minus 1."
 
-Enguage will choose the most appropriate interpretation between these tow interpretations.
+Enguage will choose the most appropriate interpretation between these two interpretations.
 
-This innovative approach aims to make computing more accessible by reducing the reliance on written source code and with complex syntaxes, and, screens and keyboards.
-
-It is a Turing-complete speech interpreter that facilitates the arbitrary transformation of utterances.
+Computing is directly accessible; the arbitrary transformation of utterances enriched semantics and reduces the reliance on written software and, ultimately, screens and keyboards.
 
 ## Machine Understanding vs. AI
-Enguage uses language deterministically whereas AI, particularly LLMs, generate text in a probablistic manner.
+Enguage uses speech deterministically whereas AI, particularly LLMs, generate text in a probablistic manner. This can be useful in a creative industry but Machine Understanding is concerned with the computation, not regurgitation, of ideas.
 
-Understanding is the sharing of ideas, and ideas can be shared with (i.e. created within) a machine using the [meta-]langauge "i can say ...", "where ... is a phrase", and meaning can be added by saying "this implies ...". Before an utterance is made, its implications can be listed with "what is implied by ..."
-
-Thus, natural language can be transformed into precise computational instructions and algortihms are transparent.
+Thus, speech can be forms precise computational instructions. and algortihms become transparent.
 
 This methodology aligns with the principles of the [Ordinary Language Philosophers](https://en.wikipedia.org/wiki/Ordinary_language_philosophy),
-which emphasizes the importance of understanding meaning directly, without relying on a dualistic representation, such as source code translating into machine code.
+which emphasizes the importance of conveying directly, without relying on some underlying logic, such as Turing Equivalence between source and machine code.
 
 ### Use Enguage
 
-Read [contributing.md](doc/contributing.md) to get started contributing to Enguage!
+Read [this](doc/contributing.md) to start contributing to Enguage!
 See [examples](doc/examples.md).
 
 [Applying this Philosophy](doc/philosophy.md)

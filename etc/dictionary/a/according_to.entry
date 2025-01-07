@@ -12,11 +12,11 @@ On "what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY according to SOURCE",
 On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY":
 	get the ENTITY page from SOURCE;
 	if not, reply "sorry, ENTITY is not on SOURCE";
-	get the ATTRIBUTE from this page;
+	get the ATTRIBUTE;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
-	get the header value ATTRIBUTE from this page;
+	get the header value ATTRIBUTE;
 	if so, reply "ok, ...";
-	get the header list ATTRIBUTE from this page;
+	get the header list ATTRIBUTE;
 	if so, reply "sorry, is that ...";
 	reply "sorry, ENTITY does not have a ATTRIBUTE value".
 
@@ -79,5 +79,5 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #] 2023 estimate population: i don't understand , 2023 estimate population.
 #] 2025 estimate population: According to wikipedia , the 2025 estimate of Israel is 10 , 9 , 800 93 rd ).
 
-#] get the attribute values from this page:
+#] get the attribute values:
 #]		According to wikipedia , "Capital and largest city" , "Official language" , "Special status" , "Ethnic groups ( 2022 est . )" , "Religion ( 2022 est . )" , "Demonym ( s )" , "Government" , "â  ¢ & # 160 ; President" , "â  ¢ & # 160 ; Prime Minister" , "â  ¢ & # 160 ; Knesset Speaker" , "â  ¢ & # 160 ; Chief Justice" , "Legislature" , "â  ¢ & # 160 ; Declaration of independence" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Water ( % )" , "â  ¢ & # 160 ; 2025 estimate" , "â  ¢ & # 160 ; 2022 census" , "â  ¢ & # 160 ; Density" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "Gini & # 160 ; ( 2021 )" , "HDI & # 160 ; ( 2022 )" , "Currency" , "â  ¢ & # 160 ; Summer ( DST )" , "Drives on" , "Calling code" , "ISO 3166 code" , "Internet TLD".

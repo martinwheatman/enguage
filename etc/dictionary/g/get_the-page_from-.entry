@@ -3,66 +3,66 @@
 On "get the PHRASE-QUERY page from LOCATION",
 	perform "http get QUERY from LOCATION";
 	if not, reply "sorry, this page at LOCATION was not found";
-	set cached_page to ... ;
+	set page to ... ;
 	reply "ok, got the QUERY page from LOCATION".
 
 ##
 ## ...and then:
 ##
-On "get the PHRASE-VALUE from this page",
-	get the VALUE from CACHED_PAGE.
+On "get the PHRASE-VALUE",
+	get the VALUE from PAGE.
 
-On "get the PHRASE-VALUE from CACHED_PAGE":
-	perform "infobox get VALUE CACHED_PAGE";
+On "get the PHRASE-VALUE from PAGE":
+	perform "infobox get VALUE PAGE";
 	if not, say so;
 	reply "ok, the VALUE is ...".
 
-On "get the header list PHRASE-ATTR from this page",
-	get the header list ATTR from CACHED_PAGE.
+On "get the header list PHRASE-ATTR",
+	get the header list ATTR from PAGE.
 
-On "get the header list PHRASE-ATTR from CACHED_PAGE",
-	perform "infobox list header ATTR CACHED_PAGE".
+On "get the header list PHRASE-ATTR from PAGE",
+	perform "infobox listHeader ATTR PAGE".
 
-On "get the header value PHRASE-ATTR from this page",
-	get the header value PHRASE-ATTR from CACHED_PAGE",
+On "get the header value PHRASE-ATTR",
+	get the header value PHRASE-ATTR from PAGE.
 	
-On "get the header value PHRASE-ATTR from CACHED_PAGE",
-	perform "infobox header value ATTR CACHED_PAGE".
+On "get the header value PHRASE-ATTR from PAGE",
+	perform "infobox headerValue ATTR PAGE".
 
-On "get the PHRASE-ATTRIBUTE from the PHRASE-GROUP group on this page":
-	perform "infobox group GROUP ATTRIBUTE CACHED_PAGE";
+## This gets called indirectly from according_to from
+## --->  (InfoBox).doListHdr()  <---
+On "get the PHRASE-ATTR from the PHRASE-GROUP group on this page":
+	perform "infobox group GROUP ATTR PAGE";
 	if so, reply "ok, ...";
 	reply "sorry not done".
 
-On "get the attribute values from this page":
-	perform "infobox list values CACHED_PAGE";
+On "get the attribute values":
+	perform "infobox listValues PAGE";
 	if not, say so;
 	reply "ok, ...".
 	
 #]	get the queen elizabeth the second page from wikipedia:
 #]		Ok, got the queen elizabeth the second page from wikipedia.
-#]	get the attribute values from this page:
+#]	get the attribute values:
 #]		According to wikipedia , "Reign" , "Coronation" , "Predecessor" , "Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue ; Detail" , "Father" , "Mother" , "Religion" , "Signature".
-#]	get the born date  from this page:
+#]	get the born date :
 #]		According to wikipedia , the born date is 21 April 1926.
-#]	get the born place from this page:
+#]	get the born place:
 #]		According to wikipedia , the born place is Mayfair , London , England.
-#]	get the born name  from this page:
+#]	get the born name :
 #]		According to wikipedia , the born name is Princess Elizabeth of York.
-#]	get the born value from this page:
+#]	get the born value:
 #]		According to wikipedia , the born value is Princess Elizabeth of York ; 21 April 1926 ; Mayfair , London , England.
-#]
-#]
+
 #]	get the france page from wikipedia:
 #]		Ok, got the france page from wikipedia.
-#]	get the capital name from this page:
+#]	get the capital name:
 #]		According to wikipedia , the capital name is Paris.
-		
 		
 #]	get the eiffel tower page from wikipedia:
 #]		ok, got the eiffel tower page from wikipedia.
-#]	get the header list height:
-#]		i don't understand , get the header list height.
-#]	get the attribute values from this page:
+#]	get the attribute values:
 #]		According to wikipedia , "Preceded by" , "Surpassed by" , "Type" , "Location" , "Coordinates" , "Construction started" , "Completed" , "Opening" , "Owner" , "Management" , "Architectural" , "Tip" , "Top floor" , "Floor count" , "Lifts / elevators" , "Architect ( s )" , "Structural engineer" , "Main contractor".
+
+#] Ok.
 	

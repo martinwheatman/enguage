@@ -1,6 +1,0 @@
-# so - all part of why
-# e.g. i am baking a cake so i need 3 eggs
-# BUG: Should be: CAUSE so WHAT, but this interferes with WHAT because CAUSE
-#      Leaking of values?  Values shouldn't be matched on load!?
-
-On "SAID-SOCAUSE so SAID-SOWHAT", SOWHAT because SOCAUSE.

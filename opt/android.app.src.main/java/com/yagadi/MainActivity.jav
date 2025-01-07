@@ -129,6 +129,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         // log it
         Log.e( ">>>>>>>>>>"+(user?"UTTERANCE":"REPLY")+">>> ", utterance);
     }
+    public void clearUI() {
+        final LinearLayout linearLayout = findViewById( R.id.ll_messages );
+        if (linearLayout != null)
+            linearLayout.removeAllViewsInLayout();
+    }
     public void think( String utterance ) {
         //display in IM format in linear layout
         displayAsIM( utterance, true );

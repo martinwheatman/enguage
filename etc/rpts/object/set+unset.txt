@@ -12,7 +12,7 @@ On "set VAR to QUOTED-VALUE":
 On "set VAR to for", set VAR to 4.
 
 On "set   the value of VAR to PHRASE-VALUE", set VAR to VALUE.
-On "get   the value of VAR", perform "variable get VAR".
+##On "get   the value of VAR", perform "variable get VAR".
 On "unset the value of VAR", perform "variable unset VAR".
 
 On "set VAR to the evaluation of NUMERIC-VALUE":
@@ -52,7 +52,7 @@ On "VAR gets set to PHRASE-VALUE", set VAR to VALUE.
 # ENTITY's ATTRIBUTE
 On "set   the ATTRIBUTE of ENTITY to PHRASE-VALUE",
                                         attribute   set  ENTITY ATTRIBUTE VALUE.
-On "get   the ATTRIBUTE of ENTITY",     attribute   get  ENTITY ATTRIBUTE.
+##On "get   the ATTRIBUTE of ENTITY",     attribute   get  ENTITY ATTRIBUTE.
 On "is    the ATTRIBUTE of ENTITY set", attribute isSet  ENTITY ATTRIBUTE.
 On "is    the ATTRIBUTE of ENTITY set to PHRASE-VALUE",
                                         attribute equals ENTITY ATTRIBUTE VALUE.

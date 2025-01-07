@@ -52,10 +52,10 @@ public class Tag {
 				if (nxt.equals( "/" )) // consumed ">" ?
 					si.next(); // no, consume ">" -- found STANDALONE <tag/>
 				else {  // look for children....
-					Tag tmp;
 					while (si.hasNext()) {
-						cont.add( tmp = new Tag( si ));
-						if (tmp.name.equals("")) //.name().equals( t.name ))
+						Tag tmp = new Tag( si );
+						cont.add( tmp );
+						if (tmp.name.equals(""))
 							break;
 		}	}	}	}
 		name = nm;
@@ -154,17 +154,17 @@ public class Tag {
 				));
 	}
 	public boolean equals( Tag pattern ) {
-		return  Plural.singular(  prefix.toString()).equals( Plural.singular( pattern.prefix().toString()))
+		return  Plural.singular(  prefix() ).equals( Plural.singular( pattern.prefix().toString()))
 			&& attributes().matches( pattern.attributes()) // not exact!!!
 			&& children().equals( pattern.children());
 	}
 	public boolean matches( Tag pattern ) {
-		return Plural.singular( prefix().toString()).contains( Plural.singular( pattern.prefix().toString()))
+		return Plural.singular( prefix() ).contains( Plural.singular( pattern.prefix().toString()))
 			&& attributes().matches( pattern.attributes())
 			&&    children().matches( pattern.children());
 	}
 	public boolean matchesContent( Tag pattern ) {
-		return Plural.singular( prefix().toString()).contains( Plural.singular( pattern.prefix().toString()))
+		return Plural.singular( prefix()).contains( Plural.singular( pattern.prefix().toString()))
 				&& children().matches( pattern.children());
 	}
 
@@ -244,7 +244,7 @@ public class Tag {
 			
 			Audit.decr();
 	}	}
-	public static void main( String argv[]) {
+	public static void main( String[] argv) {
 		if (argv.length > 0) {
 			treePrint(
 				new Tag(

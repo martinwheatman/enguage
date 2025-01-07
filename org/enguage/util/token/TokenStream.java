@@ -267,7 +267,7 @@ public class TokenStream implements AutoCloseable {
 	public String getString() {return getNext().string();}
 	
 	public  boolean expectLiteral( String expected ) {
-		//audit.in( "expectLiteral", "expected="+ expected );
+		//audit.in( "expectLiteral", "expected="+ expected )
 		boolean rc = false;
 		if (hasNext()) {
 			Token t = getNext();
@@ -280,7 +280,7 @@ public class TokenStream implements AutoCloseable {
 					+ ", col:"+ col(t.string().length())
 				);
 		}
-		//audit.out( rc );
+		//audit.out( rc )
 		return rc; 
 	}
 	public  boolean expectEither( String sep, String term ) {
@@ -288,7 +288,7 @@ public class TokenStream implements AutoCloseable {
 		if (hasNext()) {
 			Token t = getNext();
 			rc = t.equals( sep );
-			if (!rc)
+			if (!rc) {
 				if (t.equals( term ))
 					putBack();
 				else
@@ -299,7 +299,7 @@ public class TokenStream implements AutoCloseable {
 						", col="+ col(t.string().length())
 
 					);
-		}
+		}	}
 		return rc;
 	}
 	public boolean parseLiteral( String target ) {
@@ -354,7 +354,7 @@ public class TokenStream implements AutoCloseable {
 	//
 	public static void main( String[] args ) {
 		Audit.resume();
-		//Audit.on();
+		//Audit.on()
 		String[] testStrings =
 			{	// non-breaking space is 1 char
 //				"<td> Martin&#160;Wheatman</td>",

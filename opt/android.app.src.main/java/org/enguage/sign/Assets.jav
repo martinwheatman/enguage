@@ -49,7 +49,13 @@ public class Assets {
 		if (!cmds.isEmpty()) {
 
 			String cmd = cmds.remove( 0 );
-			if (!cmds.isEmpty() && (cmd.equals("torch") || cmd.equals("light"))) {
+			if (cmd.equals("clear")) {
+				if (context != null) {}
+					context.clearUI();
+					rc = Response.okay();
+				}
+
+			} else if (!cmds.isEmpty() && (cmd.equals("torch") || cmd.equals("light"))) {
 
 				CameraManager cm = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
 				int defaultLevel = 0, maximumLevel = 0;

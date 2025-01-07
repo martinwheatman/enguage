@@ -9,21 +9,13 @@ import org.enguage.util.sys.Fs;
 import org.enguage.util.token.TokenStream;
 
 public class TagStream {
-	//private static final Audit audit = new Audit( "TagStream" );
 	
 	private final TokenStream tokenStream;
 	
-	public TagStream( TokenStream ts ) {
-		tokenStream = ts;
-	}
+	public TagStream( TokenStream ts ) {tokenStream = ts;}
 	
-	public boolean hasNext() {
-		return tokenStream.hasNext();
-	}
-	
-	public Tag getNext() {
-		return new Tag( tokenStream );
-	}
+	public boolean hasNext() {return tokenStream.hasNext();}
+	public Tag getNext() {    return new Tag( tokenStream );}
 	
 	private static void treePrint( Tag t ) {
 		
@@ -66,7 +58,7 @@ public class TagStream {
 				Audit.decr();
 	}	}
 	
-	// Test code
+	// == Test code ==========================
 	public static void main( String[] args ) {
 		Fs.root( "." );
 		

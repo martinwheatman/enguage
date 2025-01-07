@@ -1,5 +1,0 @@
-i am baking a cake therefore i need 3 eggs:
-                       ok , you need 3 eggs because you're baking a cake.
-what do i need:        you need 3 eggs.
-am i baking a cake:    yes, you're baking a cake.
-why do i need 3 eggs:  because you're baking a cake.

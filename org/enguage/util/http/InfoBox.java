@@ -17,14 +17,53 @@ import org.enguage.util.token.TokenStream;
 
 public class InfoBox {
 	
-	private InfoBox() {} // 'static' class
-	
 	public  static final int      ID = 113445711;
 	private static final String NAME = "Infobox";
 	private static final Audit audit = new Audit( NAME );
-
+	
+	/* Infobox: is an html table with the class="infobox vcard"
+	 *          it is a 2 column table of th and td tags.
+	 *          This class reads and presents it as an Attributes list.
+	 *          E.g.:
+	 *          +-------------------+----------------------------+
+	 *          |                                                |
+	 *          +-------------------+----------------------------+
+	 *          | Born              | Princess Elizabeth of York |
+	 *          |                   | 21 April 1926              |
+	 *          |                   | Mayfair London England     |
+	 *          +-------------------+----------------------------+
+	 *
+	 *          +-------------------+----------------------------+
+	 *          |                 Height                         |
+	 *          +-------------------+----------------------------+
+	 *          | Architectural     | 300m                       |
+	 *          +-------------------+----------------------------+
+	 *          | Tip               | 330m                       |
+	 *          +-------------------+----------------------------+
+	 *          | Top Floor         | 276m                       |
+	 *          +-------------------+----------------------------+
+	 *          
+	 * For testing, see:- get_the-page_from-.entry
+	 */
+	
+	private static final class Commands {
+		public  static final String      GET = "get";
+		public  static final String LIST_VAL = "listValues";
+		public  static final String LIST_HDR = "listHeader";
+		public  static final String    GROUP = "group";
+		public  static final String  HDR_VAL = "headerValue";
+	}
+	
 	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
 	private static final String           HEADER = "header";
+	
+	private final String fname;
+	private final Attributes attrs;
+	
+	private InfoBox( String fn ) {
+		fname = fn;
+		attrs = HtmlTable.doHtml( new HtmlStream( fname ));
+	}
 	
 	private static String wsrc = "";
 	public  static String wikiSource() {return wsrc;}
@@ -42,7 +81,6 @@ public class InfoBox {
 				{
 					reply.remove( 0, 1 + Response.Type.OK.value().size() );
 				}
-				
 				for (String s : attributing)
 					reply.add( 0, s.equals( "X" ) ? wikiSource() : s );
 			}
@@ -53,7 +91,7 @@ public class InfoBox {
 	}
 
 	// Set in Config.java/config.xml
-	private static Strings attributing = InfoBox.attributing( "according to X," );
+	private static Strings attributing = new Strings( "according to X," ).reverse();
 	public  static Strings attributing() {return attributing;}
 	public  static Strings attributing( String a ) {
 		attributing = new Strings( a ).reverse();
@@ -80,15 +118,17 @@ public class InfoBox {
 		return topic.replace( "_", " " );
 	}
 	
-	private static Attributes listHeaderAttributes( String name, Attributes attrs ) {
+	private Attributes listHeaders( String hname ) {
 		Attributes rc = new Attributes();
 		boolean printMe = false;
 		// extract attributes for the appropriate header
 		ListIterator<Attribute> ni = attrs.listIterator();
 		while (ni.hasNext()) {
 			Attribute a = ni.next(); 
+			
 			if (a.name().equals( HEADER ))
-				printMe = a.value().equalsIgnoreCase( name );
+				printMe = a.value().equalsIgnoreCase( hname );
+			
 			else if (printMe)
 				rc.add( a );
 		}
@@ -106,7 +146,8 @@ public class InfoBox {
 			type = "name";
 		return type;
 	}
-	private static Strings doGet( Strings args, Attributes attrs ) {
+	private Strings doGet( Strings args ) {
+		// get VALUE PAGE
 		Strings rc = null;
 		Strings name = new Strings( args.get( 0 ));
 		// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
@@ -122,7 +163,7 @@ public class InfoBox {
 		else {
 			Strings  subvals = new Strings( value.split( ";" ));
 			
-			rc = new Strings( "sorry, I don't know" );
+			rc = Response.notOkay( "I don't know" );
 			if (type.equals( "date" ))
 				rc = new Strings( Date.getDate( subvals, "sorry, I can't find a date" ));
 				
@@ -159,55 +200,50 @@ public class InfoBox {
 		}
 		return tmp.toString();
 	}
-	private static Strings doList( Strings args, Attributes attrs ) {
-		Strings rc = new Strings();
-		String option = args.remove( 0 ); // "values" or "header"
-
-		if (option.equals( "values" )) {
+	private Strings doListVal( Strings args ) {
+		Strings names = attrs.names();
+		ListIterator<String> ni = names.listIterator();
+		while (ni.hasNext())
+			if (ni.next().equals( HEADER ))
+				ni.remove();
+		
+		return new Strings( names.toString( Strings.DQCSV ));
+	}
+	private Strings doListHdr( Strings args ) {
+		Strings         rc = new Strings();
+		String      header = args.remove( 0 );
+		Attributes headers = listHeaders( header );
+		
+		if (headers.isEmpty())
+			rc = Response.notOkay( "the "+ header +" is not a header" );
+		else {
+			ListIterator<Attribute> ai = headers.listIterator();
+			while (ai.hasNext()) {
+				Attribute adjective = ai.next();
+				String name = removeJunkBeforeColon( adjective.name() );
+				
+				// e.g. "tip height", "Architectural height", ... 
+				// see "according_to" dictionary entry
+				rc.append( name +" "+ header );
+				Repertoires.signs().insert(
+					new Written( 
+						"On \""+ name +" "+ header +"\""
+						+ ", according to wikipedia "
+						+ "what is the "+ name +" of "+ header 
+						+" from "+ topic()
+					).toSign().concept( INFO_BOX_CONCEPT )
+				);
+			}
 			
-			Strings names = attrs.names();
-			ListIterator<String> ni = names.listIterator();
-			while (ni.hasNext())
-				if (ni.next().equals( HEADER ))
-					ni.remove();
+			// [ "tip height", "or", "Architectural height", "or", ... 
+			rc = new Strings( rc.toString( "", " or ", "" ));
 			
-			rc = new Strings( ""+ names.toString( Strings.DQCSV ));
-			
-			
-		} else if (option.equals( HEADER )) {
-			
-			rc = new Strings();
-			String header = args.remove( 0 );
-			Attributes headerAttrs = listHeaderAttributes( header, attrs );
-			
-			if (headerAttrs.isEmpty())
-				rc = Response.notOkay( "the "+ header +" is not a header" );
-			else {
-				ListIterator<Attribute> ai = headerAttrs.listIterator();
-				while (ai.hasNext()) {
-					Attribute adjective = ai.next();
-					String name = removeJunkBeforeColon( adjective.name() );
-					
-					// e.g. "tip height", "Architectural height", ... 
-					// see "according_to" dictionary entry
-					rc.append( name +" "+ header );
-					Repertoires.signs().insert(
-							new Written( 
-										"On \""+ name +" "+ header +"\""
-										+ ", according to wikipedia "
-										+ "what is the "+ name +" of "+ header 
-										+" from "+ topic()
-								).toSign().concept( INFO_BOX_CONCEPT )
-					);
-				}
-				// [ "tip height", "or", "Architectural height", "or", ... 
-				rc = new Strings( rc.toString( "", " or ", "" ));
-				// Let Autoload know we've signs to remove...
-				Autoload.put( INFO_BOX_CONCEPT );
-		}	}
+			// Let Autoload know we've signs to remove...
+			Autoload.put( INFO_BOX_CONCEPT );
+		}
 		return rc;
 	}
-	private static Strings doGroup( Strings args, Attributes attrs  ) {
+	private Strings doGroup( Strings args ) {
 
 		String    group = args.remove(0);
 		String attrName = args.remove(0);
@@ -218,18 +254,19 @@ public class InfoBox {
 		ListIterator<Attribute> ai = attrs.listIterator();
 		while (ai.hasNext()) {
 			Attribute attr = ai.next();
+			
 			if (attr.name().equals( HEADER ))
 				checkMe = attr.value().equalsIgnoreCase(group);
+			
 			else if (checkMe && attr.name().contains( attrName ))
 				rc = new Strings( attr.value());
 		}
 		return rc;
 	}
-	private static Strings doHeader( Strings args, Attributes attrs  ) {
-        args.remove( 0 ); // "value"
-		String param = args.remove( 0 ); // ATTR
+	private Strings doHeaderValue( Strings args ) {
+        String param = args.remove( 0 ); // ATTR
 		
-		Attributes headerAttrs = listHeaderAttributes( param, attrs );
+		Attributes headerAttrs = listHeaders( param );
 		return headerAttrs.size() == 1 ?
 			Response.okay(
 					" the "
@@ -246,9 +283,9 @@ public class InfoBox {
 			);
 	}
 	public  static Strings perform( Strings args ) {
-		
 		audit.in( "perform", "args="+ args.toString( Strings.SQCSV ));
-		Strings rc = Response.notOkay( "i don't understand" );
+		
+		Strings rc = Response.dnu( ""+ args );
 		String cmd = args.remove( 0 );
 
 		// get the filename- last parameter - and set the source && topic
@@ -257,19 +294,27 @@ public class InfoBox {
 		wikiSource( decodeSource( fname )); // e.g. wikipedia
 		topic( decodeTopic( fname ));
 
-		Attributes attrs = HtmlTable.doHtml( new HtmlStream( fname ));
+		InfoBox ib = new InfoBox( fname );
 		
-		if (cmd.equals( "group" ))
-			rc = doGroup( args, attrs );
+		if      (cmd.equals( Commands.GET      ))
+			// get VALUE PAGE
+			rc = ib.doGet( args );
+		
+		else if (cmd.equals( Commands.GROUP    ))
+			// group GROUP NAME PAGE
+			rc = ib.doGroup( args );
 			
-		else if (cmd.equals( "list" ))
-			rc = doList( args, attrs );
+		else if (cmd.equals( Commands.LIST_HDR ))
+			// list [header|values] PAGE
+			rc = ib.doListHdr( args );
 			
-		else if (cmd.equals( "get" ))
-			rc = doGet( args, attrs );
+		else if (cmd.equals( Commands.LIST_VAL ))
+			// list [header|values] PAGE
+			rc = ib.doListVal( args );
 			
-		else if (cmd.equals( "header" ))
-			rc = doHeader( args, attrs );
+		else if (cmd.equals( Commands.HDR_VAL   ))
+			// header value NAME PAGE
+			rc = ib.doHeaderValue( args );
 
 		audit.out( rc );
 		return rc;

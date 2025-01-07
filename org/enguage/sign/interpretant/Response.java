@@ -41,9 +41,11 @@ public class Response {
 
 	private static Strings build( Type t, String s ) {
 		Strings rc = new Strings( t.value() );
-		rc.add( "," );
-		for (String str : new Strings( s.toLowerCase( Locale.getDefault() )))
-			rc.add( str );
+		if (!s.equals( "" )) {
+			rc.add( "," );
+			for (String str : new Strings( s.toLowerCase( Locale.getDefault() )))
+				rc.add( str );
+		}
 		return rc;
 	}
 	private static Strings build( Type t, Strings s ) {
