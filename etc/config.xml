@@ -25,10 +25,10 @@
 		<concepts>
 			<concept id="config/colloquia"           op="load"/>
 			<concept id="config/plural"              op="load"/>
-			<concept id="config/is_like+is_unlike"   op="load"/>
+			<concept id="config/is_like,is_unlike"   op="load"/>
 			<concept id="config/arithmetic"          op="load"/>
-			<concept id="config/spatial+spatially"   op="load"/>
-			<concept id="config/masculine+feminine"  op="load"/>
+			<concept id="config/spatial,spatially"   op="load"/>
+			<concept id="config/masculine,feminine"  op="load"/>
 			<concept id="config/temporal"            op="load"/>
 			<concept id="config/are_transitive"      op="load"/>
 		</concepts>

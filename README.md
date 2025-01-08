@@ -4,12 +4,14 @@ Enguage is a  _Turing Complete_  speech interpreter;
 so, you can  _compute ideas_  with words.
 
 Understanding is, essentially, the  _effective sharing of ideas_.
+So, Machine Understanding is taken to be the  _conveyance of ideas to, and their subseqeunt use to interact with, a machine_ .
+
 In short, ideas can be shared with (i.e. created within) a machine using,
 the [meta-]langauge: "i can say ...", "where ... is a variable";
 and meaning can be added by saying: "this implies ...".
 
 Before an utterance is made,
-and to show this has been  _effective_,
+and to show its  _convenance_  has been  _effective_,
 these implications can be listed with "what is implied by ..."
 
 [Installation Instructions](doc/install.md)

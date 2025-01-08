@@ -15,6 +15,7 @@ public class Similarity {
 
 	private static Attributes similarities = new Attributes();
 	
+	
 	private static boolean load( String name, String load, String from, String to ) {
 		boolean loaded = (null != Autoload.get( name ));
 		if (!loaded) {
@@ -31,16 +32,16 @@ public class Similarity {
 			String existing = similarities.value( synonym );
 			if (!load( synonym, existing, existing, synonym )                      &&
 				!load( synonym, Concept.dictName( existing ), existing, synonym )  && // pick up dictionary naming format
-				!load( synonym+"+"+Plural.plural( synonym ),
-				       existing+"+"+Plural.plural( existing ),  existing, synonym ) &&
-				!load( Plural.plural(  synonym )+"+"+synonym,
-				       Plural.plural( existing )+"+"+existing, existing, synonym ))
+				!load( synonym+Concept.USECASE_CONNECTOR+Plural.plural( synonym ),
+				       existing+Concept.USECASE_CONNECTOR+Plural.plural( existing ),  existing, synonym ) &&
+				!load( Plural.plural(  synonym )+Concept.USECASE_CONNECTOR+synonym,
+				       Plural.plural( existing )+Concept.USECASE_CONNECTOR+existing, existing, synonym ))
 				audit.error( "NOT loaded (existing="+ existing +", syn="+ synonym +", "+ Concept.dictionary( existing )+")!" );
 	}	}
 	private  static void autoUnload( String name ) {
 		if (Autoload.unloadConditionally( name ) ||
-			Autoload.unloadConditionally( name+"+"+Plural.plural( name )) ||
-			Autoload.unloadConditionally( Plural.plural( name )+"+"+name )) ;
+			Autoload.unloadConditionally( name+Concept.USECASE_CONNECTOR+Plural.plural( name )) ||
+			Autoload.unloadConditionally( Plural.plural( name )+Concept.USECASE_CONNECTOR+name )) ;
 	}
 	public  static Strings perform( Strings cmds ) {
 		// e.g. ["create", "want", "need"]

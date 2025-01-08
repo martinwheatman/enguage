@@ -154,16 +154,21 @@ public class Concept {
 		}	}
 		return true;
 	}
+	
+	public static final char USECASE_CONNECTOR = ',';
+	public static final char HOTSPOT_PATTERN   = '#';
+	public static final char BOILERPLATE_SPACE = '_';
+	
 	private static boolean matchSign( Strings utt, String sign ) {
-		Strings allBplate = new Strings( sign, '-' ); // ["to_the_phrase", "reply", ""]
+		Strings allBplate = new Strings( sign, HOTSPOT_PATTERN ); // ["to_the_phrase", "reply", ""]
 		switch (allBplate.size()) {
 		case 0: return true;
-		case 1: return utt.contains( new Strings( allBplate.iterator().next(), '_' ));
-		default:return matchAnyBoilerplate( utt, allBplate, '_' );
+		case 1: return utt.contains( new Strings( allBplate.iterator().next(), BOILERPLATE_SPACE ));
+		default:return matchAnyBoilerplate( utt, allBplate, BOILERPLATE_SPACE );
 	}	}
 	private static boolean matchConceptNames( Strings utterance, String cfname ) {
 		// matching: "to my name is martin reply hello martin" with "to-reply-"
-		for (String sign : new Strings( cfname, '+' )) // e.g. c="to_the_phrase-reply-"
+		for (String sign : new Strings( cfname, USECASE_CONNECTOR )) // e.g. c="to_the_phrase-reply-"
 			if (matchSign(utterance, sign))
 				return true;
 		return false;
