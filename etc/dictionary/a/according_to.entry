@@ -15,10 +15,8 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY":
 	get the ATTRIBUTE;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
 	get the header value ATTRIBUTE;
-	if so, reply "ok, ...";
-	get the header list ATTRIBUTE;
-	if so, reply "sorry, is that ...";
-	reply "sorry, ENTITY does not have a ATTRIBUTE value".
+	if not, say so;
+	reply "ok, ...".
 
 ## Grouped retrieval... see Infobox.java "tip height", ...
 On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE-ENTITY":

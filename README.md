@@ -5,12 +5,8 @@ so, you can  _compute ideas_  with words.
 
 Understanding is, essentially, the  _effective sharing of ideas_.
 In short, ideas can be shared with (i.e. created within) a machine using,
-the [meta-]langauge:
-- "i can say ...",
-- "where ... is a value",
-
-and meaning can be added by saying
-- "this implies ...".
+the [meta-]langauge: "i can say ...", "where ... is a variable";
+and meaning can be added by saying: "this implies ...".
 
 Before an utterance is made,
 and to show this has been  _effective_,
@@ -19,7 +15,9 @@ these implications can be listed with "what is implied by ..."
 [Installation Instructions](doc/install.md)
 
 ## Unifying Speech and Computation
-As a machine understanding system, Enguage allows users to define and execute instructions through speech, in a similar way to functional programming languages.
+As a speech interpeter,
+Enguage allows users to define and execute instructions through speech,
+in a similar way to functional programming languages.
 
 For example, defining a [factorial function](etc/rpts/maths/the-of-is-%2Bwhat_is_the-.txt) can be done through speech by specifying:
 - "The factorial of 1 is 1."
@@ -27,7 +25,9 @@ For example, defining a [factorial function](etc/rpts/maths/the-of-is-%2Bwhat_is
 
 Enguage will choose the most appropriate interpretation between these two interpretations.
 
-Computing is directly accessible; the arbitrary transformation of utterances enriched semantics and reduces the reliance on written software and, ultimately, screens and keyboards.
+Computing is directly accessible;
+the arbitrary transformation of utterances enriched semantics and reduces the reliance on written software and,
+ultimately, screens and keyboards.
 
 ## Machine Understanding vs. AI
 Enguage uses speech deterministically whereas AI, particularly LLMs, generate text in a probablistic manner. This can be useful in a creative industry but Machine Understanding is concerned with the computation, not regurgitation, of ideas.

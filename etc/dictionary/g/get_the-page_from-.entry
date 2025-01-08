@@ -20,14 +20,11 @@ On "get the PHRASE-VALUE from PAGE":
 On "get the header list PHRASE-ATTR",
 	get the header list ATTR from PAGE.
 
-On "get the header list PHRASE-ATTR from PAGE",
-	perform "infobox listHeader ATTR PAGE".
-
 On "get the header value PHRASE-ATTR",
 	get the header value PHRASE-ATTR from PAGE.
 	
 On "get the header value PHRASE-ATTR from PAGE",
-	perform "infobox headerValue ATTR PAGE".
+	perform "infobox listHeader ATTR PAGE".
 
 ## This gets called indirectly from according_to from
 ## --->  (InfoBox).doListHdr()  <---
