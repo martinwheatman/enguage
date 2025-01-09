@@ -17,8 +17,9 @@ public class HtmlTable {
 	private static final String    TR = "tr";
 	
 	public HtmlTable( String fname) {
-		HtmlStream ts = new HtmlStream( fname );
-		attributes = doTBody( ts );
+		attributes = doTBody(
+			new HtmlStream( fname )
+		);
 	}
 	private Attributes attributes = new Attributes();
 	public  Attributes attributes() {return attributes;}

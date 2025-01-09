@@ -35,7 +35,7 @@ public class HtmlStream {
 	public Html getHtml() {
 		Html html = new Html();
 		while (ts.hasNext()) {
-			if (ts.getString().equalsIgnoreCase(  "<" )) {
+			if (ts.getString().equals( "<" )) {
 				html.name( ts.getString() );
 				if (html.name().equals("/")) {
 					html.type( Html.Type.END );
@@ -51,8 +51,7 @@ public class HtmlStream {
 					if (word.equals( "/" )) {
 						html.type( Type.STANDALONE );
 						ts.getString();
-					}
-				}
+				}	}
 				break;
 		}	}
 		return html;

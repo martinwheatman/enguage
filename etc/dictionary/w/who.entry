@@ -1,0 +1,18 @@
+On "get the wikitext for PHRASE-NAME":
+	perform "infobox text NAME PAGE";
+	if not, say so;
+	reply "ok, ...".
+
+On "who was PHRASE-NAME", who is NAME.
+On "who are PHRASE-NAME", who is NAME.
+On "who were PHRASE-NAME", who is NAME.
+
+On "who is PHRASE-NAME":
+	get the NAME page from wikipedia;
+	set page to ... ;
+	get the wikitext for NAME;
+	if not, say so;
+	reply "ok, ...".
+
+#] who is barack obama.
+#] what is prog rock.

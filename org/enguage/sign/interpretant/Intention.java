@@ -423,7 +423,7 @@ public class Intention {
 		return previous;
 	}
 	public Reply mediate( Reply previous ) {
-		audit.in( "mediate", typeToString( type ) +"='"+ value +"'"+(skip( previous )?" >skipping<":"" ));
+		audit.in( "mediate", typeToString( type ) +"='"+ value +"' on "+previous.type()+" "+(skip( previous )?" >skipping<":"" ));
 		switch (type) { // run whatever...
  			case N_THINK:
  				previous = Thought.think( values,  previous.answer() );

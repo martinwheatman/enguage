@@ -51,10 +51,11 @@ public class InfoBox {
 	 */
 	
 	private static final class Commands {
-		public  static final String      GET = "get";
+		public  static final String      GET =        "get";
 		public  static final String LIST_VAL = "listValues";
 		public  static final String LIST_HDR = "listHeader";
-		public  static final String    GROUP = "group";
+		public  static final String    GROUP =      "group";
+		public  static final String     TEXT =       "text";
 	}
 	
 	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
@@ -124,29 +125,10 @@ public class InfoBox {
 		return attributing;
 	}
 
-	private static String getType( Strings name ) {
-		String  type = name.get( name.size()-1 ); // [value|date|name|address]
-		if (type.equals( "date") ||
-			type.equals("place") ||
-			type.equals( "name") ||
-			type.equals("value")   )
-			// args is not the attribute name pattern
-			type = name.remove( name.size()-1 );
-		else
-			type = "name";
-		return type;
-	}
-	private Strings doGet( Strings args ) {
-		// get VALUE, get name 
+	private Strings doGet( Strings name, String type ) {
 		Strings rc = null;
-		Strings name = new Strings( args.get( 0 ));
-		// [html retrieve] largest_city_date ["./wiki/Queen_Elizabeth.wikipedia"]
-		// attrs => [name="value", name1="value1", ... ]
-
-		String type = getType( name );
-		
-		// Obtain the named value - split into sub-values
 		String value = attrs.match( name );
+		
 		if (value.equals(""))
 			rc = Response.notOkay( topic() +" does not have a '"+ name +"' attribute" );
 		
@@ -222,6 +204,7 @@ public class InfoBox {
 		
 		if (headers.isEmpty())
 			rc = Response.notOkay( "the "+ header +" is not a header" );
+		
 		else if (headers.size() == 1)
 			Response.okay(
 					" the "
@@ -280,8 +263,22 @@ public class InfoBox {
 		}
 		return rc;
 	}
+	// -----------------------------------------
+	private static String getType( Strings name ) {
+		// type = [value|date|name|address]
+		String  type = name.get( name.size()-1 );
+		if (type.equals( "date") ||
+			type.equals("place") ||
+			type.equals( "name") ||
+			type.equals("value")   )
+			// args is not the attribute name pattern
+			type = name.remove( name.size()-1 );
+		else
+			type = "name";
+		return type;
+	}
 	public  static Strings perform( Strings args ) {
-		Strings rc    = Response.dnu( ""+ args );
+		Strings rc    = Response.dnu( "infobox "+ args );
 		audit.in( "perform", "args="+ args.toString( Strings.SQCSV ));
 		
 		// args = [ '<cmd>', ... , '"<page>"' ]
@@ -291,11 +288,13 @@ public class InfoBox {
 		InfoBox ib = new InfoBox( fname );
 		wikiSource( ib.source() ); // e.g. wikipedia
 		
-		if      (cmd.equals( Commands.GET      ))
+		if      (cmd.equals( Commands.GET      )) {
+			Strings name = new Strings( args.get( 0 ));
+			String type = getType( name );
 			// get VALUE PAGE
-			rc = ib.doGet( args );
+			rc = ib.doGet( name, type );
 		
-		else if (cmd.equals( Commands.GROUP    ))
+		} else if (cmd.equals( Commands.GROUP    ))
 			// group GROUP NAME PAGE
 			rc = ib.doGroup( args );
 			
@@ -306,6 +305,15 @@ public class InfoBox {
 		else if (cmd.equals( Commands.LIST_VAL ))
 			// listValues PAGE
 			rc = ib.doListVal();
+			
+		else if (cmd.equals( Commands.TEXT )) {
+			// reconstruct the call and pass it on...
+			Strings tmp = new Strings();
+			tmp.add( cmd );
+			tmp.addAll( args );
+			tmp.add( fname );
+			rc = Text.perform( tmp );
+		}
 			
 		audit.out( rc );
 		return rc;

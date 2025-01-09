@@ -14,3 +14,4 @@ On "PHRASE-SIMILAR is not like PHRASE-EXISTING":
 	reply "ok, SIMILAR is not like EXISTING".			
 			
 therefore is like so.
+what is like who.

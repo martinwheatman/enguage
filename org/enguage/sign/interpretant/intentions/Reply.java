@@ -4,6 +4,7 @@ import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.Response;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.attr.Context;
+import org.enguage.util.audit.Audit;
 import org.enguage.util.http.InfoBox;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
@@ -145,10 +146,10 @@ public class Reply {
 		if (values.equals( Config.accumulateCmds() )) // say so -- possibly need new intention type?
 			Reply.say( toStrings() );
 		
-		// propagate reply and return - currently "say so"
+		// propagate reply and return - is currently "say so"
 		else if (values.equals( Config.propagateReplys() ))
 			doneIs( true ); // just pass out this reply
-		
+			
 		else {// reply "I don't understand" is like an exception?
 			format( new Strings( values ));
 			type( Response.typeFromStrings( values ));
