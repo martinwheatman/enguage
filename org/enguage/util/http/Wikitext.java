@@ -6,10 +6,10 @@ import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
 
-public class Text {
+public class Wikitext {
 	
-	public  static final int      ID = 113445711;
-	private static final String NAME = "Infobox";
+	public  static final int      ID = 277584377;
+	private static final String NAME = "Wikitext";
 	private static final Audit audit = new Audit( NAME );
 	
 	/* Text   : is an html table with the class="infobox vcard"
@@ -90,14 +90,15 @@ public class Text {
 			strs.addAll( hs.getText() );
 			html = hs.getHtml();
 		}
-		audit.debug( "found "+ tagName +": "+ strs );
 		return audit.out( strs.toString() );
 	}
 	private Attributes doHtml( HtmlStream hs ) {
 		Attributes as = new Attributes();
 		Html html = hs.getHtml();
-		boolean parasfound = false;  // 'Contents' header is before paras
 		audit.in( "doHtml", "html="+ html );
+		
+		boolean parasfound = false;  // 'Contents' header is before paras
+		
 		while (!html.isEmpty()  &&
 				!(html.type() == Html.Type.END &&
 				  html.name().equalsIgnoreCase("html")))
@@ -109,14 +110,14 @@ public class Text {
 				 html.type() != Html.Type.END)
 			{
 				attrName = doHeader( hs, html.name() );
-				audit.debug( "attrname is "+ attrName );
 				
 			} else if (html.name().equalsIgnoreCase(  "p" ) &&
 					   html.type() != Html.Type.END)
 			{
 				parasfound = true;
 				as.addAll( doP( hs ));
-			}
+			} else
+				hs.getText();
 			
 			html = hs.getHtml();
 		}
@@ -124,12 +125,14 @@ public class Text {
 		return as;
 	}
 
-	private Text( String fn ) {
+	private Wikitext( String fn ) {
 		fname  = fn;
 		attrs  = doHtml( new HtmlStream( fname ));
 		topic  = decodeTopic(  fname );
 		source = decodeSource( fname );
 	}
+	
+	private boolean isaDisabiguationPage() {return attrs.size() == 1;}
 	
 	public  static Strings perform( Strings args ) {
 		Strings rc    = Response.dnu( "infobox "+ args );
@@ -137,21 +140,23 @@ public class Text {
 		
 		// args = [ '<cmd>', ... , '"<page>"' ]
 		String  cmd   = args.remove( 0 );
-		String  fname = args.remove( args.size()-1 );
+		String  fname = Strings.trim( args.remove( args.size()-1 ), '"' );
 		
-		Text text = new Text( fname );
-		//wikiSource( ib.source() ); // e.g. wikipedia
-		
-		if (cmd.equals( "text" )) {
-			rc = new Strings( text.attrs.value( "intro" ));
-			/* need to:
-			 *     compress abbreviations. In Strings()? e.g. "U.S."
-			 *     remove names are replace with pronouns. Config!
-			 */
-			rc = Strings.copyUntil( rc.listIterator(), "." );
-		}
+		Wikitext text = new Wikitext( fname );
+		if (text.isaDisabiguationPage())
+			rc =  Disambiguation.disambiguate( cmd, args, fname );
+
+		else {
+			InfoBox.wikiSource( text.source() ); // e.g. wikipedia
+			if (cmd.equals( "get" )) {
+				rc = new Strings( text.attrs.value( "intro" ));
+				/* need to:
+				 *     compress abbreviations. In Strings()? e.g. "U.S."
+				 *     remove names are replace with pronouns. Config!
+				 */
+				rc = Strings.copyUntil( rc.listIterator(), "." );
+		}	}
 		
 		audit.out( rc );
 		return rc;
-
 }	}

@@ -74,11 +74,14 @@ public class Http implements AutoCloseable {
 	
 	// =====================================
 	private static Strings doGet( Strings cmds, String location, String url ) {
-		Strings rc = Response.notOkay();
+		Strings rc;
 		// "nelson mandela" => "Nelson_Mandela"
 		String title = cmds.normalise()      // => ["nelson", "mandela"]
 				.capitalise()                // => ["Nelson", "Mandela"]
 				.toString( Strings.UNDERSC );// => "Nelson_Mandela"
+		title = Strings.stripQuotes(title).replace( " ", "_" );;
+		//Audit.log( ">>>>>>>>>>>>>>>>>>>>>>>>>>page="+ url+title );
+		
 		String cacheName = Fs.root()+ location +File.separator+ title +".html";
 		
 		if (new File( cacheName ).exists()) {
@@ -88,19 +91,21 @@ public class Http implements AutoCloseable {
 		} else {
 			try (Http http = new Http( url+title )) {
 				
-				audit.debug( "Downloading: "+ cacheName );
+				audit.debug( "Downloading to: "+ cacheName );
 				if (http.responseCode() == 200) {
 					Fs.stringToFile(
 							cacheName,
 							http.response()
 					);
 					rc = new Strings( "\""+ cacheName +"\"" );
-				}
+					
+				} else
+					rc = Response.notOkay( "the response was "+http.responseCode());
 				
 			} catch (IOException e) {
+				rc = Response.notOkay( "an exception has been generated: "+ e );
 				e.printStackTrace();
-			}
-		}
+		}	}
 		return rc;
 	}
 	public static Strings perform( Strings cmds ) {
@@ -112,6 +117,7 @@ public class Http implements AutoCloseable {
 		
 		cmds.remove(cmds.size()-2); // remove 'from'
 		String location = cmds.remove( cmds.size()-1 );
+		
 		String url = sourceLoc.get( location );
 		if (null == url)
 			rc = Response.notOkay( "you're using an unknown location "+ location );

@@ -55,7 +55,6 @@ public class InfoBox {
 		public  static final String LIST_VAL = "listValues";
 		public  static final String LIST_HDR = "listHeader";
 		public  static final String    GROUP =      "group";
-		public  static final String     TEXT =       "text";
 	}
 	
 	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
@@ -66,19 +65,23 @@ public class InfoBox {
 
 	private final String topic; // e.g. "Queen Elizabeth The Second"
 	public  String topic() {return topic;}
-	private static String decodeTopic( String fname ) {
+	private static String decodeTopic( String pathname ) {
 		// fname = "./selftest/wikipedia/Queen_Elizabeth_The_Second.html"
 		// return "Queen Elizabeth The Second"
-		String[] source = fname.split( "\\." );
-		String[]   path = source[ source.length - 2 ].split( "/" );
-		String    topic = path[ path.length - 1 ];
-		return topic.replace( "_", " " );
+		// Think: "./selftest/wikipedia/Charles_A.Morris.html"
+		audit.in( "decodeTopci", "path="+ pathname );
+		String[] source = pathname.split( "/" );
+		String    fname = source[ source.length - 1 ];
+		Strings  topica = new Strings( fname.split( "\\." ));
+		topica.remove( topica.size() - 1 );
+		return audit.out( topica.toString().replace( "_", " " ));
 	}
 	
-	private final String source;
-	public  String source() {return source;}
+	private final  String source;
+	public         String source() {return source;}
+	
 	private static String decodeSource( String fname ) {
-		// "./selftest/wikipedia/topic.html" => "wikipedia"
+		// e.g. "./selftest/wikipedia/topic.html" => "wikipedia"
 		String[] source = fname.split( "/" );
 		// can't be certain of the length of the path...
 		// ...so take if from the end!
@@ -283,6 +286,7 @@ public class InfoBox {
 		
 		// args = [ '<cmd>', ... , '"<page>"' ]
 		String  cmd   = args.remove( 0 );
+		// args = [ '<cmd>', ... , '"<page>"' ]
 		String  fname = Strings.trim( args.remove( args.size()-1 ), '"' );
 		
 		InfoBox ib = new InfoBox( fname );
@@ -305,16 +309,6 @@ public class InfoBox {
 		else if (cmd.equals( Commands.LIST_VAL ))
 			// listValues PAGE
 			rc = ib.doListVal();
-			
-		else if (cmd.equals( Commands.TEXT )) {
-			// reconstruct the call and pass it on...
-			Strings tmp = new Strings();
-			tmp.add( cmd );
-			tmp.addAll( args );
-			tmp.add( fname );
-			rc = Text.perform( tmp );
-		}
-			
 		audit.out( rc );
 		return rc;
 }	}

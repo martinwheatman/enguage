@@ -10,7 +10,7 @@ public class Response {
 		DNU( "DNU"   , false ), // DO NOT UNDERSTAND
 		UDU( "UDU"   , false ), // user does not understand
 		DNK( "DNK"   , false ), // NOT KNOWN -- init
-		SOZ( "sorry" , false ), // SORRY -- -ve
+		SOZ( "Sorry" , false ), // SORRY -- -ve
 		NO(  "no"    , false ), // FALSE -- -ve
 		OK(  "ok"    ,  true ), // TRUE  -- +ve identical to 'yes'
 		YES( "yes"   ,  true ), // TRUE  -- +ve identical to 'yes'
@@ -43,7 +43,7 @@ public class Response {
 		Strings rc = new Strings( t.value() );
 		if (!s.equals( "" )) {
 			rc.add( "," );
-			for (String str : new Strings( s.toLowerCase( Locale.getDefault() )))
+			for (String str : new Strings( s ))
 				rc.add( str );
 		}
 		return rc;

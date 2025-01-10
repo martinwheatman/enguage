@@ -7,7 +7,7 @@ On "get the PHRASE-QUERY page from LOCATION",
 	reply "ok, got the QUERY page from LOCATION".
 
 ##
-## ...and then:
+## ...and then Infobox stuff:
 ##
 On "get the PHRASE-VALUE",
 	get the VALUE from PAGE.
@@ -37,6 +37,25 @@ On "get the attribute values":
 	perform "infobox listValues PAGE";
 	if not, say so;
 	reply "ok, ...".
+
+
+##
+## Wikitext, including disambiguation stuff:
+##	
+On "get the wikitext for PHRASE-NAME":
+	perform "wikitext get NAME PAGE";
+	if not, say so;
+	reply "ok, ...".
+
+On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
+	perform "wikitext list LIST_NAME NAME PAGE";
+	reply "ok, ...".
+
+#] get the charles morris page from wikipedia.
+#] get the wikitext for charles morris.
+#] list the "scientists and academics" from the charles morris disambiguation page.
+
+	
 	
 #]	get the queen elizabeth the second page from wikipedia:
 #]		Ok, got the queen elizabeth the second page from wikipedia.

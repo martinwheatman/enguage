@@ -9,17 +9,16 @@ import org.enguage.util.token.Token;
 import org.enguage.util.token.TokenStream;
 
 public class HtmlStream {
-	public  static final int      ID = 154478; // "html"
-
-	private final TokenStream ts;
+	
+	public  static final int         ID = 154478; // "html"
+	private        final TokenStream ts;
 
 	public HtmlStream( String fname ) {ts = new TokenStream( fname );}
 	
-	// ========================================================================
 	private Attribute getAttribute( TokenStream ts ) {
 		String  name = ts.getString();
 		String value = "";
-		if (name.matches( "[a-zA-Z_]+")) {
+		if (name.matches( "[a-zA-Z-]+")) {
 			if (ts.getString().equals("=")) { // '='
 				value = ts.getString();
 				value = Strings.trim( value, '\'' );
@@ -33,6 +32,8 @@ public class HtmlStream {
 		return new Attribute( name, value );
 	}
 	public Html getHtml() {
+		// double quotes: <name="value""> -- yes, dump this
+		ts.dumpDoubles( true );
 		Html html = new Html();
 		while (ts.hasNext()) {
 			if (ts.getString().equals( "<" )) {
@@ -57,6 +58,8 @@ public class HtmlStream {
 		return html;
 	}
 	public Strings getText() {
+		// double quotes: "\"""\"""'""'" -- don't dump
+		ts.dumpDoubles( false );
 		Strings text = new Strings();
 		while (ts.hasNext()) {
 			Token token = ts.getNext();
@@ -68,8 +71,6 @@ public class HtmlStream {
 		}
 		return text;
 	}
-	// ========================================================================
-	
 	public void prettyPrint() {
 		Indentation ind = new Indentation();
 		StringBuilder sb = new StringBuilder();

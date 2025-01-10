@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.enguage.repertoires.Repertoires;
+import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.interpretant.Response;
 import org.enguage.sign.interpretant.intentions.Reply;
@@ -43,6 +44,11 @@ public class Signs extends TreeMap<Integer,Sign> {
 			put( c + i, insertMe );
 		else // not tested...
 			audit.error( "failed to find place for sign:" );
+		return this;
+	}
+	public  Signs insert( Sign insertMe, String concept ) {
+		insert( insertMe.concept( concept ));
+		Autoload.put( concept );
 		return this;
 	}
 	public Signs rename( String from, String to ) {

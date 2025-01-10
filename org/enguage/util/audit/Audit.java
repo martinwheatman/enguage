@@ -81,7 +81,7 @@ public class Audit {
 		System.out.println( indent.toString() + info );
 		return info;
 	}
-	public static  String log( Strings info ) {return log( info.toString() );}
+	public static String log( Strings info ) {return log( info.toString() );}
 	
 	public static String timestamp( String info ) {log( info+ " -- "+interval()+"ms\n");return info;}
 	

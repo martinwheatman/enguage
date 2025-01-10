@@ -178,7 +178,7 @@ public class Overlay {
 			countOverlays();
 		}
 		if (highest < 0) {
-			audit.debug( "No such series: "+ userId );
+			audit.debug( "Overlay: No such series: "+ userId );
 			rc = Response.notOkay();
 		}
 		return rc;

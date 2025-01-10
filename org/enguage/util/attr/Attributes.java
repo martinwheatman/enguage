@@ -317,9 +317,24 @@ public class Attributes extends ArrayList<Attribute> {
 			na.add( li.next().name());
 		return na;
 	}
-	public static void main( String argv[]) {
+	public Strings uniqOrderedNames() {
+		// N.B. this assumes names are in ORDER
+		// Used in listing Wikipedia disambiguation page sections :)
+		Strings na = new Strings();
+		String oldName = "";
+		Iterator<Attribute> li = this.iterator();
+		while (li.hasNext()) {
+			String thisName = li.next().name();
+			if (!oldName.equals( thisName )) {
+				na.add( thisName );
+				oldName = thisName;
+		}	}
+		return na;
+	}
+	public static void main( String[] argv) {
 		Audit.on();
-		Attributes b, a = new Attributes();
+		Attributes b;
+		Attributes a = new Attributes();
 		a.add( new Attribute( "martin", "heroic" ));
 		a.add( new Attribute( "ruth", "fab" ));
 		audit.debug( "Initial test: "+ a.toString());

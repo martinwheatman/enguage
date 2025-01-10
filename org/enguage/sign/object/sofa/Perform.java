@@ -23,6 +23,7 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.http.Http;
 import org.enguage.util.http.InfoBox;
 import org.enguage.util.http.SapGraph;
+import org.enguage.util.http.Wikitext;
 import org.enguage.util.strings.Strings;
 
 public class Perform {
@@ -62,6 +63,7 @@ public class Perform {
 				case Context    .ID: return     Context.perform( Attribute.expand23( a ));
 				case Numeric    .ID: return     Numeric.perform( Attribute.expand23( a ));
 				case Overlay    .ID: return     Overlay.perform( Attribute.expand23( a ));
+				case Wikitext   .ID: return    Wikitext.perform( Attribute.expand(   a ));
 				case Temporal   .ID: return    Temporal.perform( Attribute.expand23( a ));
 				case Function   .ID: return    Function.perform( Attribute.expand23( a ));
 				case Variable   .ID: return    Variable.perform( Attribute.expand23( a ));

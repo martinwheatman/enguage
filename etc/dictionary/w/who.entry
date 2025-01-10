@@ -1,18 +1,66 @@
-On "get the wikitext for PHRASE-NAME":
-	perform "infobox text NAME PAGE";
-	if not, say so;
-	reply "ok, ...".
-
-On "who was PHRASE-NAME", who is NAME.
-On "who are PHRASE-NAME", who is NAME.
+On "who was  PHRASE-NAME", who is NAME.
+On "who are  PHRASE-NAME", who is NAME.
 On "who were PHRASE-NAME", who is NAME.
 
 On "who is PHRASE-NAME":
 	get the NAME page from wikipedia;
+	if not, reply "sorry, I can't find the NAME page on wikipedia";
 	set page to ... ;
 	get the wikitext for NAME;
 	if not, say so;
 	reply "ok, ...".
 
-#] who is barack obama.
-#] what is prog rock.
+#] who is science publishing group.
+
+#] who is barack obama:
+#]		According to wikipedia , Barack Hussein Obama II 
+#]			( born August 4 , 1961 ) is an American lawyer and politician 
+#]			who served as the 44 th president of the United States from 
+#]			2009 to 2017.
+
+
+#]	what is prog rock :
+#]		According to wikipedia , Progressive rock ( shortened as prog 
+#]			rock or simply prog ) is a broad genre of rock music that 
+#]			primarily developed in the United Kingdom through the mid 
+#]			minus to late 1960 s , peaking in the early minus to minus 
+#]			mid 1970 s.
+
+##
+## Disambiguation...
+##
+#]	who is charles morris:
+#]		Sorry, are you referring to musicians , soldiers , 
+#]			politicians , scientists and academics , sportsmen ,
+#]			writers , or fictional characters.
+
+#]	scientists and academics: 
+#]		ok , sorry , are you referring to
+#]			Charles a Morris ,
+#]			Charles Morris  Baron Morris of Grasmere ,
+#]			Charles W Morris , or
+#]			Charles Morris ( legal educator ).
+
+##		Sorry, are you looking for,
+##			1, the American engineer (1853–1914), 
+##			2, the British philosopher and life peer (1898–1990), 
+##			3, the American semiotician and philosopher (1901–1979), or
+##			4, the American professor of law emeritus at Southern Methodist University School of Law (21st century),
+
+
+#] Charles W Morris:
+#]		According to wikipedia ,
+#]			Charles William Morris ( May 23, 1901 â   January 15, 1979 ) 
+#]			was an American philosopher and semiotician.
+
+
+### From - swap description with name, and prefix an option. 
+###			Charles A. Morris (1853–1914), American engineer
+###			Charles Morris, Baron Morris of Grasmere (1898–1990), British philosopher and life peer
+###			Charles W. Morris (1901–1979), American semiotician and philosopher
+###			Charles Morris (legal educator) (21st century), American professor of law emeritus at Southern Methodist University School of Law
+### On "3": get the "/wiki/Charles_W._Morris" page from wikipedia; ...
+### record this as THE Charles Morris
+##	3? "american semiotician" ?
+##		According to wikipedia , Charles William Morris (May 23, 1901 - 
+##			January 15, 1979) was an American philosopher and semiotician.

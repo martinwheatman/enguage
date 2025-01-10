@@ -4,6 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
@@ -41,31 +42,18 @@ public class TokenStream implements AutoCloseable {
 	public  String type() {return type;}
 	public  void   type( String t ) {type = t;}
 	
-//	private int size = 0;
-//	public  int size() {return size;}
-	
 	private int offset = 0;
 	public  int offset() {return offset;}
 	
 	private int  readAhead = 0;
 	private void readAhead(int n) {
-//		audit.in( "readAhead", "n="+n +" <<<< gotch--" );
 		readAhead = n==160?32:n;
 		gotch--;
-//		audit.out();
 	}
 	
 	private int getCh( InputStream is ) throws IOException {
-		
 		int ch = is.read();
-//		audit.in("getCh", ch==-1?"-1":" >>>> gotch++" );
 		if (ch != -1) gotch++;
-		
-//		if ((ch>='a' && ch<='z') || (ch>='A' && ch<='Z'))
-//			audit.out( (ch) + " >" + ((char)ch) +"<" );
-//		else
-//			audit.out( ch );
-		
 		return ch; 
 	}
 	
@@ -122,9 +110,10 @@ public class TokenStream implements AutoCloseable {
 	private boolean     isEquals = false;
 	private boolean    wasEquals = false;
 	
+	private boolean dumpDoubles = false;
+	public  void    dumpDoubles (boolean dd) {dumpDoubles=dd;}
+	
 	private Token getToken() {
-		int rowN = 0;
-		int colN = 0;
 		String wsp;
 		StringBuilder wspbuf = new StringBuilder();
 		StringBuilder strbuf = new StringBuilder();
@@ -135,20 +124,15 @@ public class TokenStream implements AutoCloseable {
 			int ch;
 			
 			//process whitespace
-			while (-1 != (ch = getChar())) 
+			while (-1 != (ch = getChar())) {
 				if (Character.isWhitespace( ch )) {
-					if (ch=='\n') {
-						rowN++;
-						colN = 0;
-					} else
-						colN++;
 					wspbuf.append( (char)ch );
 				} else {
 					strbuf.append( (char)ch ); // 1st non-whitespace
 					wasEquals = isEquals;
 					isEquals  = ch == '='; 
 					break;
-				}
+			}	}
 			wsp = wspbuf.toString();
 			
 			// now process that non-whitespace char
@@ -174,22 +158,25 @@ public class TokenStream implements AutoCloseable {
 			
 			} else if ('"' == ch) {
 				while (-1 != (ch = getChar())) 
-					if ('"' != ch ) {
-						if ('\\' == ch ) ch = getChar();
-						strbuf.append( (char)ch );
-					} else {
+					if ('"' == ch ) {
 						strbuf.append( (char)ch );
 						
-						/* a bug in wikipedia places a double quote at
+						/* a bug? in wikipedia places a double quote at
 						 * the end of the mobile 'search' input widget.
 						 * e.g.:  <input .... name="value"">
+						 * BUT:-
+						 * Style tags contain abutted double quotes:
+						 *     "\"""\"""'""'"
 						 */
-						ch = getChar();
-						if ('"' != ch )
-							readAhead( ch );
-						
+						if (dumpDoubles) {
+							ch = getChar();
+							if ('"' != ch )
+								readAhead( ch );
+						}
 						break;
 					}
+					else
+						strbuf.append( (char)ch );
 			
 			} else if ('\'' == ch 
 					 &&	!wsp.isEmpty()  // ...> '...
@@ -211,15 +198,14 @@ public class TokenStream implements AutoCloseable {
 			audit.error( "doPrefix(): error reading chars" );
 		}
 		String str = strbuf.toString();
-		colN += str.length();
-		return new Token( wsp, str, rowN, colN, gotch );
+		return new Token( wsp, str );
 	}
 	
 	// *** Location
-	private int  row = 1;
-	private int  col = 1;
-	public  int  row() {return row;}
-	public  int  col(int strlen) {return col - strlen;}
+//	private int  row = 1
+//	private int  col = 1
+//	public  int  row() {return row
+//	public  int  col(int strlen) {return col - strlen
 
 	// ************************************************************************
 	// a 'modern' interface...
@@ -238,8 +224,8 @@ public class TokenStream implements AutoCloseable {
 				                  : next;    // if not been set up
 		
 		// remember where we are for flagging errors
-		row += rc.row();
-		col = (rc.row() == 0 ? col : 1) + rc.col();
+//		row += rc.row()
+//		col = (rc.row() == 0 ? col : 1) + rc.col()
 		
 		// shift buffers forwards
 		pp   = prev;
@@ -271,13 +257,13 @@ public class TokenStream implements AutoCloseable {
 		boolean rc = false;
 		if (hasNext()) {
 			Token t = getNext();
-			rc = t.equals( expected );
+			rc = t.string().equals( expected );
 			if (!rc)
 				audit.error(
 					"expecting '"+ expected
-					+ "', got '"+ t.string() + "',"
-					+ "' at line:"+ row()
-					+ ", col:"+ col(t.string().length())
+					+ "', got '"+ t.string() + "'"
+//					+ ",' at line:"+ row()
+//					+ ", col:"+ col(t.string().length())
 				);
 		}
 		//audit.out( rc )
@@ -287,16 +273,16 @@ public class TokenStream implements AutoCloseable {
 		boolean rc = false;
 		if (hasNext()) {
 			Token t = getNext();
-			rc = t.equals( sep );
+			rc = t.string().equals( sep );
 			if (!rc) {
-				if (t.equals( term ))
+				if (t.string().equals( term ))
 					putBack();
 				else
 					audit.error(
 						"got '"+ t.string() +
-						"' was expecting '"+ sep +
-						"' at line: "+ row() +
-						", col="+ col(t.string().length())
+						"' was expecting '"+ sep //+
+//						"' at line: "+ row() +
+//						", col="+ col(t.string().length())
 
 					);
 		}	}
@@ -305,7 +291,7 @@ public class TokenStream implements AutoCloseable {
 	public boolean parseLiteral( String target ) {
 		boolean rc = false;
 		if (hasNext()) {
-			if (getNext().equals( target )) // we've finished
+			if (getNext().string().equals( target )) // we've finished
 				rc = true;
 			putBack();
 		}
@@ -330,8 +316,8 @@ public class TokenStream implements AutoCloseable {
 		audit.error(
 				"expecting '\"',"
 				+ " got '"+ got
-				+ "' at line: "+ row()
-				+ ", col="+ col(got.length())
+//				+ "' at line: "+ row()
+//				+ ", col="+ col(got.length())
 		);
 		return false;
 	}
@@ -363,8 +349,8 @@ public class TokenStream implements AutoCloseable {
 				"mÂW",
 				
 //				// there's an Â between 'aged' and '95' (10 chs)
-				"(aged 95)",
-//				
+//				"(aged 95)",
+
 //				// here there isn't (9 chars)
 				"(aged 95)",
 //				
@@ -377,7 +363,7 @@ public class TokenStream implements AutoCloseable {
 		for (String s : new Strings( testStrings )) {
 			int size = 0;
 			Audit.subtl( s +" (strlen=" +s.length() +")" );
-			try (TokenStream ts = new TokenStream(s.getBytes( "UTF-8" ))) {
+			try (TokenStream ts = new TokenStream(s.getBytes( StandardCharsets.UTF_8 ))) {
 				size = 0;
 				while (ts.hasNext()) {
 					Token t = ts.getNext();
@@ -391,7 +377,7 @@ public class TokenStream implements AutoCloseable {
 				
 			} catch (Exception ex) {/* ignore */}
 			
-			try (TokenStream ts = new TokenStream( s.getBytes( "UTF-8" ))) {
+			try (TokenStream ts = new TokenStream( s.getBytes( StandardCharsets.UTF_8 ))) {
 				ts.skipToken( size - 1 );
 				int ch = ts.getChar();
 				Audit.log( "last char = "+ ch + " >" + ((char)ch) +"< (skipped: "+ (size-1) +")");

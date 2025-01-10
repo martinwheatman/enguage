@@ -33,7 +33,7 @@ public class Html {
 				+ (type() == Type.STANDALONE?"/":"")
 				+ ">";
 	}
-	public static void main( String[] args) {
+	public static void test( String[] args) {
 		String fname = args.length == 0 ? "table.html" : args[ 0 ];
 		if (args.length == 0) {
 			String table = "junk in here<table class=\"infobox vcard\"><tbody>"

@@ -17,6 +17,13 @@ public class Token {
 		size = gotch;
 	}
 	
+	public Token( String wp, String chs ) {
+		space =  wp==null ? "" : wp;
+		string= chs==null ? "" : chs;
+		row = 0; col = 0;
+		size = 0;
+	}
+	
 	public String string() {return string;}
 	public String  space() {return  space;}
 	public int       row() {return    row;}
@@ -26,9 +33,12 @@ public class Token {
 	public boolean isEmpty() {
 		return space.equals("") && string.equals("");
 	}
-	public boolean equals( String s ){
+	@Override
+	public boolean equals( Object s ){
 		return string.equals( s );
 	}
+	@Override
+	public int hashCode() {return 0;}
 
 	@Override
 	public String toString() {return space + string;}
