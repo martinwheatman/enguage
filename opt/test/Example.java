@@ -10,9 +10,10 @@ public class Example {
 
 	public static void main( String[] args ) {
 		// "Strings" is simply an array of 'String'
-		String utterance = args.length==0 ? 
-								defaultUtterance
-								: new Strings(args).toString();
+		Strings utterance =
+					args.length==0 ? 
+							new Strings( defaultUtterance )
+							: new Strings( args );
 		Enguage enguage = new Enguage(); // default space is Enguage.RW_SPACE 
 		
 		String reply = enguage.mediateDefaultDebug( utterance );

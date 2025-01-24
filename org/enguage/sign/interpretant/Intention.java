@@ -276,7 +276,7 @@ public class Intention {
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
 	 */
-	public  void    andFinally( Reply r ) {Perform.perform( r, values );}
+	public  void    andFinally( Reply r ) {Perform.command( r, values );}
 	
 	private boolean skip( Reply r ) {return type != N_FINALLY && r.isDone();}
 	
@@ -289,7 +289,7 @@ public class Intention {
 	
 			case N_NADA_DO:
 				if (previous.type() == Felicity.Type.NO)
-					Perform.perform( previous, values );
+					Perform.command( previous, values );
 				break;
 	
 			case N_NADA_RUN:
@@ -325,7 +325,7 @@ public class Intention {
 				
 			case N_ELSE_DO:
 				if (!previous.isFelicitous())
-					Perform.perform( previous, values );
+					Perform.command( previous, values );
 				break;
 				
 			case N_ELSE_RUN:
@@ -360,7 +360,7 @@ public class Intention {
 		
 			case N_YEAH_DO:
 				if (previous.type() == Felicity.Type.YES)
-					Perform.perform( previous, values );
+					Perform.command( previous, values );
 				break;
 		
 			case N_YEAH_RUN:
@@ -396,7 +396,7 @@ public class Intention {
 				
  			case N_THEN_DO:
  				if (previous.isFelicitous())
- 					Perform.perform( previous, values );
+ 					Perform.command( previous, values );
  				break;
 			
  			case N_THEN_RUN:
@@ -430,7 +430,7 @@ public class Intention {
  				break;
  				
  			case N_DO:
- 				Perform.perform( previous, values );
+ 				Perform.command( previous, values );
  				break;
  				
  			case N_RUN:

@@ -79,30 +79,38 @@ public class Enguage {
 		return reply;
 	}
 	
-	public String mediateMulti( String uid, String said ) {
+	public String multiMediate( String uid, Strings said ) {
 		audit.in( "mediateMulti", "uid="+uid+", said="+said );
 		Strings rc = new Strings();
 		for (Strings single :
 				Utterance.conjuntionAlley(
-						new Strings( said ), Config.andConjunction()
+						said, Config.andConjunction()
 			)	)
 		{
-			if (!rc.isEmpty()) rc.add( "and" );
-			rc.addAll( mediateSingle( uid, single ));
+			Strings reply = mediateSingle( uid, single );
+			if (!rc.isEmpty()) {
+				rc.add( 
+					Felicity.typeFromStrings( reply )
+						.felicitous() ? "and" : "but"
+				);
+			}
+			rc.addAll( reply );
 		}
 		audit.out();
 		return rc.toString();
 	}
 	
-	public String mediateDefaultDebug( String said ) {
-		if (said.equals( "debug on" ))
+	private static final Strings DEBUG_ON  = new Strings( "debug  on" );
+	private static final Strings DEBUG_OFF = new Strings( "debug off" );
+	public String mediateDefaultDebug( Strings said ) {
+		if (said.equals( DEBUG_ON ))
 			return Audit.on().toString();
 		
-		else if (said.equals( "debug off" ))
+		else if (said.equals( DEBUG_OFF ))
 			return Audit.off().toString();
 		
 		else
-			return mediateMulti( Overlay.DEFAULT_USERID, said );
+			return multiMediate( Overlay.DEFAULT_USERID, said );
 	}
 	
 	// helper methods...
@@ -194,5 +202,5 @@ public class Enguage {
 			cmds = cmds.toLowerCase();
 			
 			// ...and interpret
-			Audit.log( enguage.mediateDefaultDebug( cmds.toString() ));
+			Audit.log( enguage.mediateDefaultDebug( cmds ));
 }	}	}

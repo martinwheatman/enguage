@@ -37,23 +37,21 @@ public class Eng {
 	}
 	private static String viaForm( String[] params ) {
 		return "<center><strong>"
-				+ Enguage.get().mediateMulti(
+				+ Enguage.get().multiMediate(
 						params[ 0 ].split( "=" )[ 1 ],
 						Terminator.stripTerminator(
 								new Strings( params[ 1 ].split( "=" )[ 1 ].split( "%20" ))
 										.normalise() // this will separate.the terminator
-						).toString()
-				  )
+				  )	    )
 				+ "</strong></center></P>";
 	}
 	private static String viaUrl( String uid, String[] params ) {
-		String reply =  Enguage.get().mediateMulti(
-							uid,
-							new Strings(
-									params[ 1 ].split( "=" )[ 1 ].split( "%20" )
-							).toString()
-						);
-		return reply;
+		return  Enguage.get().multiMediate(
+					uid,
+					new Strings(
+							params[ 1 ].split( "=" )[ 1 ].split( "%20" )
+					)
+				);
 	}
 	public static String getReply( WebRequest r, String cmd, String[] params ) {
 		String reply = "";
@@ -65,10 +63,11 @@ public class Eng {
 							+ "(Try setting the value of utterance to something)"
 							+ "</center>");
 				
-		} else if (cmd.equals( "Enguage" )) {
-			
-			if (WebRequest.validAttrs( params, 2 ) && r.uid().length() > 0)
-				reply = Eng.viaUrl( r.uid(), params );
+		} else if (cmd.equals( "Enguage" )
+					&& WebRequest.validAttrs( params, 2 )
+					&& !r.uid().isEmpty())
+		{
+			reply = Eng.viaUrl( r.uid(), params );
 		}
 		return reply;
 }	}

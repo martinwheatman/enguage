@@ -16,11 +16,11 @@ public class Interpret extends ActionHandler {
         String utterance = body.get("utterance");
         String sessionId = body.get("sessionId");
 
-        String utteranceStrippedOfTerminator = Terminator.stripTerminator(
+        Strings utteranceStrippedOfTerminator = Terminator.stripTerminator(
             new Strings( utterance.split(" ") ).normalise()
-        ).toString();
+        );
 
-        String reply = Enguage.get().mediateMulti(sessionId, utteranceStrippedOfTerminator);
+        String reply = Enguage.get().multiMediate(sessionId, utteranceStrippedOfTerminator);
 
         return new HttpResponse(reply);
     }

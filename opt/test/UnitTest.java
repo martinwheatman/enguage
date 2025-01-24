@@ -20,7 +20,7 @@ public class UnitTest {
 	
 	private static final Audit          audit = new Audit( "UnitTest" );
 
-	private static final String   UT_LOCATION = "./selftest";
+	public  static final String   UT_LOCATION = "./selftest";
 	
 	private static final String COMMENT_START = "#";
 	private static final String    TEST_START = "]";
@@ -55,7 +55,7 @@ public class UnitTest {
 		if (expected == null || !expected.equals( "-" ))
 			Audit.log( TEST_PROMPT+ cmd +".");
 		
-		String reply = Enguage.get().mediateDefaultDebug( cmd );
+		String reply = Enguage.get().mediateDefaultDebug( new Strings( cmd ));
 
 		if (expected == null || !expected.equals( "-" )) {
 		
@@ -217,14 +217,13 @@ public class UnitTest {
 		
 		} else {
 			// Command line parameters exists...
-			// - remove full stop, if one given -
-			cmds = new Strings( cmds.toString() );
+			// replace command...
+			cmds = cmds.prepend( cmd ).normalise();
 			
+			// - remove full stop, if one given -
 			if (cmds.get( cmds.size()-1 ).equals( "." ))
 				cmds.remove( cmds.size()-1 );
 
-			// ...reconstruct original commands and interpret
-			cmds.prepend( cmd );
 			test( cmds.toString(), null );
 	}	}
 }

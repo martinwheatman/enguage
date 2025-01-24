@@ -115,6 +115,16 @@ public final class Engine {
 			r.answer( Reply.previous().toString());
 			r.type( Felicity.typeFromStrings( Reply.previous() ));
 	}	}
+	private static void doSay( Strings cmds ) {
+		// 'say' IS: 'say "what";' OR: 'say egress is back to the wheel;'
+		// so we need to trim the quoted speech...
+		if (cmds.size() == 1)
+			Reply.say( Variable.deref(
+				new Strings( Strings.trim( cmds.get( 0 ), Strings.DOUBLE_QUOTE ))
+			)                        );
+		else
+			Reply.say( Variable.deref( new Strings( cmds )));
+	}
 	
 	public static Reply interp( Intention in, Reply r ) {
 		r.answer( Felicity.okay().toString() ); // bland default reply to stop debug output look worrying
@@ -156,14 +166,7 @@ public final class Engine {
 			doRepeat( r );
 			
 		} else if (cmd.equals( "say" )) {
-			// 'say' IS: 'say "what";' OR: 'say egress is back to the wheel;'
-			// so we need to trim the quoted speech...
-			if (cmds.size() == 1)
-				Reply.say( Variable.deref(
-					new Strings( Strings.trim( cmds.get( 0 ), Strings.DOUBLE_QUOTE ))
-				)                        );
-			else
-				Reply.say( Variable.deref( new Strings( cmds )));
+			doSay( cmds );
 			
 		} else
 			r.format( Felicity.dnu( cmd +" "+ cmds ));

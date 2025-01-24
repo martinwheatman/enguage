@@ -67,12 +67,11 @@ public class Shell {
 			// need new stage of non-sentence sign processing
 			stream.addAll( new Strings( line ));
 			ArrayList<Strings> sentences = stream.divide( Terminator.terminators() );
-			if ( sentences.size() > 1 ) {
+			while (!sentences.isEmpty()) {
 				Strings sentence = sentences.remove( 0 );
-				stream = Strings.combine( sentences );
 				if (!sentence.isEmpty()) {
 					Audit.log(
-						Enguage.get().mediateDefaultDebug( ""+sentence )
+						Enguage.get().mediateDefaultDebug( sentence )
 					);
 		}	}	}
 	}

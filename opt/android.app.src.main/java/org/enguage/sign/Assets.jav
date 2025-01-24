@@ -6,7 +6,7 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.strings.Strings;
 
 import java.io.File;
@@ -45,14 +45,14 @@ public class Assets {
 	 * this expeirmental code operated the torch...
 	 */
 	public static Strings perform( Strings cmds ) {
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		if (!cmds.isEmpty()) {
 
 			String cmd = cmds.remove( 0 );
 			if (cmd.equals("clear")) {
 				if (context != null) {}
 					context.clearUI();
-					rc = Response.okay();
+					rc = Felicity.okay();
 				}
 
 			} else if (!cmds.isEmpty() && (cmd.equals("torch") || cmd.equals("light"))) {
@@ -64,7 +64,7 @@ public class Assets {
 				try {
 					ids = cm.getCameraIdList();
 					if (ids.length <= 0)
-						rc = new Strings( Response.notOkay() +", there are no lights on this device" );
+						rc = new Strings( Felicity.notOkay() +", there are no lights on this device" );
 					else {
 						/*
 						 * This all works on id[ 0 ] for the moment...
@@ -78,20 +78,20 @@ public class Assets {
 							cm.setTorchMode( ids[ 0 ], true);
 							if (maximumLevel > 1) // doesn't like default == level of 1
 								cm.turnOnTorchWithStrengthLevel( ids[ 0 ], defaultLevel );
-							rc = Response.okay( "torch is now on" );
+							rc = Felicity.okay( "torch is now on" );
 
 						} else if (cmd.equals( "off" )) {
 							cm.setTorchMode(ids[ 0 ], false);
-							rc = Response.okay("torch is now off " );
+							rc = Felicity.okay("torch is now off " );
 
 						} else if (cmd.equals( "get" )) {
 							String value = cmds.isEmpty() ? "maximum" : cmds.remove( 0 );
 							if (value.equals( "maximum" ))
-								rc = Response.okay("maximum is "+ maximumLevel );
+								rc = Felicity.okay("maximum is "+ maximumLevel );
 							else if( value.equals( "default" ))
-								rc = Response.okay("default is "+ defaultLevel );
+								rc = Felicity.okay("default is "+ defaultLevel );
 							else
-								rc = Response.okay("level is "+ cm.getTorchStrengthLevel( ids[ 0 ]));
+								rc = Felicity.okay("level is "+ cm.getTorchStrengthLevel( ids[ 0 ]));
 
 						} else if (cmd.equals( "set" )) {
 							// get and normalise level...
@@ -104,23 +104,23 @@ public class Assets {
 								level = 0;
 
 							cm.turnOnTorchWithStrengthLevel( ids[ 0 ], level );
-							rc = Response.okay("torch is now set to "+ level );
+							rc = Felicity.okay("torch is now set to "+ level );
 						}
 					}
 
 				} catch (IllegalArgumentException x) {
-					rc = Response.notOkay("an illegal argument exception occurred in turning light "+ cmd +", default level "+ defaultLevel +", "
+					rc = Felicity.notOkay("an illegal argument exception occurred in turning light "+ cmd +", default level "+ defaultLevel +", "
 							+ ids.length +"id are "+ new Strings(ids).toString());
 
 				} catch (CameraAccessException x) {
-					rc = Response.notOkay("a camera access exception occurred in turning light "+ cmd );
+					rc = Felicity.notOkay("a camera access exception occurred in turning light "+ cmd );
 
 				} catch (Exception x) {
-					rc = Response.notOkay("an unknown exception occurred in turning light "+ cmd );
+					rc = Felicity.notOkay("an unknown exception occurred in turning light "+ cmd );
 
 				}
 			} else {
-				rc = Response.notOkay("device is not 'torch' or 'light'" );
+				rc = Felicity.notOkay("device is not 'torch' or 'light'" );
 			}
 		}
 		return rc;

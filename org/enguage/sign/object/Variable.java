@@ -64,8 +64,8 @@ public class Variable {
 		value = new Value( NAME, name );
 		set( val );
 	}
-	public String     get() { return cache.get( name ); }
-	public boolean  isSet( String value ) { return cache.get( name ).equals( value );}
+	public String     get() {return cache.get( name );}
+	public boolean  isSet( String value ) {return cache.get( name ).equals( value );}
 	public Variable   set( String val ) {
 		cache.put( name, val );
 		value.set( val );
@@ -109,7 +109,7 @@ public class Variable {
 			
 		} else if (rest) { // "martin or ruth" => "ruth"
 			String newValue = new Strings( value ).after( "and" ).toString();
-			if (newValue.length() > 0)
+			if (!newValue.isEmpty())
 				value = newValue;
 			else
 				value = new Strings( value ).after( "or" ).toString();
@@ -123,6 +123,19 @@ public class Variable {
 				((value == null && !val.equals( "" )  ) ||
 				 (value != null && val.equals( value ))   );
 	}
+
+	public static String stringExpand( String args ) {
+		// "th/NAME td" + NAME="born" => "th/born td"
+		Strings tmp = Strings.splitUlCaseStrings( args );
+		ListIterator<String> li = tmp.listIterator();
+		while (li.hasNext()) {
+			String value =  Variable.get( li.next() );
+			if (value != null)
+				li.set( value );
+		}
+		return Strings.joinUlCaseStrings( tmp );
+	}
+
 	public  static String derefUc( String in ) {
 		String       word = "";
 		StringBuilder out = new StringBuilder();
@@ -248,7 +261,7 @@ public class Variable {
 		} else
 			audit.FATAL( "FAIL: "+ cmd +" = '"+ actual +"' (expected: "+ expected +")" );
 	}
-	public  static void main( String[] args ) {
+	public  static void xmain( String[] args ) {
 		Overlay.attach( NAME );
 		Audit.on();
 		

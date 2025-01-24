@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 
 import org.enguage.Enguage;
 import org.enguage.sign.object.Variable;
+import org.enguage.util.strings.Strings;
 
 public class EnguagePanel extends JPanel {
 	static final long serialVersionUID = 0L;
@@ -82,9 +83,9 @@ public class EnguagePanel extends JPanel {
 			putValue( MNEMONIC_KEY, mnemonic );
 		}
 		public void actionPerformed(ActionEvent e) {
-			String uid= "swing"; // see ./var/swing
-			String utterance = t1.getText();
-			String reply = Enguage.get().mediateMulti( uid, utterance );
+			String  uid= "swing"; // see ./var/swing
+			Strings utterance = new Strings( t1.getText() );
+			String  reply = Enguage.get().multiMediate( uid, utterance );
 			t2.setText( reply );
 			t2.setBackground( 
 				whatColourShouldIbe( t2.getBackground() )

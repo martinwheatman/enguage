@@ -63,12 +63,13 @@ public class Attributes extends ArrayList<Attribute> {
 	}
 	public String toString( String sep ) {
 		if (null == sep) sep = "";
-		String s = "";
+		StringBuilder s = new StringBuilder();
 		Iterator<Attribute> ai = iterator();
 		while (ai.hasNext())
-			s += sep + ai.next().toString();
-		return s;
+			s.append( sep + ai.next().toString() );
+		return s.toString();
 	}
+	@Override
 	public String toString() { return toString( " " ); }
 
 	
@@ -333,7 +334,7 @@ public class Attributes extends ArrayList<Attribute> {
 		}	}
 		return na;
 	}
-	public static void main( String[] argv) {
+	public static void xmain( String[] argv) {
 		Audit.on();
 		Attributes b;
 		Attributes a = new Attributes();

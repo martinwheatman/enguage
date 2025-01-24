@@ -591,6 +591,52 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		return found;
 	}
 
+	// === Used in expanding variables in a string.
+	public static String joinUlCaseStrings( Strings strs ) {
+		StringBuilder sb = new StringBuilder();
+		for (String s : strs)
+			sb.append( s );
+		return sb.toString();
+	}
+	private static StringBuilder appendSb( Strings strs, StringBuilder sb ) {
+		String tmp = sb.toString();
+		if (!tmp.equals( "" )) {
+			strs.append( tmp );
+			sb = new StringBuilder();
+		}
+		return sb;
+	}
+	public static Strings splitUlCaseStrings( String s ) {
+		// "th/NAME td" => "th/", "NAME", " td"
+		Strings strs = new Strings();
+		boolean addingLowerCase = false;
+		boolean changed = false;
+		StringBuilder sb = new StringBuilder();
+		char[] chs = s.toCharArray();
+		int  i = -1;
+		int sz = chs.length;
+		while (++i<sz) {
+			if (Character.isUpperCase( chs[ i ])) {
+				if (addingLowerCase) {
+					addingLowerCase = false;
+					changed = true;
+				}
+			} else {
+				if (!addingLowerCase) {
+					addingLowerCase = true;
+					changed = true;
+			}	}
+			if (changed) {
+				sb = appendSb( strs, sb );
+				changed = false;
+			}
+			sb.append( chs[ i ]);
+		}
+		appendSb( strs, sb );
+		return strs;
+	}
+	// ===
+
 	public static void removes( ListIterator<String> si, int n ) {
 		while (n-->0) si.remove();
 	}

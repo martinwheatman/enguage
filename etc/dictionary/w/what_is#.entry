@@ -1,0 +1,18 @@
+On "ENTITY's ATTR is PHRASE-VALUE":
+	set the ATTR of ENTITY to VALUE;
+	reply "ok, ENTITY''s  ATTR is VALUE".
+	
+On "what is ENT's ATTR":
+	get the ATTR of ENT;
+	reply "..., ENT''s ATTR is ...".
+	
+#] the colour of the sky is blue: ok, the colour of the sky is blue.
+#] what is the colour of the sky: blue , the colour of the sky is blue.
+
+
+## Using SUBJECT is leaky and ends up being used in "should.entry" test
+On "what is a SSUBJECT", what is SSUBJECT.
+On "what is a PHRASE-SUBJECT", what is SUBJECT.
+
+#] what is a monkey.
+	

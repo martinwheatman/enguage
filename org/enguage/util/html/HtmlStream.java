@@ -87,17 +87,34 @@ public class HtmlStream {
 		}
 		return text;
 	}
+	private Strings skipTag( Html html ) {
+		int n = 1;
+		String nm = html.name();
+		while (n > 0) {
+			html = getHtml(); // move to the next tag
+			//Audit.log( "Skipping: "+ html.name() +" "+ (html.type() == Type.END ? "close" : "open"));
+			if (html.name().equals( nm ))
+				n += html.type() == Type.END ? -1 : 1;
+		}
+		return filterText(); // return any trailing text!
+	}
 	public Strings getContent( String name ) {
 		Strings text = getText();
-		Html html = getHtml();
+		Html    html = getHtml();
+		
 		while (!html.name().equals( name ) ||
 				html.type() != Type.END )
 		{
+			// in case text is broken into sections
+			if (html.name().equals( "br" )) text.add( ";" );
+			
+			// skip style content
 			if (html.name().equals( "style" ))
 				getText(); // move to the next tag
 			
-			else if (html.attributes().contains( "display", "none" ))
-				getText(); // move to the next tag
+			// skip hidden content
+			else if (html.attributes().contains( "style", "display:none" ))
+				text.addAll( skipTag( html ));
 			
 			else
 				text.addAll( filterText() );

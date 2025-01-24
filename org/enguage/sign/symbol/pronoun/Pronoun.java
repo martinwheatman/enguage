@@ -9,33 +9,33 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
 
 public class Pronoun {
-	static public  final String NAME = "pronoun";
-	static public  final int      ID = 198601099; // Strings.hash( NAME )
-	static private final Audit audit = new Audit( NAME );
+	public  static final String NAME = "pronoun";
+	public  static final int      ID = 198601099; // Strings.hash( NAME )
+	private static final Audit audit = new Audit( NAME );
 	
 	// hard-coded three dimensions...
-	static public final    int SUBJECTIVE  = 0;
-	static public final    int  OBJECTIVE  = 1;
-	static public final    int POSSESSIVE  = 2;
+	public  static final    int SUBJECTIVE  = 0;
+	public  static final    int  OBJECTIVE  = 1;
+	public  static final    int POSSESSIVE  = 2;
 	
-	static public final    int    SINGULAR = 0;
-	static public final    int      PLURAL = 1;
+	public  static final    int    SINGULAR = 0;
+	public  static final    int      PLURAL = 1;
 	
-	static public final String    singular = "singular";
-	static public final String      plural = "plural";
+	public  static final String    singular = "singular";
+	public  static final String      plural = "plural";
 	
-	static public final String  subjective = "subjective";
-	static public final String   objective = "objective";
-	static public final String subjectives = "subjectives";
-	static public final String  objectives = "objectives";
-	static public final String  possessive = "possessive";
+	public  static final String  subjective = "subjective";
+	public  static final String   objective = "objective";
+	public  static final String subjectives = "subjectives";
+	public  static final String  objectives = "objectives";
+	public  static final String  possessive = "possessive";
 		
-	static private int plurality( String name ) {
+	private static int plurality( String name ) {
 		return !possessive( name ) && !Plural.isSingular( name ) ? PLURAL : SINGULAR;
 	}
 	// ////////////////////////////////////////////////////////////////////////
 	
-	static private String[][][] pronouns = { // I, we, us
+	private static String[][][] pronouns = { // I, we, us
 			{{"i",   "it",  "he",  "she", "he or she"  },   // singular subjective
 			 {"we",  "they"                            }},  // plural
 			{{"me",  "it",  "him", "her", "him or her" },   // singular objective
@@ -43,13 +43,13 @@ public class Pronoun {
 			{{"my",  "its", "his", "her", "his or her" },   // singular possessive
 			 {"our", "their"                           }} };// plural
 	
-	static public String pronoun(int os, int ps, int mf) {
+	public  static String pronoun(int os, int ps, int mf) {
 		if (os < SUBJECTIVE   || os > POSSESSIVE)   audit.FATAL( "pronoun - SUBJECTIVE fail" );
 		if (ps < SINGULAR     || ps > PLURAL)       audit.FATAL( "pronoun - SNG/PLURAL fail" );
 		if (mf < Gendered.MIN || mf > Gendered.MAX) audit.FATAL( "pronoun - GENDERED fail" );
 		return pronouns[os][ps][mf];
 	}
-	static private void set(int os, int ps, int mf, String val) {
+	private static void set(int os, int ps, int mf, String val) {
 		pronouns [os][ps][mf] = val;
 		if (ps == PLURAL) {
 			if (os == SUBJECTIVE) {
@@ -69,7 +69,7 @@ public class Pronoun {
 					Pattern.possOther( val );
 	}	}	}
 	
-	static private String[][][] values = { // initialise to names!
+	private static String[][][] values = { // initialise to names!
 			{{"",   "",    "",   "",    ""  },   // singular subjective
 			 {"",   "",    "",   "",    ""  }},  // plural
 			{{"",   "",    "",   "",    ""  },   // singular objective
@@ -77,14 +77,14 @@ public class Pronoun {
 			{{"",   "",    "",   "",    ""  },   // singular possessive
 			 {"",   "",    "",   "",    ""  }} };// plural
 	
-	static private boolean possessivePn( String s ) {
+	private static boolean possessivePn( String s ) {
 		for (int k=Gendered.PERSONAL; k<=Gendered.UNGENDERED; k++)
 			if (s.equals( pronouns[POSSESSIVE][SINGULAR][k])) return true;
 		for (int k=Gendered.PERSONAL; k<=Gendered.NEUTRAL; k++) // only two plural pronouns
 			if (s.equals( pronouns[POSSESSIVE][PLURAL][k])) return true;
 		return false;
 	}
-	static private int type( String s ) {
+	private static int type( String s ) {
 		for (int i=SUBJECTIVE; i<=POSSESSIVE; i++) {
 			for (int k=Gendered.PERSONAL; k<=Gendered.UNGENDERED; k++)
 				if (s.equals( pronouns[i][SINGULAR][k])) return i;
@@ -93,7 +93,7 @@ public class Pronoun {
 		}
 		return -1;
 	}
-	static private int snglPlIs( String s ) {
+	private static int snglPlIs( String s ) {
 		for (int i=SUBJECTIVE; i<=POSSESSIVE; i++) {
 			for (int k=Gendered.PERSONAL; k<=Gendered.UNGENDERED; k++)
 				if (s.equals( pronouns[i][SINGULAR][k])) return SINGULAR;
@@ -102,7 +102,7 @@ public class Pronoun {
 		}
 		return -1;
 	}
-	static private int gend( String s ) {
+	private static int gend( String s ) {
 		for (int i=SUBJECTIVE; i<=POSSESSIVE; i++) {
 			for (int k=Gendered.PERSONAL; k<=Gendered.UNGENDERED; k++)
 				if (s.equals( pronouns[i][SINGULAR][k])) return k;
@@ -111,10 +111,10 @@ public class Pronoun {
 		}
 		return -1;
 	}
-	static private boolean isPronoun( String s ) { return type( s ) != -1;}
+	private static boolean isPronoun( String s ) { return type( s ) != -1;}
 
 	// ------------------------------------------------------------------------
-	static private int nameOs( String name ) {
+	private static int nameOs( String name ) {
 		// TODO: equals and check pluraled
 		return name.startsWith( subject ) ? SUBJECTIVE  :
 		       name.equals(     object  ) ||
@@ -124,40 +124,40 @@ public class Pronoun {
 	
 	/////////////////// VARIABLE NAMES applicable to pronouns /////////////////
 	///
-	static private String subject = "subject";
-	static public  void   subjective( String nm ) { subject = nm; }
+	private static String subject = "subject";
+	public  static  void   subjective( String nm ) { subject = nm; }
 	
-	static private String object = "this";
-	static public  void   objective( String nm ) { object = nm; }
+	private static String object = "this";
+	public  static  void   objective( String nm ) { object = nm; }
 	
 	// These are the names of the parameters to use with plural
 	// objective and subjective pronouns ("they" and "them")
-	static private String subjects = "subjects";
-	static public  void   subjectives( String nm ) { subjects = nm; }
-	static public  String subjectives() { return subjects; }
-	static private String objects = "these";
-	static public  void   objectives( String nm ) { objects = nm; }
-	static public  String objectives() { return objects; }
+	private static String subjects = "subjects";
+	public  static  void   subjectives( String nm ) { subjects = nm; }
+	public  static  String subjectives() { return subjects; }
+	private static String objects = "these";
+	public  static  void   objectives( String nm ) { objects = nm; }
+	public  static  String objectives() { return objects; }
 	
 	// TODO: needs plural possessive, e.g. "s'"
-	static private String possession = "'s";
-	static public  void   possession( String nm ) { possession = nm; }
-	static public  String possession() { return possession; }
-	static public boolean possessive( String word ) {
+	private static String possession = "'s";
+	public  static  void   possession( String nm ) { possession = nm; }
+	public  static  String possession() { return possession; }
+	public  static boolean possessive( String word ) {
 		return appended ?
 				word.endsWith( possession )
 				: word.startsWith( possession );
 	}
 	///
 	//// VARIABLE NAMES applicable to pronouns ////////////////////////////////
-	static private boolean appended = true;
-	static public  boolean appended() { return appended;}
-	static public  void    appended(boolean b) { appended = b;}
+	private static boolean appended = true;
+	public  static  boolean appended() { return appended;}
+	public  static  void    appended(boolean b) { appended = b;}
 	
 	// ////////////////////////////////////////////////////////////////////////
 	// Interaction code...
 	//
-	static private Strings set( Strings sa ) {
+	private static Strings set( Strings sa ) {
 		// the masculine personal objective pronoun is him =>
 		//    set([ "objective", "singular", "masculine", "him" ]);
 		Strings rc = Felicity.notOkay();
@@ -193,7 +193,7 @@ public class Pronoun {
 		}
 		return rc;
 	}
-	static private Strings name (String name, String value) {
+	private static Strings name (String name, String value) {
 		// e.g. name subjectives subjects
 		Strings rc = Felicity.okay();
 		if (name.equals( subjective ))
@@ -216,7 +216,7 @@ public class Pronoun {
 
 		return rc;
 	}
-	static public Strings perform( Strings sa ) {
+	public  static Strings perform( Strings sa ) {
 		// e.g. (pronoun) add masculine martin
 		//      (pronoun) set OBJECTIVE PLURAL MASCULINE him
 		//      (pronoun) name subjectives [subjects]
@@ -243,7 +243,7 @@ public class Pronoun {
 	// ////////////////////////////////////////////////////////////////////////
 	// get/set
 	//
-	static private void set( String name, String value ) {
+	private static void set( String name, String value ) {
 		// set SUBJECT he     -> ignore
 		//     SUBJECT martin => values[s][s][m]="martin", SUBJECT="martin"
 		//     UNIT    cup    => unit="cup"
@@ -251,7 +251,7 @@ public class Pronoun {
 		if (!isPronoun( value ) && os != -1)
 			values[os][plurality( value )][Gendered.valueMfn( value )] = new String( value );
 	}
-	static private String get( String name, String value ) {
+	private static String get( String name, String value ) {
 		// N.B value is only used in get to deref pronoun table!
 		//audit.in( "get", name + (isPronoun(value)?" (pronoun="+ value +")":""));
 		int os = nameOs( name );
@@ -259,19 +259,19 @@ public class Pronoun {
 				values[os][plurality( value )][Gendered.valueMfn( value )]
 				: value;
 	}
-	static private String update( String name, String value ) {
+	private static String update( String name, String value ) {
 		String orig = value;
 		set( name, value );
 		String updated = get( name, value );
 		return updated.equals( "" ) ? orig : updated;
 	}
-	static private void update( Attribute a ) {a.value( update( a.name(), a.value() ));}
-	static public Attributes update( Attributes as ) { for (Attribute a : as) update( a ); return as;}
+	private static void update( Attribute a ) {a.value( update( a.name(), a.value() ));}
+	public  static Attributes update( Attributes as ) { for (Attribute a : as) update( a ); return as;}
 	
 	// ////////////////////////////////////////////////////////////////////////
 	// -- test code
 	//
-	static private void possessiveOutbound( String value ) {
+	private static void possessiveOutbound( String value ) {
 		String subj = get( subject, value );
 		if (possessive( value ))
 			Audit.passed( "passes: "+ value +" => "+
@@ -279,7 +279,7 @@ public class Pronoun {
 		else
 			audit.debug( "failed: "+ value +" != possessive"  );
 	}
-	static private void possessiveInbound( String pn ) {
+	private static void possessiveInbound( String pn ) {
 		audit.in(  "possInternalising", pn );
 		String ans = "internalising failed";
 		// e.g. "his"->SUBJECT/"her"->SUBJECT/"its"->OBJECT/"their"
@@ -291,9 +291,9 @@ public class Pronoun {
 					type( pn ) +"!="+ POSSESSIVE +")" );
 		audit.out( ans );
 	}
-	static private void testInterpret( String u ) { perform( new Strings( u ));}
+	private static void testInterpret( String u ) { perform( new Strings( u ));}
 	
-	static public void main( String args[]) {
+	public  static void main( String[] args ) {
 		
 		testInterpret( "set singular subjective neutral they" );
 		audit.debug( "pronoun: "+ pronouns[SUBJECTIVE][SINGULAR][Gendered.NEUTRAL]);

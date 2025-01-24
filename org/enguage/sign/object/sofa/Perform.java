@@ -26,7 +26,6 @@ import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Http;
 import org.enguage.util.strings.Strings;
-import org.enguage.util.wiki.Extract;
 import org.enguage.util.wiki.InfoBox;
 import org.enguage.util.wiki.SapGraph;
 import org.enguage.util.wiki.Wikitext;
@@ -37,7 +36,7 @@ public class Perform {
 	
 	private Perform() {}
 	
-	private static final Audit audit = new Audit( "Sofa" );
+	private static final Audit audit = new Audit( "Perform" );
 	
 	public  static Strings interpret( Strings a ) {
 		if (a.isEmpty()) {
@@ -68,7 +67,6 @@ public class Perform {
 				case Context    .ID: return     Context.perform( Attribute.expand23( a ));
 				case Numeric    .ID: return     Numeric.perform( Attribute.expand23( a ));
 				case Overlay    .ID: return     Overlay.perform( Attribute.expand23( a ));
-				case Extract    .ID: return     Extract.perform(                     a  );
 				case Wikitext   .ID: return    Wikitext.perform( Attribute.expand(   a ));
 				case Temporal   .ID: return    Temporal.perform( Attribute.expand23( a ));
 				case Function   .ID: return    Function.perform( Attribute.expand23( a ));
@@ -86,9 +84,9 @@ public class Perform {
 	}
 	private static final String ARGS = "args=";
 	
-	public  static void perform( Reply r, Strings values) {perform( r, values, false );}
-	public  static void perform( Reply r, Strings values, boolean ignore ) {
-		//audit.in( "perform", "value='"+ value +"', ignore="+ (ignore?"yes":"no"))
+	public  static void command( Reply r, Strings values) {command( r, values, false );}
+	public  static void command( Reply r, Strings values, boolean ignore ) {
+		audit.in( "command", "cmd='"+ values +"', ignore="+ (ignore?"yes":"no"));
 		Strings cmd = Intention.format( values, r.answer(), true ); // DO expand, UNIT => unit='non-null value'
 		
 		// In the case of vocal perform, value="args='<commands>'" - expand!
@@ -98,11 +96,11 @@ public class Perform {
 		{
 			cmd=new Strings( new Attribute( cmd.get(0) ).value());
 		}
+		String method = cmd.get( 1 );
 		
-		Strings rawAnswer = Perform.interpret( new Strings( cmd ));
+		Strings rawAnswer = Perform.interpret( cmd );
 		
 		if (!ignore) {
-			String method = cmd.get( 1 );
 			if (rawAnswer.isEmpty() &&
 				(method.equals( "get" ) ||
 				 method.equals( "getAttrVal" )) )
@@ -121,4 +119,5 @@ public class Perform {
 						new Strings( answer )
 				      )                         );
 		}	}
+		audit.out();
 }	}

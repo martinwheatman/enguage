@@ -1,6 +1,15 @@
 # regression test: do i need != >do i need OBJECT<
 # blank var at end of utterance
 
+###############
+## 'baking' clashes, so a fix to
+##    matching conjunction is required.
+## But, this is a good test to see if
+##    it all makes sense.
+i need onions and baking potatoes and carrots:
+		ok, you need onions but i don't understand, baking potatoes and carrots.
+i need nothing.
+###############
 
 what do i need.
 do i need:                  i don't understand , do i need.
