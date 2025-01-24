@@ -2,7 +2,7 @@ package org.enguage.sign.interpretant.intentions;
 
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.interpretant.Intention;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
@@ -23,7 +23,7 @@ public class Thought {
 		// think it...
 		Reply r = Repertoires.mediate( new Utterance( thought ));
 
-		if (Response.Type.DNU == r.type()) {
+		if (Felicity.Type.DNU == r.type()) {
 			// put this into reply via Reply.strangeThought()
 			audit.debug( "Strange thought: I don't understand: '"+ thought +"'" );
 			
@@ -32,7 +32,7 @@ public class Thought {
 		}
 		
 		r.doneIs(
-				r.type() == Response.Type.SOZ   &&
+				r.type() == Felicity.Type.SOZ   &&
 				Strings.isUCwHyphUs( values.toString() ) // critical!
 		);
 		

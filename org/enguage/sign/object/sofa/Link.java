@@ -1,6 +1,6 @@
 package org.enguage.sign.object.sofa;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
@@ -54,10 +54,10 @@ public class Link {
 	}
 	public static Strings perform( Strings args ) {
 		audit.in( "interpret", "["+ args.toString( Strings.CSV ) +"]" ); 
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		int argc = args.size();
 		if (argc >= 3 || argc <= 5) {
-			rc = Response.okay();
+			rc = Felicity.okay();
 			String	cmd    = args.remove( 0 );
 			String	entity = args.remove( 0 );
 			String	attr   = args.remove( 0 );
@@ -70,15 +70,15 @@ public class Link {
 			if (Attribute.isAttribute( target )) target = new Attribute( target ).value();
 					
 			if (cmd.equals("set") || cmd.equals( "create" ))
-				rc = new Value( entity, attr+EXT ).set( target ) ? Response.okay() : Response.notOkay();
+				rc = new Value( entity, attr+EXT ).set( target ) ? Felicity.okay() : Felicity.notOkay();
 				
 			else if (cmd.equals("get"))
 				rc = new Strings( new Value( entity, attr+EXT ).get());
 				
 			else if (cmd.equals("exists"))
 				rc = (target.equals( "" ) ?
-						new Value( entity, attr+EXT ).exists() ? Response.yes() : Response.no()
-						: exists( entity, attr+EXT, target ) ? Response.yes() : Response.no());
+						new Value( entity, attr+EXT ).exists() ? Felicity.yes() : Felicity.no()
+						: exists( entity, attr+EXT, target ) ? Felicity.yes() : Felicity.no());
 				
 			else if (cmd.equals("delete"))
 				if (target.equals( "" ) ||
@@ -86,10 +86,10 @@ public class Link {
 					new Value( entity, attr+EXT ).ignore();
 			
 				else
-					rc =  Response.notOkay();
+					rc =  Felicity.notOkay();
 				
 			else if (cmd.equals("attribute"))
-				rc = attribute( entity, attr, target, value ) ? Response.okay(): Response.notOkay();
+				rc = attribute( entity, attr, target, value ) ? Felicity.okay(): Felicity.notOkay();
 			
 			else
 				usage( "cmd="+ cmd +", ent="+ entity +", attr="+ attr +", [ "+ args +" ]" );
@@ -111,22 +111,22 @@ public class Link {
 		
 		Overlay.attach( "Link" );
 		
-		test( "create martin loves ruth",          Response.okay().toString() );
-		test( "create martin hates name=\"ruth\"", Response.okay().toString() );
-		test( "delete martin hates ruth",          Response.okay().toString() );
+		test( "create martin loves ruth",          Felicity.okay().toString() );
+		test( "create martin hates name=\"ruth\"", Felicity.okay().toString() );
+		test( "delete martin hates ruth",          Felicity.okay().toString() );
 		test( "exists martin hates",        "no" );
 		test( "exists martin hates ruth",   "no" );
 		test( "exists martin loves",        "yes" );
 		test( "exists martin loves ruth",   "yes" );
-		test( "create engineer isa person", Response.okay().toString() );
-		test( "create martin isa engineer", Response.okay().toString() );
+		test( "create engineer isa person", Felicity.okay().toString() );
+		test( "create martin isa engineer", Felicity.okay().toString() );
 		test( "exists martin isa",          "yes" );
 		test( "exists martin isa person",   "yes" );
 		test( "exists person isa martin",   "no" );
 		
 		new Value( "person", "age" ).set( "42" );
-		test( "attribute martin isa age 42",     Response.okay().toString() );
-		test( "attribute martin isa age 55",     Response.notOkay().toString() );
+		test( "attribute martin isa age 42",     Felicity.okay().toString() );
+		test( "attribute martin isa age 55",     Felicity.notOkay().toString() );
 			
 		Audit.PASSED();
 }	}

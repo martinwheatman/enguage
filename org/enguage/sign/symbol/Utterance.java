@@ -10,12 +10,13 @@ import org.enguage.sign.object.Variable;
 import org.enguage.sign.symbol.config.Colloquial;
 import org.enguage.sign.symbol.config.Englishisms;
 import org.enguage.sign.symbol.when.When;
+import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
 import org.enguage.util.strings.Strings;
 
 public class Utterance {
-	//private static Audit   audit      = new Audit( "Utterance" );
+	//private static Audit   audit      = new Audit( "Utterance" )
 		
 	// members
 	private static Strings previous   = new Strings();
@@ -55,7 +56,13 @@ public class Utterance {
 		// This is a high value method so could do with being fast!
 		Attributes match = null;
 
-		if (s.isTemporal()) {
+		if (s.clarification()) {
+			if (s.pattern().get( 0 ).prefix().contains( representamen )) {
+				match = new Attributes();
+				match.add( new Attribute( "answer", representamen.toString() ));
+			}
+			return match;
+		} else if (s.isTemporal()) {
 			Context.push( whenAttrs );
 			if (!when.isUnassigned() &&
 			    (null != (match = s.pattern().matchValues( temporal, s.isSpatial() ))))

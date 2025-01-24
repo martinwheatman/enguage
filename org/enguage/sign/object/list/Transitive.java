@@ -1,6 +1,6 @@
 package org.enguage.sign.object.list;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Perform;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
@@ -36,7 +36,7 @@ public class Transitive {
 		audit.in( "interpret", args.toString() );
 		Strings rc = new Strings( Perform.S_IGNORE );
 		if (args.size() > 1) {
-			rc = Response.notOkay();
+			rc = Felicity.notOkay();
 			String cmd = args.remove( 0 );
 			if (cmd.equals( "add" )) {
 				int sz = args.size();
@@ -47,7 +47,7 @@ public class Transitive {
 				}
 				if (sz == 1)
 					addConcepts( args );
-				rc = Response.okay();
+				rc = Felicity.okay();
 		}	}
 		return audit.out( rc );
 	}

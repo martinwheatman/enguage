@@ -3,7 +3,7 @@ package org.enguage.sign.object.sofa;
 import java.io.File;
 import java.util.Iterator;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.fs.Path;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
@@ -163,7 +163,7 @@ public class Overlay {
 	private static String  nth( int vn ) {return root + vn;}
 	
 	public  static Strings attach( String userId ) {
-		Strings rc = Response.okay();
+		Strings rc = Felicity.okay();
 		if (!attached()) {
 			attached( true );
 			
@@ -179,7 +179,7 @@ public class Overlay {
 		}
 		if (highest < 0) {
 			audit.debug( "Overlay: No such series: "+ userId );
-			rc = Response.notOkay();
+			rc = Felicity.notOkay();
 		}
 		return rc;
 	}
@@ -346,9 +346,9 @@ public class Overlay {
 			commit();
 		
 		else
-			return Response.notOkay();
+			return Felicity.notOkay();
 		
-		return Response.okay();
+		return Felicity.okay();
 	}
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
@@ -371,7 +371,7 @@ public class Overlay {
 		                 +Audit.indent() +"     : save\n"
 		                 +Audit.indent() +"     : count\n"
 		                 +Audit.indent() +"given: "+ argv.toString( Strings.CSV ));
-		return Response.notOkay();
+		return Felicity.notOkay();
 	}
 	public static Strings perform( Strings argv ) {
 		
@@ -386,7 +386,7 @@ public class Overlay {
 			
 		else if (cmd.equals( "count" ) && (1 == argc))
 			// Remember, 0 => 1, 0,1 => 2: should be consecutive!
-			return Response.okay(""+(1 + highest));
+			return Felicity.okay(""+(1 + highest));
 			
 		else if (cmd.equals( "start"  ) && (1 == argc ))
 			startTxn();
@@ -406,5 +406,5 @@ public class Overlay {
 		else
 			return usage( argv );
 		
-		return Response.okay();
+		return Felicity.okay();
 }	}

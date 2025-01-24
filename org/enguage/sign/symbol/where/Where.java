@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 import org.enguage.sign.Assets;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Perform;
@@ -117,7 +117,7 @@ public class Where {
 		Strings rc = new Strings( Perform.S_IGNORE );
 		if (!args.isEmpty()) {
 			String cmd = args.remove( 0 );
-			rc = Response.okay();
+			rc = Felicity.okay();
 			if (cmd.equals( "add" ))
 				addConcepts( args );
 			else if (cmd.equals( "addCurrent" ))
@@ -125,7 +125,7 @@ public class Where {
 			else if (cmd.equals( "locator" ))
 				locatorIs( Attribute.value( args ));
 			else
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 		}
 		//audit.out( rc )
 		return rc;

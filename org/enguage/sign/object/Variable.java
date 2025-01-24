@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.pattern.Pattern;
@@ -192,7 +192,7 @@ public class Variable {
 	
 	public  static Strings perform( Strings args ) {
 		audit.in( "perform", args.toString() );
-		Strings  rc = Response.okay();
+		Strings  rc = Felicity.okay();
 		String cmd = args.remove( 0 );
 		int sz = args.size();
 		if (sz > 0) {
@@ -202,7 +202,7 @@ public class Variable {
 					rc = new Strings( set( name, args.toString() ));
 
 				else if (cmd.equals( "equals" ))
-					rc = isSet( name, args.toString()) ? Response.okay() : Response.notOkay();
+					rc = isSet( name, args.toString()) ? Felicity.okay() : Felicity.notOkay();
 			
 				else if (cmd.equals( "exception" )) {
 					
@@ -212,26 +212,26 @@ public class Variable {
 					else if (direction.equals( "remove" ))
 						exceptionRemove( args );
 					else
-						rc = Response.notOkay();
+						rc = Felicity.notOkay();
 				} else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 				
 			else { // sz == 1, name and no params
 				if (cmd.equals( "exists" ))
-					rc = isSet( name, null ) ? Response.okay() : Response.notOkay();
+					rc = isSet( name, null ) ? Felicity.okay() : Felicity.notOkay();
 				else if (cmd.equals( "unset" ))
 					unset( name );
 				else if (cmd.equals( "get" ))
 					rc = new Strings( get( name.toUpperCase( Locale.getDefault() )));
 				else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 			}
 		} else if (cmd.equals( "show" )) {
 			audit.debug( "printing cache" );
 			printCache();
 			audit.debug( "printed" );
 		} else
-			rc = Response.notOkay();
+			rc = Felicity.notOkay();
 		rc = rc==null?new Strings(""):rc;
 		audit.out( rc );
 		return rc;
@@ -271,9 +271,9 @@ public class Variable {
 		//*		Static test, backwards compat...
 		test( "set hello there", "there" );
 		test( "get HELLO", "there" );
-		test( "equals HELLO there", Response.okay().toString() );
+		test( "equals HELLO there", Felicity.okay().toString() );
 		audit.debug( "deref: HELLO hello there="+ deref( new Strings( "HELLO hello there" )));
-		test( "unset HELLO", Response.okay().toString() );
+		test( "unset HELLO", Felicity.okay().toString() );
 		test( "get HELLO", "" );
 		{	// derefOrPop test...
 			Variable.unset( "LOCATOR" );

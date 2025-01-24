@@ -1,6 +1,6 @@
 package org.enguage.sign.object.sofa;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
@@ -90,13 +90,13 @@ public class Entity {
 	
 	public static Strings perform( Strings argv ) {
 		// N.B. argv[ 0 ]="create", argv[ 1 ]="martin wheatman"
-		Strings rc = Response.dnu( argv.toString() );
+		Strings rc = Felicity.dnu( argv.toString() );
 		if (argv.size() > 1) {
 			String cmd = argv.remove( 0 );
 			String ent = argv.remove( 0 );
 			
 			if (cmd.equals( "exists" )) 
-				rc = exists( ent ) ? Response.okay() : Response.notOkay();
+				rc = exists( ent ) ? Felicity.okay() : Felicity.notOkay();
 			
 			else
 				rc = ((cmd.equals(    "create" ) &&  create( ent )) ||
@@ -105,7 +105,7 @@ public class Entity {
 					  (cmd.equals(    "rename" ) &&  rename( ent, argv.remove( 0 ))) ||
 					  (cmd.equals(    "ignore" ) &&  ignore( ent )) ||
 					  (cmd.equals(   "restore" ) && restore( ent ))    )
-				? Response.okay() : Response.notOkay();
+				? Felicity.okay() : Felicity.notOkay();
 		} else
 			Audit.log(
 					"Usage: entity [create|exists|rename|ignore|delete] <entName> [<newName>]\n"+

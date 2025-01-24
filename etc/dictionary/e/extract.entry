@@ -1,0 +1,26 @@
+#On "extract the spouse of PHRASE-SOMEONE" :
+#	get the SOMEONE page from wikipedia;
+#	if not, reply "sorry, i can't get the SOMEONE page";
+#	set wikiquery to "th/spouse td";
+#	perform "extract WIKIQUERY PAGE";
+#	reply "ok, their spouse is ...".
+	
+On "extract the description of PHRASE-SOMEONE" :
+	get the SOMEONE page from wikipedia;
+	if not, reply "sorry, i can't get the SOMEONE page";
+	set wikiquery to "p";
+	perform "extract WIKIQUERY PAGE";
+	reply "ok, their description is ...".
+	
+On "extract the NAME TYPE of PHRASE-SOMEONE" :
+	get the SOMEONE page from wikipedia;
+	if not, reply "sorry, i can't get the SOMEONE page";
+	set wikiquery to "th/born td";
+	perform "extract WIKIQUERY PAGE";
+	reply "ok, their birth date is ...".
+	
+
+#] extract the spouse value of barack obama.
+#] extract the born   date  of queen elizabeth the second.
+
+## extract the description of barack obama.

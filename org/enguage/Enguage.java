@@ -7,7 +7,7 @@ import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Config;
 import org.enguage.sign.factory.Spoken;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.object.list.Item;
 import org.enguage.sign.object.sofa.Overlay;
@@ -109,12 +109,12 @@ public class Enguage {
 	private void completeTransaction( Strings sayThis ) { // 
 		if (imagined()) {
 			Overlay.undoTxn();
-			if (sayThis.begins( Response.dnu() ))
+			if (sayThis.begins( Felicity.dnu() ))
 				Repertoires.signs().ignoreNone();
 			
 		} else if (Utterance.isUnderstood()) {
 			Overlay.commitTxn();
-			if (sayThis.begins( Response.dnu() ))
+			if (sayThis.begins( Felicity.dnu() ))
 				Repertoires.signs().ignoreNone();
 			
 		} else {

@@ -17,7 +17,7 @@ import org.enguage.sign.Assets;
 import org.enguage.sign.Sign;
 import org.enguage.sign.factory.Spoken;
 import org.enguage.sign.factory.Written;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.audit.Audit;
@@ -297,7 +297,7 @@ public class Concept {
 
 	public static Strings perform( Strings cmds ) {
 		
-		Strings rc = Response.okay();
+		Strings rc = Felicity.okay();
 		String cmd = cmds.remove( 0 );
 		
 		if (cmd.equals( "saveAs" )) {
@@ -307,7 +307,7 @@ public class Concept {
 			rc = Repertoires.signs().saveAs(
 								Sign.USER_DEFINED,
 								name
-				 ) ? Response.okay() : Response.notOkay();
+				 ) ? Felicity.okay() : Felicity.notOkay();
 
 			
 		} else if (cmd.equals( "delete" )) {
@@ -333,10 +333,10 @@ public class Concept {
 		else if (cmd.equals( "exists" ))
 			// concept count "i can say"
 			rc = cmds.isEmpty() || match( new Strings( cmds.remove( 0 )) ).isEmpty()
-					? Response.no() : Response.yes();
+					? Felicity.no() : Felicity.yes();
 			
 		else
-			rc = Response.notOkay( "i don't understand "+ cmd );
+			rc = Felicity.notOkay( "i don't understand "+ cmd );
 		
 		return rc;
 }	}

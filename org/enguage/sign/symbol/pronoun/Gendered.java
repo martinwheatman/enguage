@@ -3,7 +3,7 @@ package org.enguage.sign.symbol.pronoun;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.strings.Strings;
 
 // ////////////////////////////////////////////////////////////////////////
@@ -38,8 +38,8 @@ public class Gendered {
 	
 	static Strings add (Strings sa) {
 		// e.g. add masculine martin feminine ruth
-		Strings rc = Response.okay();
-		while (rc.equals( Response.okay() ) && sa.size() > 1) {
+		Strings rc = Felicity.okay();
+		while (rc.equals( Felicity.okay() ) && sa.size() > 1) {
 			String gender = sa.remove( 0 );
 			if (gender.equals( masculine ))
 				masculineIs( sa.remove( 0 ));
@@ -50,7 +50,7 @@ public class Gendered {
 			else if (gender.equals( neutral ))
 				neutralIs( sa.remove( 0 ));
 			else
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 		}
 		return rc;
 	}

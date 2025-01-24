@@ -10,7 +10,7 @@ import java.util.TreeMap;
 import org.enguage.repertoires.Repertoires;
 import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.repertoires.concepts.Concept;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.sign.symbol.pronoun.Pronoun;
@@ -190,7 +190,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 					Context.pop();
 					
 					// if reply is DNU, this meaning is not appropriate!
-					if (r.type() != Response.Type.DNU)
+					if (r.type() != Felicity.Type.DNU)
 						break;
 		}	}	}
 		auditOut();
@@ -198,7 +198,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 	}
 	
 	public Strings listIntents( Strings utterance ) {
-		Strings rc = Response.notOkay( utterance +": not found" );
+		Strings rc = Felicity.notOkay( utterance +": not found" );
 		Utterance u = new Utterance( utterance );
 		Set<Map.Entry<Integer,Sign>> entries = entrySet();
 		Iterator<Map.Entry<Integer,Sign>> ei = entries.iterator();

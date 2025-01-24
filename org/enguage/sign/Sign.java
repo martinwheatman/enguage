@@ -3,7 +3,7 @@ package org.enguage.sign;
 import org.enguage.sign.factory.Spoken;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.Intentions;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Temporal;
 import org.enguage.sign.symbol.pattern.Frag;
 import org.enguage.sign.symbol.pattern.Pattern;
@@ -32,7 +32,7 @@ public class Sign {
 		pattern( variable2.prefix( prefix2 ));
 	}
 	
-	/** ------------------------------------------------------------------------
+	/** -----------------------------------------------------------------------
 	 *  Member - Pattern - SYMBOL
 	 */
 	private Pattern pattern = new Pattern();
@@ -54,7 +54,15 @@ public class Sign {
 	}
 	public  Sign   split( String word ) {pattern( pattern.split( word )); return this;} 
 
-	/**
+	/** -----------------------------------------------------------------------
+	 * On Clarification a user might only supply part of an option:
+	 * "Is it ..., scientists and academics, or ...?" => "academics"
+	 */
+	private boolean clarification = false;
+	public  boolean clarification() {return clarification;}
+	public  Sign    clarification( boolean sm ) {clarification=sm; return this;}
+	
+	/** -----------------------------------------------------------------------
 	 * Sign Complexity, used in sign ordering, is the complexity of its pattern.
 	 */
 	public int complexity() {
@@ -136,7 +144,7 @@ public class Sign {
 	public static Strings perform( Strings args ) {
 		
 		if (args.isEmpty())
-			return new Strings( Response.notOkay().toString());
+			return new Strings( Felicity.notOkay().toString());
 		
 		return Spoken.perform( args );
 }	}

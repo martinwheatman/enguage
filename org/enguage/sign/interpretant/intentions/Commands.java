@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 
 import org.enguage.sign.Assets;
 import org.enguage.sign.Config;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
@@ -48,12 +48,12 @@ public class Commands {
 	 	 * Passing back a non-zero result is a failure.
 	 	 * No room for other response types
 	 	 */
-	 	r.type( rc == 0 ? Response.Type.OK : Response.Type.SOZ );
+	 	r.type( rc == 0 ? Felicity.Type.OK : Felicity.Type.SOZ );
 	 	r.format(
  			new Strings(
 	 			(rc == 0 ?
-	 					Response.Type.OK.value() :
-	 					Response.Type.SOZ.value())
+	 					Felicity.Type.OK.value() :
+	 					Felicity.Type.SOZ.value())
 	 			+", ..."
  			)
 	 	);

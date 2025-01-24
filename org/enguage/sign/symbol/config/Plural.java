@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeMap;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.strings.Strings;
 
@@ -144,12 +144,12 @@ public class Plural {
 	}
 	public static Strings perform( Strings a ) {
 		if (null == a)
-			return Response.notOkay();
+			return Felicity.notOkay();
 		else if (a.get( 0 ).equals("exception") && a.size() == 3)
 			addException( a.get( 1 ), a.get( 2 ));
 		else if (a.get( 0 ).equals("rule") && a.size() == 3)
 			addRule( a.get( 1 ), a.get( 2 ));
-		return Response.okay();
+		return Felicity.okay();
 	/* Plurals:
 	 * colloquial <=> colloquia  : because it is an exception
 	 * princess   <=> princesses : *ss adds 'es'

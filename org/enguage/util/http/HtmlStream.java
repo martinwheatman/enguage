@@ -24,7 +24,7 @@ public class HtmlStream {
 				value = Strings.trim( value, '\'' );
 				value =	Strings.trim( value, '"' );
 			} else
-				value = name; // name => name'name'
+				value = name; // name => name="name"
 		} else { // '/' or '>'
 			ts.putBack();
 			name = "";
@@ -33,7 +33,7 @@ public class HtmlStream {
 	}
 	public Html getHtml() {
 		// double quotes: <name="value""> -- yes, dump this
-		ts.dumpDoubles( true );
+		ts.dumpDoubleQuotes( true );
 		Html html = new Html();
 		while (ts.hasNext()) {
 			if (ts.getString().equals( "<" )) {
@@ -48,10 +48,10 @@ public class HtmlStream {
 						html.add( a );
 						a = getAttribute( ts );
 					}
-					String word = ts.getString();
+					String word = ts.getString(); // read '>' ?
 					if (word.equals( "/" )) {
 						html.type( Type.STANDALONE );
-						ts.getString();
+						ts.getString();           // read '>' !
 				}	}
 				break;
 		}	}
@@ -59,7 +59,7 @@ public class HtmlStream {
 	}
 	public Strings getText() {
 		// double quotes: "\"""\"""'""'" -- don't dump
-		ts.dumpDoubles( false );
+		ts.dumpDoubleQuotes( false );
 		Strings text = new Strings();
 		while (ts.hasNext()) {
 			Token token = ts.getNext();

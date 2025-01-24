@@ -8,7 +8,7 @@ import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Sign;
 import org.enguage.sign.interpretant.Hook;
 import org.enguage.sign.interpretant.Intention;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.pattern.Pattern;
@@ -144,25 +144,25 @@ public class Spoken {
 	 */
 	private static void insertACommaOrPauseAfterFelicityEncoding( Strings reply ) {
 		// insert a comma/pause into reply
-		if      (reply.size() > Response.okay().size()
-				&& reply.begins( Response.okay())
-				&& !reply.get( Response.okay().size()).equals(","))
-			reply.add( Response.okay().size(), "," );
+		if      (reply.size() > Felicity.okay().size()
+				&& reply.begins( Felicity.okay())
+				&& !reply.get( Felicity.okay().size()).equals(","))
+			reply.add( Felicity.okay().size(), "," );
 		
-		else if (reply.size() > Response.notOkay().size()
-				&& reply.begins( Response.notOkay())
-				&& !reply.get( Response.notOkay().size()).equals(","))
-			reply.add( Response.notOkay().size(), "," );
+		else if (reply.size() > Felicity.notOkay().size()
+				&& reply.begins( Felicity.notOkay())
+				&& !reply.get( Felicity.notOkay().size()).equals(","))
+			reply.add( Felicity.notOkay().size(), "," );
 		
-		else if (reply.size() > Response.yes().size()
-				&& reply.begins( Response.yes())
-				&& !reply.get( Response.yes().size()).equals(","))
-			reply.add( Response.yes().size(), "," );
+		else if (reply.size() > Felicity.yes().size()
+				&& reply.begins( Felicity.yes())
+				&& !reply.get( Felicity.yes().size()).equals(","))
+			reply.add( Felicity.yes().size(), "," );
 		
-		else if (reply.size() > Response.no().size()
-				&& reply.begins( Response.no())
-				&& !reply.get( Response.no().size()).equals(","))
-			reply.add( Response.no().size(), "," );
+		else if (reply.size() > Felicity.no().size()
+				&& reply.begins( Felicity.no())
+				&& !reply.get( Felicity.no().size()).equals(","))
+			reply.add( Felicity.no().size(), "," );
 	}
 	private static Strings derefEmbeddedVars(Strings strs, Strings vars) {
 		audit.in( "derefEmbeddedVars", "str="+ strs +", vars=" + vars );
@@ -239,15 +239,15 @@ public class Spoken {
 			// w/o Audit indents!
 			Audit.log( voiced.toString( false ));
 		} else
-			return Response.notOkay( "nothing to see here" );
-		return Response.okay();
+			return Felicity.notOkay( "nothing to see here" );
+		return Felicity.okay();
 	}
 	private static Strings doList() {
 		if (voiced != null) {
 			voiced = rereadVoiceFromValue();
 			return voiced.intentions().toSpokenList();
 		} else
-			return Response.notOkay( "nothing to see here" );
+			return Felicity.notOkay( "nothing to see here" );
 	}
 	
 	private static boolean isElse( String cmd ) {return cmd.equals( "else" );}
@@ -268,7 +268,7 @@ public class Spoken {
 		
 		audit.in( "perform", args.toString( Strings.DQCSV ));
 		
-		Strings     rc = Response.okay();			
+		Strings     rc = Felicity.okay();			
 		String     cmd = args.remove( 0 );
 		boolean isElse = isElse( cmd );
 		boolean isThen = isThen( cmd );
@@ -318,7 +318,7 @@ public class Spoken {
 			doFinally( args, isThen, isElse, isYes, isNo );
 			
 		else {
-			rc = Response.notOkay( cmd +" is an unknown command" );
+			rc = Felicity.notOkay( cmd +" is an unknown command" );
 			audit.error( "Unknown Sign.interpret() command: "+ cmd );
 		}
 		audit.out( rc );

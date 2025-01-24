@@ -3,7 +3,7 @@ package org.enguage.util.audit;
 import java.util.GregorianCalendar;
 
 import org.enguage.repertoires.Repertoires;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.strings.Strings;
 
 public class Audit {
@@ -17,11 +17,11 @@ public class Audit {
 	public  static  Strings off() {
 		auditOn = false;
 		indent.reset();
-		return Response.okay();
+		return Felicity.okay();
 	}
 	public  static  Strings on() {
 		auditOn = true;
-		return Response.okay();
+		return Felicity.okay();
 	}
 	public  static  boolean isOn() {return auditOn;}
 	
@@ -109,6 +109,7 @@ public class Audit {
 	// --- Tracing - IN/OUT
 	// ---
     public  void in( String fn ) {in( fn, "" );}
+    public  void IN( String fn ) {IN( fn, "" );}
     public  void in( String fn, String info ) {if (auditOn || tracing) IN( fn, info );}
     public  void IN( String fn, String info ) {
 		// sometimes this is tested at call time - preventing the string processing
@@ -118,13 +119,14 @@ public class Audit {
 		indent.incr();
 	}
 
-    public String OUT() {return OUT( (String) null );}
+    public void   OUT() {OUT( (String) null );}
     public String OUT( String result ) {
     	indent.decr();
-		log( "OUT "+ className
-				+ (funcNames.size()>1?"."+ funcNames.remove( 0 ) +"()" : "")
-				+ (result==null ? "" : " => '"+ result +"'" )
-			);
+		log(
+			"OUT "+ className
+			+ (funcNames.size()>1?"."+ funcNames.remove( 0 ) +"()" : "")
+			+ (result==null ? "" : " => '"+ result +"'" )
+		);
 		return result;
     }
 	public String  out( String result ) {return (auditOn || tracing) ? OUT( result ) : result;}
@@ -143,7 +145,7 @@ public class Audit {
 	public static Strings perform(Strings cmds) {
 		audit.in( "perform", ""+ cmds );
 		
-		Strings rc = Response.okay();
+		Strings rc = Felicity.okay();
 		String cmd = cmds.remove( 0 );
 		
 		if (cmd.equals( "entitle" )) {
@@ -186,7 +188,7 @@ public class Audit {
 					hideSignsOnFatal();				
 				
 			} else
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 		}			
 
 		return audit.out( rc) ;

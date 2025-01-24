@@ -205,18 +205,18 @@ public class Attribute {
 				rc.add(  item );
 		return rc;
 	}
-	static public Strings expand23( Strings a ) {
+	public static void   skipNext( ListIterator<String> ci ) {
+		if (ci.hasNext()) ci.next();
+	}	
+	public static void expandNext( ListIterator<String> ci ) {
+		if (ci.hasNext()) ci.set( Attribute.getValue( ci.next() ));
+	}
+	public static Strings expand23( Strings a ) {
 		// expand 2nd and 3rd attribute parameters
 		ListIterator<String> ci = a.listIterator();
-		if (ci.hasNext()) {
-			ci.next();                          // ignore 0
-			if (ci.hasNext()) {
-				String attr = ci.next();               // 1
-				ci.set( Attribute.getValue( attr ));
-				if (ci.hasNext()) {
-					attr = ci.next();                  // 2
-					ci.set( Attribute.getValue( attr ));
-		}	}	}
+		skipNext(   ci );  // ignore 1st
+		expandNext( ci );
+		expandNext( ci );
 		return a;
 	}
 	static public Strings expand( Strings a ) {

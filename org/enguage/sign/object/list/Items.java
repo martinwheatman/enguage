@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import org.enguage.sign.Config;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.sign.symbol.where.Where;
@@ -221,7 +221,7 @@ public class Items extends ArrayList<Item> {
 	 * Returns number removed: existing - to be removed.
 	 */
 	private String removeQuantity( Item tbr, boolean exact ) {
-		String rc = Response.notOkay().toString();
+		String rc = Felicity.notOkay().toString();
 		audit.in("removeQuantity", "item="+ tbr.toXml() +", exact="+ (exact?"T":"F"));
 		
 		int n;
@@ -253,7 +253,7 @@ public class Items extends ArrayList<Item> {
 				rc = tbr.toString(); // prepare return value
 				
 		}
-		if (!rc.equals( Response.notOkay().toString() ))
+		if (!rc.equals( Felicity.notOkay().toString() ))
 			value.set( toXml() ); // put list back...
 		return audit.out( rc );
 	}
@@ -267,7 +267,7 @@ public class Items extends ArrayList<Item> {
 		}
 		for (Item itm : reprieve) add( itm );
 		value.set( toXml() );
-		return audit.out( Response.okay().toString() );
+		return audit.out( Felicity.okay().toString() );
 	}
 	static public Strings perform( Strings sa ) {
 		
@@ -303,7 +303,7 @@ public class Items extends ArrayList<Item> {
 		 * in it which means the first (or last) param of each component 
 		 * needs to be converted, and the operation called for each.
 		 */
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		audit.in( "perform", sa.toString());
 		
 		String	cmd = sa.remove( 0 ),
@@ -315,11 +315,11 @@ public class Items extends ArrayList<Item> {
 		
 		if (cmd.equals( "delete" )) {
 			list.ignore();
-			rc = Response.okay();
+			rc = Felicity.okay();
 			
 		} else if (cmd.equals( "undelete" )) {
 			list.restore();
-			rc = Response.okay();
+			rc = Felicity.okay();
 				
 		} else if (sa.size() == 0) {
 			
@@ -328,7 +328,7 @@ public class Items extends ArrayList<Item> {
 			
 			else if (cmd.equals( "removeAll" )) {
 				list.removeAll( (Item)null );
-				rc = Response.okay();
+				rc = Felicity.okay();
 			}
 		
 		} else if (cmd.equals( "isLinked" )) {
@@ -338,12 +338,12 @@ public class Items extends ArrayList<Item> {
 
 			if (Transitive.are( from.name(), to.name() ))
 				rc = list.isLinked( from, to )
-						? Response.okay() : Response.notOkay();
+						? Felicity.okay() : Felicity.notOkay();
 			else {
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 				for (Item li : list)
 					if (li.attributes().contains( from, to )) {
-						rc = Response.okay();
+						rc = Felicity.okay();
 						break;
 			}		}
 
@@ -357,28 +357,28 @@ public class Items extends ArrayList<Item> {
 				
 				if (cmd.equals( "exists" )) {
 					if (list.exists( item, params )) {
-						if (rca.size() == 0) rca.add( Response.okay().toString() );
+						if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 					} else {
 						rca = new Strings();
-						rca.add( Response.notOkay().toString() );
+						rca.add( Felicity.notOkay().toString() );
 						break;
 					}
 					
 				} else if (cmd.equals( "notExists" )) {
 					if (!list.exists( item, params )) {
-						if (rca.size() == 0) rca.add( Response.okay().toString() );
+						if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 					} else {
 						rca = new Strings();
-						rca.add( Response.notOkay().toString() );
+						rca.add( Felicity.notOkay().toString() );
 						break;
 					}
 					
 				} else if (cmd.equals( "matches" )) {
 						if (list.matches( item ) != -1) {
-							if (rca.size() == 0) rca.add( Response.okay().toString() );
+							if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 						} else {
 							rca = new Strings();
-							rca.add( Response.notOkay().toString() );
+							rca.add( Felicity.notOkay().toString() );
 							break;
 						}
 						
@@ -388,7 +388,7 @@ public class Items extends ArrayList<Item> {
 							item,
 							new Attribute( sa.get( 1 )).value()
 					);
-					rca.add( Response.okay().toString() );
+					rca.add( Felicity.okay().toString() );
 					
 				} else if (cmd.equals( "getAttrVal" )) {
 					
@@ -430,7 +430,7 @@ public class Items extends ArrayList<Item> {
 			}
 			// some (e.g. get) may have m-values, some (e.g. exists) only one
 			rc = rca.size() == 0 ?
-					Response.notOkay() : new Strings( rca.toString( Config.andListFormat()));
+					Felicity.notOkay() : new Strings( rca.toString( Config.andListFormat()));
 		}
 		return audit.out( rc );
 	}

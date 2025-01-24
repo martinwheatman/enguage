@@ -1,11 +1,10 @@
 package org.enguage.sign.interpretant.intentions;
 
 import org.enguage.sign.Config;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.attr.Context;
-import org.enguage.util.audit.Audit;
-import org.enguage.util.http.InfoBox;
+import org.enguage.util.html.Attribution;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
 
@@ -29,14 +28,14 @@ public class Reply {
 	public  Reply   doneIs( boolean b ) {done = b; return this;}
 	public  boolean isDone() {return done;}
 	
-	private Response.Type  type = Response.Type.DNU;
-	public  Response.Type  type() {return type;}
-	public  Reply          type( Response.Type t ) {type = t; return this;}
+	private Felicity.Type  type = Felicity.Type.DNU;
+	public  Felicity.Type  type() {return type;}
+	public  Reply          type( Felicity.Type t ) {type = t; return this;}
 	
 	public boolean isFelicitous() {
-		return  type == Response.Type.YES ||
-				type == Response.Type.OK  ||
-				type == Response.Type.CHS;
+		return  type == Felicity.Type.YES ||
+				type == Felicity.Type.OK  ||
+				type == Felicity.Type.CHS;
 	}
 	/* ------------------------------------------------------------------------
 	 * Say list
@@ -66,7 +65,7 @@ public class Reply {
 	public  Strings format() {
 		if (format.isEmpty())
 			format = answer().isEmpty() ?
-					Response.dnu() : new Strings( answer() ); 
+					Felicity.dnu() : new Strings( answer() ); 
 			
 		// if required put in answer (verbatim!)
 		else if (format.contains( Strings.ELLIPSIS ))
@@ -77,7 +76,7 @@ public class Reply {
 		
 		// According to Wikipedia, ...  (set in config.xml)
 		// If we've picked up a source, attribute it!
-		format = InfoBox.attributeSource( format );
+		format = Attribution.attributeSource( format );
 		
 		return format;
 	}
@@ -106,15 +105,15 @@ public class Reply {
 	public void toDnu( Strings thought ) {
 		verbatimIs( true ); // repeat exactly on DNU
 		// Construct the DNU format
-		format( new Strings( Response.dnu() + ", ..." ));
+		format( new Strings( Felicity.dnu() + ", ..." ));
 		answer( thought.toString() );
 		// must come after answer()
-		type( Response.Type.SOZ );
+		type( Felicity.Type.SOZ );
 		verbatimIs( false );
 	}
 	public void toIdk() {
-		format( Response.dnk());
-		type( Response.Type.DNK );
+		format( Felicity.dnk());
+		type( Felicity.Type.DNK );
 		answer( noAnswer ); // reset
 	}
 	
@@ -125,7 +124,7 @@ public class Reply {
 
 		Strings reply = Utterance.externalise( format(), isVerbatim() );
 		
-		if (Utterance.understoodIs( type() != Response.Type.DNU )) {
+		if (Utterance.understoodIs( type() != Felicity.Type.DNU )) {
 			// used in disambiguation ordering :/
 			if (!repeated())
 				previous( reply );
@@ -136,7 +135,9 @@ public class Reply {
 		return reply;
 	}
 	
-	// TODO: no toString() as this has the side effect of cancelling attribution
+	// NB: no toString() as this has the side effect of cancelling 
+	// attribution: take attribution back out to top level Enguage?
+	// ...and replyToString()
 	
 	/* ------------------------------------------------------------------------
 	 *  Intention
@@ -152,8 +153,8 @@ public class Reply {
 			
 		else {// reply "I don't understand" is like an exception?
 			format( new Strings( values ));
-			type( Response.typeFromStrings( values ));
-			doneIs( type() != Response.Type.DNU );
+			type( Felicity.typeFromStrings( values ));
+			doneIs( type() != Felicity.Type.DNU );
 		}
 		return this;
 }	}

@@ -2,7 +2,7 @@ package org.enguage.sign.object.expr;
 
 import java.util.ListIterator;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.number.Number;
@@ -46,7 +46,7 @@ public class Function {
 		);
 		
 		audit.out();
-		return Response.okay();
+		return Felicity.okay();
 	}
 	public String toString() {return name + (lambda==null ? "<noLambda/>" : lambda.toString());}
 	
@@ -85,19 +85,19 @@ public class Function {
 	}
 	private static Strings evaluate( String name, Strings argv ) {
 		//audit.in( "evaluate", "name="+ name +", args='"+ argv +"'" );
-		Strings  rc = Response.dnk();
+		Strings  rc = Felicity.dnk();
 		Strings ss = substitute( name, argv.divvy( "and" ));
 		if (ss != null) {
 			rc = new Number( ss.listIterator() ).valueOf();
 			if (rc.equals( Number.NotANumber ))
-				rc = Response.dnk();
+				rc = Felicity.dnk();
 		}
 		return rc; //audit.out( rc );
 	}
 	public static Strings interpret( String arg ) { return perform( new Strings( arg ));}
 	public static Strings perform( Strings argv ) {
 		//audit.in( "interpret", argv.toString( Strings.DQCSV ));
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		if (argv.size() >= 2) {
 			String      cmd = argv.remove( 0 ),
 			       function = argv.remove( 0 );
@@ -127,7 +127,7 @@ public class Function {
 	private static void testQuery( String fn, String actuals ) {
 		audit.debug( "What is the "+ fn +" of "+ actuals );
 		Strings eval = perform( new Strings("evaluate "+ fn +" "+ actuals ));
-		audit.debug( eval.equals( new Strings( Response.dnk())) ?
+		audit.debug( eval.equals( new Strings( Felicity.dnk())) ?
 			eval.toString() : "The "+ fn +" of "+ actuals +" is "+ eval.toString() +"\n" );
 	}
 	public static void main( String args[]) {
@@ -135,7 +135,7 @@ public class Function {
 		Overlay.set( Overlay.get());
 		Overlay.attach( NAME );
 		
-		Response.Type.DNU.value( "I do not know\n" );
+		Felicity.Type.DNU.value( "I do not know\n" );
 		testQuery(  "sum", "1 , 1" ); // error!
 		
 		testCreate( "sum", "a and b", "a + b" );

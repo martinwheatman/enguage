@@ -42,6 +42,9 @@ public class TokenStream implements AutoCloseable {
 	public  String type() {return type;}
 	public  void   type( String t ) {type = t;}
 	
+	private boolean dumpDoubles = false;
+	public  void    dumpDoubleQuotes (boolean dd) {dumpDoubles=dd;}
+	
 	private int offset = 0;
 	public  int offset() {return offset;}
 	
@@ -109,9 +112,6 @@ public class TokenStream implements AutoCloseable {
 	 */
 	private boolean     isEquals = false;
 	private boolean    wasEquals = false;
-	
-	private boolean dumpDoubles = false;
-	public  void    dumpDoubles (boolean dd) {dumpDoubles=dd;}
 	
 	private Token getToken() {
 		String wsp;

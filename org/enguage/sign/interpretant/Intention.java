@@ -4,7 +4,7 @@ import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.intentions.Commands;
 import org.enguage.sign.interpretant.intentions.Engine;
 import org.enguage.sign.interpretant.intentions.Reply;
-import org.enguage.sign.interpretant.intentions.SofaPerform;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.interpretant.intentions.Thought;
 import org.enguage.sign.object.Variable;
 import org.enguage.util.attr.Attribute;
@@ -276,24 +276,24 @@ public class Intention {
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
 	 */
-	public  void    andFinally( Reply r ) {SofaPerform.perform( r, values );}
+	public  void    andFinally( Reply r ) {Perform.perform( r, values );}
 	
 	private boolean skip( Reply r ) {return type != N_FINALLY && r.isDone();}
 	
 	private Reply tryNoOnlyMediation( Reply previous ) {
 		switch (type) {
 			case N_NADA_THINK:
-				if (previous.type() == Response.Type.NO)
+				if (previous.type() == Felicity.Type.NO)
 					previous = Thought.think( values, previous.answer() );
 				break;
 	
 			case N_NADA_DO:
-				if (previous.type() == Response.Type.NO)
-					SofaPerform.perform( previous, values );
+				if (previous.type() == Felicity.Type.NO)
+					Perform.perform( previous, values );
 				break;
 	
 			case N_NADA_RUN:
-				if (previous.type() == Response.Type.NO)
+				if (previous.type() == Felicity.Type.NO)
 					previous = Commands.run(
 							format( values, previous.answer(), false ).toString(),
 							previous.answer()
@@ -301,12 +301,12 @@ public class Intention {
 				break;
 	
 			case N_NADA_REPLY:
-				if (previous.type() == Response.Type.NO)
+				if (previous.type() == Felicity.Type.NO)
 					previous.reply( values );
 				break;
 			
 			case N_NADA_ALLOP:
-				if (previous.type() == Response.Type.NO)
+				if (previous.type() == Felicity.Type.NO)
 					previous = Engine.interp( this, previous );
 				break;
 	
@@ -325,7 +325,7 @@ public class Intention {
 				
 			case N_ELSE_DO:
 				if (!previous.isFelicitous())
-					SofaPerform.perform( previous, values );
+					Perform.perform( previous, values );
 				break;
 				
 			case N_ELSE_RUN:
@@ -354,17 +354,17 @@ public class Intention {
 	private Reply tryYesOnlyMediation( Reply previous ) {
 		switch (type) {
 			case N_YEAH_THINK:
-				if (previous.type() == Response.Type.YES)
+				if (previous.type() == Felicity.Type.YES)
 					previous = Thought.think( values, previous.answer() );
 				break;
 		
 			case N_YEAH_DO:
-				if (previous.type() == Response.Type.YES)
-					SofaPerform.perform( previous, values );
+				if (previous.type() == Felicity.Type.YES)
+					Perform.perform( previous, values );
 				break;
 		
 			case N_YEAH_RUN:
-				if (previous.type() == Response.Type.YES)
+				if (previous.type() == Felicity.Type.YES)
 					previous = Commands.run(
 							format( values, previous.answer(), false ).toString(),
 							previous.answer()
@@ -372,12 +372,12 @@ public class Intention {
 				break;
 		
 			case N_YEAH_REPLY:
-				if (previous.type() == Response.Type.YES)
+				if (previous.type() == Felicity.Type.YES)
 					previous.reply( values );
 				break;
 				
 			case N_YEAH_ALLOP:
-				if (previous.type() == Response.Type.YES)
+				if (previous.type() == Felicity.Type.YES)
 					previous = Engine.interp( this, previous );
 				break;
 				
@@ -396,7 +396,7 @@ public class Intention {
 				
  			case N_THEN_DO:
  				if (previous.isFelicitous())
- 					SofaPerform.perform( previous, values );
+ 					Perform.perform( previous, values );
  				break;
 			
  			case N_THEN_RUN:
@@ -430,7 +430,7 @@ public class Intention {
  				break;
  				
  			case N_DO:
- 				SofaPerform.perform( previous, values );
+ 				Perform.perform( previous, values );
  				break;
  				
  			case N_RUN:

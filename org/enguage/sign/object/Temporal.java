@@ -1,7 +1,7 @@
 package org.enguage.sign.object;
 
 import org.enguage.sign.Assets;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.when.Day;
 import org.enguage.sign.symbol.when.When;
 import org.enguage.util.audit.Audit;
@@ -22,18 +22,18 @@ public class Temporal {
 	
 	public static Strings perform( Strings args ) {
 		audit.in( "interpret", args.toString() );
-		Strings rc = Response.notOkay(); // Perform.S_IGNORE;
+		Strings rc = Felicity.notOkay(); // Perform.S_IGNORE;
 		if (!args.isEmpty()) {
 			String cmd = args.remove( 0 );
-			rc = Response.okay();
+			rc = Felicity.okay();
 			if (args.isEmpty()) {
 				if (cmd.equals( "addCurrent" ))
 					addConcept( Variable.get( Assets.NAME ));
 				else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 			} else if (cmd.equals( "dayOfWeek" )) {
 				When w = Day.getWhen( args );
-				rc = (w == null ? Response.notOkay() : new Strings( Day.name( w.from().moment() )));
+				rc = (w == null ? Felicity.notOkay() : new Strings( Day.name( w.from().moment() )));
 			} else if (cmd.equals( "set" )) {
 				String arg = args.remove( 0 );
 				if ( arg.equals( "future" ))
@@ -43,11 +43,11 @@ public class Temporal {
 				else if ( arg.equals( "present" ))
 					When.presentIs();
 				else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 			} else if (cmd.equals( "add" ))
 				addConcepts( args );
 			else
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 		}
 		return audit.out( new Strings( rc ));
 	}

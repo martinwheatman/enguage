@@ -3,7 +3,7 @@ package org.enguage.sign.object.list;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.sign.symbol.when.Moment;
@@ -288,21 +288,21 @@ public class Item {
 	// ------------------------------------------------------------------------
 	public static Strings perform( Strings cmds ) {
 		audit.in( "interpret", "cmds="+ cmds );
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		if (!cmds.isEmpty()) {
 			
-			rc = Response.okay();
+			rc = Felicity.okay();
 			String one = cmds.remove( 0 );
 			
 			if (one.equals( "ungroup" ))
 				if (cmds.isEmpty())
 					groupOn( "" );
 				else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 
 			else if (one.equals( "groupby" ))
 				if (cmds.isEmpty())
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 				else
 					groupOn( ""+cmds );
 					
@@ -324,9 +324,9 @@ public class Item {
 					stuffIs( new Strings( Strings.stripQuotes( thr )));
 					
 				else
-					rc = Response.notOkay();
+					rc = Felicity.notOkay();
 			} else
-				rc = Response.notOkay();
+				rc = Felicity.notOkay();
 		}
 		audit.out( rc );
 		return rc;

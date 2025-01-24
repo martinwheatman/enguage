@@ -5,7 +5,7 @@ import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.Config;
 import org.enguage.sign.Sign;
 import org.enguage.sign.interpretant.Intention;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.Utterance;
@@ -106,19 +106,19 @@ public final class Engine {
 		
 		if (Reply.previous() == null) {
 			audit.debug("Allop:repeating dnu");
-			r.format( Response.dnu());
+			r.format( Felicity.dnu());
 			
 		} else {
 			audit.debug("Allop:repeating: "+ Reply.previous());
 			r.repeated( true );
 			r.format( new Strings( Config.repeatFormat()));
 			r.answer( Reply.previous().toString());
-			r.type( Response.typeFromStrings( Reply.previous() ));
+			r.type( Felicity.typeFromStrings( Reply.previous() ));
 	}	}
 	
 	public static Reply interp( Intention in, Reply r ) {
-		r.answer( Response.okay().toString() ); // bland default reply to stop debug output look worrying
-		r.type(   Response.Type.OK );
+		r.answer( Felicity.okay().toString() ); // bland default reply to stop debug output look worrying
+		r.type(   Felicity.Type.OK );
 
 		Strings cmds = Context.deref( new Strings( in.value() )).normalise();
 		String  cmd  = cmds.remove( 0 );
@@ -150,7 +150,7 @@ public final class Engine {
 			if (tmp.charAt( tmp.length() - 1) == '.')
 				tmp = tmp.substring( 0, tmp.length() - 1 );
 			r.answer( tmp );
-			r.type( Response.typeFromStrings( new Strings( tmp ) ));
+			r.type( Felicity.typeFromStrings( new Strings( tmp ) ));
 			
 		} else if ( in.value().equals( "repeat" )) {
 			doRepeat( r );
@@ -166,7 +166,7 @@ public final class Engine {
 				Reply.say( Variable.deref( new Strings( cmds )));
 			
 		} else
-			r.format( Response.dnu( cmd +" "+ cmds ));
+			r.format( Felicity.dnu( cmd +" "+ cmds ));
 		
 		return r;
 }	}

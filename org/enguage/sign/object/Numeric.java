@@ -2,7 +2,7 @@ package org.enguage.sign.object;
 
 import java.util.ListIterator;
 
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.number.Number;
@@ -79,18 +79,18 @@ public class Numeric extends Value {
 		System.out.println(
 				"Usage: numeric [set|get|remove|increase|decrease|exists|equals|delete] <ent> <attr>[ / <attr> ...] [<values>...]\n"+
 				"given: "+ a.toString( Strings.CSV ));
-		return Response.notOkay().toString();
+		return Felicity.notOkay().toString();
 	}
 	static public Strings perform( Strings a ) {
 		// interpret( ["increase", "device", "textSize", "4"] )
 		audit.in( "interpret", a.toString( Strings.DQCSV ));
-		String rc = Response.okay().toString();
+		String rc = Felicity.okay().toString();
 		if (a.size() > 1) {
 			String cmd = a.get( 0 );
 			
 			if (cmd.equals("isAbs")) { // => Numeric.java?
 				char firstChar = a.get( 1 ).charAt( 0 ); 
-				rc = firstChar == '-' || firstChar == '+' ? Response.notOkay().toString() : Response.okay().toString();
+				rc = firstChar == '-' || firstChar == '+' ? Felicity.notOkay().toString() : Felicity.okay().toString();
 				
 			} else if (cmd.equals( "evaluate" )) {
 				// parameters no longer expanded in sofa...!
@@ -106,7 +106,7 @@ public class Numeric extends Value {
 					Number number = new Number( ai );
 					rc = number.valueOf() + a.copyAfter( 1 + number.representamen().size()).toString();
 				} else
-					rc = Response.notOkay().toString();
+					rc = Felicity.notOkay().toString();
 				
 			} else if (a.size() > 2) {
 				int i = 2;
@@ -126,9 +126,9 @@ public class Numeric extends Value {
 				 */
 				
 				if (cmd.equals( "increase" )) 
-					rc = n.increase( value ) ? Response.okay().toString() : Response.notOkay().toString();
+					rc = n.increase( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
 				else if (cmd.equals( "decrease" ))
-					rc = n.decrease( value ) ? Response.okay().toString() : Response.notOkay().toString();
+					rc = n.decrease( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
 				else
 					rc = usage( a );
 			}

@@ -145,9 +145,11 @@ public class Attributes extends ArrayList<Attribute> {
 	public String value( String name ) {
 		Attribute a;
 		Iterator<Attribute> ai = iterator();
-		while (ai.hasNext())
-			if (( a = ai.next() ).name().equalsIgnoreCase( name ))
+		while (ai.hasNext()) {
+			a = ai.next();
+			if (a.name().equalsIgnoreCase( name ))
 				return a.value();
+		}
 		return "";
 	}
 	public Attributes replace( String name, String value ) {

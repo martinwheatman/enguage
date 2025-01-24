@@ -6,7 +6,7 @@ import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Config;
 import org.enguage.sign.Signs;
-import org.enguage.sign.interpretant.Response;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.intentions.Engine;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.object.Variable;
@@ -42,7 +42,7 @@ public class Repertoires {
 		u = new Utterance( u.expanded() );
 		
 		Reply r = signs.mediate( u );
-		if (Response.Type.DNU == r.type())
+		if (Felicity.Type.DNU == r.type())
 			r = engine().mediate( u );
 	
 		audit.out();
@@ -53,7 +53,7 @@ public class Repertoires {
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
 	private static Strings doShow( Strings cmds ) {
-		Strings rc = Response.okay();
+		Strings rc = Felicity.okay();
 		String name = cmds.remove( 0 );
 		
 		if (name.equals("signs") ||
@@ -74,13 +74,13 @@ public class Repertoires {
 			signs.show();
 			
 		} else
-			rc = Response.notOkay();
+			rc = Felicity.notOkay();
 		
 		return rc;
 	}
 	
 	public static Strings perform( Strings cmds ) {
-		Strings rc = Response.notOkay();
+		Strings rc = Felicity.notOkay();
 		audit.in( "perform", "cmds="+ cmds );
 		if (!cmds.isEmpty()) {
 			String cmd = cmds.remove( 0 );

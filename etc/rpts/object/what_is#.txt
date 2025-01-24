@@ -6,3 +6,6 @@ On "what is ENT's ATTR":
 	get the ATTR of ENT;
 	reply "..., ENT''s ATTR is ...".
 	
+On "what is a SUBJECT", what is SUBJECT.
+On "what is a PHRASE-SUBJECT", what is SUBJECT.
+	
