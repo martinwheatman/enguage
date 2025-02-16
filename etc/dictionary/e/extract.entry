@@ -1,0 +1,73 @@
+On "extract the NAME TYPE of PHRASE-SOMEONE" :
+	get the SOMEONE page from wikipedia;
+	if not, reply "sorry, i can't get the SOMEONE page";
+	perform "extract NAME TYPE PAGE";
+	if not, say so;
+	reply "ok, the NAME TYPE of SOMEONE is ...".
+
+On "extract the NAME of PHRASE-SOMEONE" :
+	extract the NAME value of PHRASE-SOMEONE;
+	if not, say so;
+	reply "ok, the NAME of SOMEONE is ...".
+
+#] extract the spouse of barack obama:
+#]		According to wikipedia , 
+#]		the spouse of barack obama is Michelle Robinson ( m . 1992 ).
+
+#] extract the height of the Eiffel Tower:
+#] 		sorry , did you mean Architectural height
+#]		or Tip height or Top floor height.
+
+#] architectural height:   
+#]		According to wikipedia , 
+#] 		the Architectural height of The Eiffel Tower is 300 m ( 984 ft ).
+
+## Also need to find this if we originally asked for it...!
+## extract the architectural height of the Eiffel Tower.
+
+#] extract the   born  date of queen elizabeth the second:
+#]		According to wikipedia ,
+#]			the born date of queen elizabeth the second is 
+#]			21 April 1926.
+
+#] extract the   born place of queen elizabeth the second:
+#]		According to wikipedia ,
+#]			the born place of queen elizabeth the second is
+#]			Mayfair , London , England.
+
+#] extract the   born  name of queen elizabeth the second:
+#]		According to wikipedia , 
+#]			the born name of queen elizabeth the second is 
+#]			Princess Elizabeth of York.
+
+######################################################################
+
+On "extract the description of PHRASE-SOMEONE" :
+	get the SOMEONE page from wikipedia;
+	if not, reply "sorry, i can't get the SOMEONE page";
+	perform "extract one paragraph PAGE";
+	reply "ok, ...".
+	
+#] extract the description of barack obama:
+#]		According to wikipedia , 
+#]			Barack Hussein Obama II president of the United States 
+#]			from 2009 to 2017.
+
+
+On "extract the text of PHRASE-SOMEONE" :
+	get the SOMEONE page from wikipedia;
+	if not, reply "sorry, i can't get the SOMEONE page";
+	# could this be an implicit perform??
+	perform "extract all paragraphs and header threes PAGE";
+	reply "ok, ...".
+	
+#] extract the text of barack obama: 
+#]		According to wikipedia , file is extract.attrs.
+
+## pronounced...
+# extract the text of australia .
+
+# extract the description of the seven year war.
+# extract the text of the seven year war.
+
+## ok.

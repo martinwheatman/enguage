@@ -155,6 +155,7 @@ public class Wikitext {
 				rc = new Strings( text.attrs.value( "intro" ));
 				/* need to:
 				 *     compress abbreviations. In Strings()? e.g. "U.S."
+				 *     compress hyphenated words "mid-to-late".
 				 *     remove names are replace with pronouns. Config!
 				 */
 				rc = Strings.copyUntil( rc.listIterator(), "." );

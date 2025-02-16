@@ -4,7 +4,6 @@ import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.attr.Context;
-import org.enguage.util.html.Attribution;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
 
@@ -76,7 +75,7 @@ public class Reply {
 		
 		// According to Wikipedia, ...  (set in config.xml)
 		// If we've picked up a source, attribute it!
-		format = Attribution.attributeSource( format );
+		//format = Attribution.attributeSource( format );
 		
 		return format;
 	}
@@ -152,8 +151,8 @@ public class Reply {
 			doneIs( true ); // just pass out this reply
 			
 		else {// reply "I don't understand" is like an exception?
-			format( new Strings( values ));
 			type( Felicity.typeFromStrings( values ));
+			format( new Strings( values ));
 			doneIs( type() != Felicity.Type.DNU );
 		}
 		return this;

@@ -154,9 +154,9 @@ public class Signs extends TreeMap<Integer,Sign> {
 			if (!Context.valueOf().isEmpty())
 				audit.debug( "    and: "+ Context.valueOf());
 	}	}
-	private void auditOut() {
+	private void auditOut(Reply r) {
 		if (Audit.allAreOn())
-			audit.out();
+			audit.out( "felicity="+ r.type() +", format="+r.format() +", answer="+ r.answer());
 	}
 	// --- Audit end
 	// -----------------------------
@@ -193,7 +193,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 					if (r.type() != Felicity.Type.DNU)
 						break;
 		}	}	}
-		auditOut();
+		auditOut(r);
 		return r;
 	}
 	

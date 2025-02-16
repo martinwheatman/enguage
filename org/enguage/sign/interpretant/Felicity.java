@@ -2,9 +2,12 @@ package org.enguage.sign.interpretant;
 
 import java.util.Locale;
 
+import org.enguage.util.audit.Trace;
 import org.enguage.util.strings.Strings;
 
 public class Felicity {
+	private static final Trace trace = new Trace( "Felicity" );
+
 
 	public enum Type {
 		DNU( "DNU"   , false ), // DO NOT UNDERSTAND
@@ -20,6 +23,13 @@ public class Felicity {
 		public  void    value( String s ) {value = new Strings( s.toLowerCase( Locale.getDefault() ));}
 		public  Strings value() {return value;}
 		
+		public boolean stripable( Strings uttr ) {
+			return //uttr.equals( value ) || don't want to strip only chars?
+					(   uttr.begins( value )
+					 && uttr.size() > value.size()
+					 && uttr.get( value.size() ).equals( "," ));
+		}
+		
 		private final boolean felicitous;
 		public  final boolean felicitous() {return felicitous;}
 		
@@ -29,6 +39,13 @@ public class Felicity {
 	}	}
 	
 	public static final Type typeFromStrings( Strings uttr ) {
+//		     if (Type.YES.equals( uttr )) return Type.YES;
+//		else if (Type.OK .equals( uttr )) return Type.OK;
+//		else if (Type.SOZ.equals( uttr )) return Type.SOZ;
+//		else if (Type.DNU.equals( uttr )) return Type.DNU; // sorry, i don't think...
+//		else if (Type.UDU.equals( uttr )) return Type.UDU;
+//		else if (Type.NO .equals( uttr )) return Type.NO;
+//		else if (Type.DNK.equals( uttr )) return Type.DNK;
 		     if (uttr.begins(     yes() )) return Type.YES;
 		else if (uttr.begins(    okay() )) return Type.OK;
 		else if (uttr.begins( notOkay() )) return Type.SOZ;
@@ -38,6 +55,21 @@ public class Felicity {
 		else if (uttr.begins(     dnk() )) return Type.DNK;
 		else return Type.CHS;
 	}
+	public static final boolean isFelicitous( Strings uttr ) {
+		return typeFromStrings( uttr ).felicitous();
+	}
+	
+	public static final Strings strip( Strings s ) {
+		trace.in( "strip", "s="+ s );
+		Felicity.Type type = Felicity.typeFromStrings(s); 
+		if (type.stripable( s )) {
+			for(String x : type.value())
+				s.remove( 0 ); // remove corresponding value
+			s.remove( 0 ); // remove ','
+		}
+		return trace.out( s );
+	}
+
 
 	private static Strings build( Type t, String s ) {
 		Strings rc = new Strings( t.value() );

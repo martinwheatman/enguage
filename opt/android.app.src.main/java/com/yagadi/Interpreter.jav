@@ -7,13 +7,13 @@ import java.util.Objects;
 public class Interpreter implements Runnable {
 
     private final MainActivity context;
-    private final String utterance;
+    private final Strings utterance;
 
     private final Callback callback;
 
     public Interpreter(MainActivity m, String u, Callback cb) {
         context = m;
-        utterance = u;
+        utterance = new Strings( u );
         callback = cb;
     }
 
@@ -24,6 +24,6 @@ public class Interpreter implements Runnable {
         } catch (NullPointerException ignore) {}
 
         callback.callback(
-                new Enguage( location ).mediateDefaultDebug( utterance )
+            new Enguage( location ).mediateDefaultDebug( utterance )
         );
 }   }

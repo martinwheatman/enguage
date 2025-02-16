@@ -276,7 +276,10 @@ public class Intention {
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
 	 */
-	public  void    andFinally( Reply r ) {Perform.command( r, values );}
+	public  void    andFinally() {
+		// we don't want Finally to affect the reply, so use a fresh one
+		Perform.command( new Reply(), values );
+	}
 	
 	private boolean skip( Reply r ) {return type != N_FINALLY && r.isDone();}
 	
@@ -449,7 +452,7 @@ public class Intention {
 			default:
 				previous = conditionalMediation( previous );
  		}
-		audit.out();
+		audit.out( "felicity="+ previous.type() +", format="+previous.format() +", answer="+ previous.answer() );
 		return previous;
 	}
 	

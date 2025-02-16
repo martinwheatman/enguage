@@ -162,7 +162,7 @@ public class HtmlTable {
 		audit.out( attrs );
 		return attrs;
 	}
-	public static Attributes doHtml( HtmlStream hs ) {
+	public static Attributes asAttributes( HtmlStream hs ) {
 		Attributes attrs = new Attributes();
 		Html html = hs.getHtml();
 		audit.in( "doHtml", "html="+ html );

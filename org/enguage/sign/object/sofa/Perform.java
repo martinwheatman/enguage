@@ -26,6 +26,7 @@ import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Http;
 import org.enguage.util.strings.Strings;
+import org.enguage.util.wiki.Extract;
 import org.enguage.util.wiki.InfoBox;
 import org.enguage.util.wiki.SapGraph;
 import org.enguage.util.wiki.Wikitext;
@@ -67,6 +68,7 @@ public class Perform {
 				case Context    .ID: return     Context.perform( Attribute.expand23( a ));
 				case Numeric    .ID: return     Numeric.perform( Attribute.expand23( a ));
 				case Overlay    .ID: return     Overlay.perform( Attribute.expand23( a ));
+				case Extract    .ID: return     Extract.perform(                     a  );
 				case Wikitext   .ID: return    Wikitext.perform( Attribute.expand(   a ));
 				case Temporal   .ID: return    Temporal.perform( Attribute.expand23( a ));
 				case Function   .ID: return    Function.perform( Attribute.expand23( a ));
@@ -107,17 +109,22 @@ public class Perform {
 			
 				r.toIdk();
 				
-			else {
+			else {  // Tidy this - answer to reply
 				// Methods should return "OK", "Sorry" etc.
+				// unless they return 5, 2 + 3 is 5
+				// or just characters...
+				// ...which just might be "a moment"
 				String answer = rawAnswer.toString();
-				
 				if (Moment.valid( answer )) // 88888888198888 -> 7pm
 					answer = new When( answer ).rep( Felicity.dnk() ).toString();
+				Strings tmp = new Strings( answer );
 				
-				r.answer( answer );
-				r.type( Felicity.typeFromStrings(
-						new Strings( answer )
-				      )                         );
+				r.type( Felicity.typeFromStrings( tmp ));
+				// so we've set the felicity, so remove it from answer
+				r.format( new Strings( tmp ));
+				tmp = Felicity.strip( tmp );
+				r.answer( tmp.toString() );
+				// answer, format::- yes, it is | 5, two plus three is 5.
 		}	}
-		audit.out();
+		audit.out( "felicity="+ r.type() +", format="+r.format() +", answer="+ r.answer() );
 }	}

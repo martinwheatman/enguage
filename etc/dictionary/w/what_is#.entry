@@ -11,6 +11,8 @@ On "what is ENT's ATTR":
 
 
 ## Using SUBJECT is leaky and ends up being used in "should.entry" test
+## I think I need to remove the setting of pattern hotspots as variables
+## in Pattern.match()
 On "what is a SSUBJECT", what is SSUBJECT.
 On "what is a PHRASE-SUBJECT", what is SUBJECT.
 

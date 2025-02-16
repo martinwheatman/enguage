@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.strings.Strings;
 
 public class Assets {
@@ -34,5 +35,5 @@ public class Assets {
 		return names;
 	}
 	public static Strings perform( Strings args ) {
-		return new Strings( "Sorry, nothing to see here" );
+		return Felicity.notOkay( "nothing to see here" );
 }	}

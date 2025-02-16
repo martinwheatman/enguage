@@ -3,7 +3,7 @@ On "where was  he born": where was PERSON born.
 On "where was PHRASE-PERSON born":
 	get the PERSON page from wikipedia;
 	if not, reply "sorry, I don't know PERSON";
-	get the born place;
+	extract the born place of PERSON;
 	if not, say so;
 	reply "Ok, PERSON was born in ...".
 	
@@ -12,7 +12,7 @@ On "where did  he die", where did PERSON die.
 On "where did PHRASE-PERSON die":
 	get the PERSON page from wikipedia;
 	if not, reply "sorry, I don't know PERSON";
-	get the died place;
+	extract the died place of PERSON;
 	if not, say so;
 	reply "Ok, PERSON died in ...".
 

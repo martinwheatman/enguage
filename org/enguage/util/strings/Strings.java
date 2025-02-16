@@ -230,19 +230,19 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		return as.toString();
 	}
 	public String toString( int n ) {
-		return
-			( n == OUTERSP ) ? toString(  " ",      " ",  " " ) :
-			( n ==  SPACED ) ? toString(   "",      " ",   "" ) :
-			( n ==  CONCAT ) ? toString(   "",       "",   "" ) :
-			( n ==   DQCSV ) ? toString( "\"", "\", \"", "\"" ) :
-			( n ==   SQCSV ) ? toString(  "'",   "', '",  "'" ) :
-			( n ==     CSV ) ? toString(   "",      ",",   "" ) :
-			( n ==    PATH ) ? toString(   "",      "/",   "" ) :
-			( n ==   LINES ) ? toString(   "",     "\n",   "" ) :
-			( n == ABSPATH ) ? toString(   "/",     "/",   "" ) :
-			( n == UNDERSC ) ? toString(   "",      "_",   "" ) :
-			"Strings.toString( "+ toString( CSV ) +", n="+ n +"? )";
-	}
+		switch (n) {
+			case OUTERSP : return toString(  " ",      " ",  " " ) ;
+			case  SPACED : return toString(   "",      " ",   "" ) ;
+			case  CONCAT : return toString(   "",       "",   "" ) ;
+			case   DQCSV : return toString( "\"", "\", \"", "\"" ) ;
+			case   SQCSV : return toString(  "'",   "', '",  "'" ) ;
+			case    CSV  : return toString(   "",      ",",   "" ) ;
+			case    PATH : return toString(   "",      "/",   "" ) ;
+			case   LINES : return toString(   "",     "\n",   "" ) ;
+			case ABSPATH : return toString(   "/",     "/",   "" ) ;
+			case UNDERSC : return toString(   "",      "_",   "" ) ;
+			default      : return "Strings.toString( "+ toString( CSV ) +", n="+ n +"? )";
+	}	}
 	@Override
 	public String toString() { return toString( SPACED ); }
 	public String toString( Strings seps ) {

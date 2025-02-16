@@ -171,7 +171,7 @@ public class Intentions extends ArrayList<Intention> {
 			Intention in = ai.next();
 
 			if (in.type() == Intention.N_FINALLY)
-				in.andFinally( r );
+				in.andFinally();
 
 			else if (!r.isDone()) // 'done' is maintained within r
 				// think, do, say...

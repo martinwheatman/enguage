@@ -1,8 +1,13 @@
 package org.enguage.util.html;
 
+import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.symbol.when.Date;
+import org.enguage.sign.symbol.where.Address;
 import org.enguage.util.attr.Attribute;
+import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Indentation;
+import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Html.Type;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.token.Token;
@@ -11,9 +16,21 @@ import org.enguage.util.token.TokenStream;
 public class HtmlStream {
 	
 	public  static final int         ID = 154478; // "html"
-	private        final TokenStream ts;
+	private        final String filename;
+	private              TokenStream ts;
+	private static final Trace trace = new Trace( "HtmlStream" );
 
-	public HtmlStream( String fname ) {ts = new TokenStream( fname );}
+	public HtmlStream( String fname ) {
+		filename = fname;
+		ts = new TokenStream( fname );
+	}
+	
+	public void reset() {
+		// This should be derived from FileInputStream
+		// which inherits reset()
+		ts.close();
+		ts = new TokenStream( filename );
+	}
 	
 	private Attribute getAttribute( TokenStream ts ) {
 		String  name = ts.getString();
@@ -34,28 +51,28 @@ public class HtmlStream {
 	public Html getHtml() {
 		// double quotes: <name="value""> -- yes, dump this
 		ts.dumpDoubleQuotes( true );
-		Html html = new Html();
+		Html h = new Html();
 		while (ts.hasNext()) {
 			if (ts.getString().equals( "<" )) {
-				html.name( ts.getString() );
-				if (html.name().equals("/")) {
-					html.type( Html.Type.END );
-					html.name( ts.getString() );
+				h.name( ts.getString() );
+				if (h.name().equals("/")) {
+					h.type( Html.Type.END );
+					h.name( ts.getString() );
 					ts.expectLiteral( ">" );
 				} else {
 					Attribute a = getAttribute( ts );
 					while (!a.name().equals("")) { // isEmpty() !
-						html.add( a );
+						h.add( a );
 						a = getAttribute( ts );
 					}
 					String word = ts.getString();
 					if (word.equals( "/" )) {
-						html.type( Type.STANDALONE );
+						h.type( Type.STANDALONE );
 						ts.getString();
 				}	}
 				break;
 		}	}
-		return html;
+		return h;
 	}
 	public Strings getText() {
 		// double quotes: "\"""\"""'""'" -- don't dump
@@ -92,13 +109,14 @@ public class HtmlStream {
 		String nm = html.name();
 		while (n > 0) {
 			html = getHtml(); // move to the next tag
-			//Audit.log( "Skipping: "+ html.name() +" "+ (html.type() == Type.END ? "close" : "open"));
 			if (html.name().equals( nm ))
 				n += html.type() == Type.END ? -1 : 1;
 		}
 		return filterText(); // return any trailing text!
 	}
+	
 	public Strings getContent( String name ) {
+		
 		Strings text = getText();
 		Html    html = getHtml();
 		
@@ -116,12 +134,143 @@ public class HtmlStream {
 			else if (html.attributes().contains( "style", "display:none" ))
 				text.addAll( skipTag( html ));
 			
+			else if (html.name().equals( "sup" ))
+				skipTag( html );
+			
 			else
 				text.addAll( filterText() );
+			
 			html = getHtml();
 		}
 		return text;
 	}
+	
+	private Strings extractType( Strings rc, String type ) {
+		if (type.equals( "date" ))
+			return new Strings( Date.getDate(
+					new Strings( ""+rc, ';' ),
+					"sorry, I can't find a date" )
+			);
+			
+		else if (type.equals( "place" ))
+			return new Strings( Address.getAddress(
+					new Strings( ""+rc, ';' ),
+					"sorry, I can't find a place" )
+			);
+				
+		else if (type.equals( "name" ))
+			for (String s : new Strings( ""+rc, ';' )) {
+				if (!Date.isDate( s ) &&
+				    !Address.isAddress( s ))
+				{
+					return new Strings( s );
+			}	}
+		return rc;
+	}
+
+	public Strings expectNext( String name, String type ) {
+		Strings rc;
+		trace.in( "expectNext", "name="+ name +", type="+ type );
+		
+		// find the next begin
+		Html h = getHtml();
+		while (!h.isEmpty() &&
+				(h.type() != Html.Type.BEGIN ))
+			h = getHtml();
+		
+		if (h.isEmpty())
+			rc = Felicity.notOkay( "end of file found" );
+		else if (h.name().equals( name ))
+			rc = extractType( getContent( name ), type );
+		else
+			rc = Felicity.no( "expected "+ name +", but got "+ h );
+		
+		return trace.out( rc );
+	}
+
+	public int size() {
+		reset();
+		int     n = 0;
+		Html html = getHtml();
+		while (!html.isEmpty()) {
+			n++;
+			html = getHtml();
+		}
+		return n;
+	}
+	
+	public enum quantifier {ONE, ALL}
+	
+	private static final Strings emptyName = new Strings("");
+	private int find( String tag, Strings name, boolean exact ) {
+		reset();
+		int  n = 0;
+		Html h = getHtml();
+		
+		while (!h.isEmpty()) {
+			
+			if (   h.name().equals( tag )
+				&& h.type() == Html.Type.BEGIN
+				&& (name == null // name is optional!
+					|| (!exact && getContent( h.name() ).contains( name ))
+					|| ( exact && getContent( h.name() ).equals(   name ))
+			   )   )
+			{
+				break;				
+			}
+			h = getHtml();
+			n++;
+		}
+		return h.isEmpty() ? -1 : n;
+	}
+	public  int find( String tag, Strings name ) {
+		if (name.equals( emptyName )) name = null;
+		// see if there is an exact match first...
+		int n = find( tag, name, true );
+		if (-1 != n) return n;
+		// otherwise see if there is a match...
+		return find( tag, name, false );
+	}
+	
+	public Attributes getTags( Strings names, quantifier quant ) {
+		Attributes rc = new Attributes();
+		trace.in( "getTags", "names="+ names +", quant="+ (quant==quantifier.ALL?"ALL":"ONE") );
+		
+		Html h = getHtml();
+		while (!h.isEmpty()) {
+			if (names.contains( h.name() ) && h.type() == Html.Type.BEGIN)
+				
+			{
+				Strings content = getContent( h.name() );
+				if (!content.isEmpty()) { 
+					rc.add(
+						new Attribute( h.name(), ""+content )
+					);
+					if (quant==quantifier.ONE) break;
+			}	}
+			h = getHtml();
+		}
+		trace.out( rc.size() +" attributes found" );
+		return rc;
+	}
+//	public  Attribute xgetFirst( String tag ) {
+//		reset(); // reopen this stream
+//		Strings content = new Strings();
+//		Html h = getHtml();
+//		
+//		while (!h.isEmpty()) {
+//			
+//			if (h.name().equals( tag ) && h.type() == Html.Type.BEGIN)
+//			{
+//				content = getContent(tag);
+//				if (!content.isEmpty())
+//					break;
+//			}
+//			h = getHtml();
+//		}
+//		return new Attribute( tag, ""+content );
+//	}
+	
 	public void prettyPrint() {
 		Indentation ind = new Indentation();
 		StringBuilder sb = new StringBuilder();

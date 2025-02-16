@@ -45,19 +45,27 @@ On "get the attribute values":
 #]		Ok, got the queen elizabeth the second page from wikipedia.
 #]	get the attribute values:
 #]		According to wikipedia , "Reign" , "Coronation" , "Predecessor" , "Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue ; Detail" , "Father" , "Mother" , "Religion" , "Signature".
-#]	get the born date :
-#]		According to wikipedia , the born date is 21 April 1926.
-#]	get the born place:
-#]		According to wikipedia , the born place is Mayfair , London , England.
-#]	get the born name :
-#]		According to wikipedia , the born name is Princess Elizabeth of York.
-#]	get the born value:
-#]		According to wikipedia , the born value is Princess Elizabeth of York ; 21 April 1926 ; Mayfair , London , England.
+#]	extract the born date of queen elizabeth the second :
+#]		According to wikipedia , the born date
+#]			of queen elizabeth the second
+#]			is 21 April 1926.
+#]	extract the born place of queen elizabeth the second :
+#]		According to wikipedia , the born place 
+#]			of queen elizabeth the second
+#]			is Mayfair , London , England.
+#]	extract the born name of queen elizabeth the second :
+#]		According to wikipedia , the born name 
+#]			of queen elizabeth the second
+#]			is Princess Elizabeth of York.
+#]	extract the born value of queen elizabeth the second :
+#]		According to wikipedia , the born value 
+#]			of queen elizabeth the second
+#]			is Princess Elizabeth of York ; 21 April 1926 ; Mayfair , London , England.
 
 #]	get the france page from wikipedia:
 #]		Ok, got the france page from wikipedia.
-#]	get the capital name:
-#]		According to wikipedia , the capital name is Paris.
+#]	extract the capital name of france:
+#]		According to wikipedia , the capital name of france is Paris.
 		
 #]	get the eiffel tower page from wikipedia:
 #]		ok, got the eiffel tower page from wikipedia.
@@ -75,6 +83,7 @@ On "get the wikitext for PHRASE-NAME":
 
 On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
 	perform "wikitext list LIST_NAME NAME PAGE";
+	if not, say so;
 	reply "...".
 
 ###

@@ -4,6 +4,7 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.strings.Strings;
 
 public class Attribution {
+	
 	private Attribution() {}
 	
 	// Set in Config.java/config.xml
@@ -18,6 +19,14 @@ public class Attribution {
 	public  static String source() {return source;}
 	public  static void   source( String s ) {source = s;}
 	
+	public  static String decodeSource( String fname ) {
+		// e.g. "./selftest/wikipedia/topic.html" => "wikipedia"
+		String[] source = fname.split( "/" );
+		// can't be certain of the length of the path...
+		// ...so take if from the end!
+		return source[ source.length - 2 ];
+	}
+
 	// this is only when replying to the user...
 	public static Strings attributeSource( Strings reply ) {
 		if (!source().equals( "" ) ) {

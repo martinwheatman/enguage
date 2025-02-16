@@ -7,8 +7,6 @@ import org.enguage.repertoires.Repertoires;
 import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.sign.symbol.when.Date;
-import org.enguage.sign.symbol.where.Address;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
@@ -26,31 +24,33 @@ public class InfoBox {
 	private static final Trace trace = new Trace( NAME );
 	
 	/* Infobox: is an html table with the class="infobox vcard"
-	 *          it is a 2 column table of th and td tags.
-	 *          This class reads and presents it as an Attributes list.
-	 *          E.g.:
-	 *          +-----------------------+----------------------------+
-	 *          |            Queen Elizabeth the Second              |
-	 *          +-----------------------+----------------------------+
-	 *          | Reign                 | <1st date>  --  <2nd date> |
-	 *          +-----------------------+----------------------------+
-	 *          |                                                    |
-	 *          +-----------------------+----------------------------+
-	 *          | Born                  | Princess Elizabeth of York |
-	 *          |                       | 21 April 1926              |
-	 *          |                       | Mayfair London England     |
-	 *          +-----------------------+----------------------------+
+	 *      it is a 2 column table of th and td tags.
+	 *      This class reads and presents it as an Attributes list.
+	 *      E.g.:
+	 *      +-----------------------+----------------------------+
+	 *      |            Queen Elizabeth the Second              |
+	 *      +-----------------------+----------------------------+
+	 *      | Reign                 | <1st date>  --  <2nd date> |
+	 *      +-----------------------+----------------------------+
+	 *      |                                                    |
+	 *      +-----------------------+----------------------------+
+	 *      | Born                  | Princess Elizabeth of York |
+	 *      |                       | 21 April 1926              |
+	 *      |                       | Mayfair London England     |
+	 *      +-----------------------+----------------------------+
 	 *
-	 *          +----------------------------------------------------+
-	 *          |                      Height                        |
-	 *          +-----------------------+----------------------------+
-	 *          | Architectural         | 300m                       |
-	 *          +-----------------------+----------------------------+
-	 *          | Tip                   | 330m                       |
-	 *          +-----------------------+----------------------------+
-	 *          | Top Floor             | 276m                       |
-	 *          +-----------------------+----------------------------+
-	 *          
+	 *      +----------------------------------------------------+
+	 *      |                      Height                        |
+	 *      +-----------------------+----------------------------+
+	 *      | Architectural         | 300m                       |
+	 *      +-----------------------+----------------------------+
+	 *      | Tip                   | 330m                       |
+	 *      +-----------------------+----------------------------+
+	 *      | Top Floor             | 276m                       |
+	 *      +-----------------------+----------------------------+
+	 *      
+	 * doHtml() => header="Elizabeth II" Born="..." Died="..." ...
+	 *      
 	 * For testing, see:- get_the-page_from-.entry
 	 */
 	
@@ -73,7 +73,7 @@ public class InfoBox {
 		// fname = "./selftest/wikipedia/Queen_Elizabeth_The_Second.html"
 		// return "Queen Elizabeth The Second"
 		// Think: "./selftest/wikipedia/Charles_A.Morris.html"
-		audit.in( "decodeTopci", "path="+ pathname );
+		audit.in( "decodeTopic", "path="+ pathname );
 		String[] source = pathname.split( "/" );
 		String    fname = source[ source.length - 1 ];
 		Strings  topica = new Strings( fname.split( "\\." ));
@@ -84,51 +84,23 @@ public class InfoBox {
 	private final  String source;
 	public         String source() {return source;}
 	
-	private static String decodeSource( String fname ) {
-		// e.g. "./selftest/wikipedia/topic.html" => "wikipedia"
-		String[] source = fname.split( "/" );
-		// can't be certain of the length of the path...
-		// ...so take if from the end!
-		return source[ source.length - 2 ];
-	}
-
 	private InfoBox( String fn ) {
 		fname  = fn;
-		attrs  = HtmlTable.doHtml( new HtmlStream( fname ));
+		attrs  = HtmlTable.asAttributes( new HtmlStream( fname ));
 		topic  = decodeTopic(  fname );
-		source = decodeSource( fname );
+		source = Attribution.decodeSource( fname );
 	}
 	
-	private Strings doGet( Strings name, String type ) {
-		Strings rc = null;
-		String value = attrs.match( name );
+	private Strings doGet( Strings args ) {
+		// args=[ "born date", "<filename>" ]
+		Strings query = new Strings( args.get( 0 ));
+
+		Strings ss = new Strings();
+		ss.add( "name=\""+query.get(0)+"\"" );
+		ss.add( "type=\""+getType( query )+"\"" );
+		ss.add( "\""+fname+"\"" );
 		
-		if (value.equals(""))
-			rc = Felicity.notOkay( topic() +" does not have a '"+ name +"' attribute" );
-		
-		else {
-			Strings  subvals = new Strings( value.split( ";" ));
-			
-			rc = Felicity.notOkay( "I don't know" );
-			if (type.equals( "date" ))
-				rc = new Strings( Date.getDate( subvals, "sorry, I can't find a date" ));
-				
-			else if (type.equals( "place" ))
-				rc = new Strings( Address.getAddress( subvals, "sorry, I can't a place" ));
-				
-			else if (type.equals( "name" )) {
-				for (String s : subvals)
-					if (!Date.isDate( s ) &&
-					    !Address.isAddress( s ))
-					{
-						rc = new Strings( s );
-						break;
-					}
-			} else if (type.equals( "value" ))
-				rc = new Strings( value );
-			rc.stripBrackets( "[", "]" ); // e.g. ref: [1] - on mobile page
-		}
-		return rc;
+		return Extract.perform( ss );
 	}
 	private static String removeJunkBeforeColon( String name ) {
 		Strings tmp = new Strings();
@@ -263,10 +235,8 @@ public class InfoBox {
 		Attribution.source( ib.source() ); // e.g. wikipedia
 		
 		if      (cmd.equals( Commands.GET      )) {
-			Strings name = new Strings( args.get( 0 ));
-			String type = getType( name );
 			// get VALUE PAGE
-			rc = ib.doGet( name, type );
+			rc = ib.doGet( args );
 		
 		} else if (cmd.equals( Commands.GROUP    ))
 			// group GROUP NAME PAGE

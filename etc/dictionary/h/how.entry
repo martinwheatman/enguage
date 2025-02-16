@@ -4,8 +4,10 @@ On "how old is PHRASE-PERSON":
 	
 On "how old was PHRASE-PERSON", when did PERSON die.
 
-On "how tall is PHRASE-OBJECT", what is the height of OBJECT. 
-On "how high is PHRASE-OBJECT", what is the height of OBJECT. 
+On "how tall is PHRASE-OBJECT", how high is OBJECT. 
+On "how high is PHRASE-OBJECT":
+	get the OBJECT page from wikipedia;
+	extract the height of OBJECT. 
 	
 	
 	
@@ -19,7 +21,7 @@ On "how high is PHRASE-OBJECT", what is the height of OBJECT.
 #]		According to Wikipedia, Tom Cruise was born on July 3 , 1962 ( age 62 ).
 	
 #]	How high is the Eiffel Tower :
-#]		Sorry , is that Architectural height or Tip height or Top floor height.
+#]		Sorry , did you mean Architectural height or Tip height or Top floor height.
 
 #]	Top floor height:
-#]		According to wikipedia , the Top floor of The Eiffel Tower is 276 m ( 906 ft ).
+#]		According to wikipedia , the Top floor height of The Eiffel Tower is 276 m ( 906 ft ).

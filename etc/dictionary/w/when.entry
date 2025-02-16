@@ -1,18 +1,14 @@
 On "when was she born", when was THIS_PERSON born.
 On "when was  he born", when was THIS_PERSON born.
 On "when was PHRASE-THIS_PERSON born":
-	get the THIS_PERSON page from wikipedia;
-	if not, reply "sorry, I don't know THIS_PERSON";
-	get the born date;
+	extract the born date of THIS_PERSON;
 	if not, say so;
 	reply "ok, THIS_PERSON was born on ...".
 	
 On "when did she die", when did THIS_PERSON die.
 On "when did  he die", when did THIS_PERSON die.
 On "when did PHRASE-THIS_PERSON die":
-	get the THIS_PERSON page from wikipedia;
-	if not, reply "sorry, I don't know THIS_PERSON";
-	get the died date;
+	extract the died date of THIS_PERSON;
 	if not, reply "sorry, THIS_PERSON is not dead";
 	reply "ok, THIS_PERSON died on ...".
 
@@ -46,9 +42,7 @@ On "when did PHRASE-THIS_PERSON die":
 
 #]	what does when was Queen Elizabeth the second born imply:
 #] 		so, this implies,
-#]			get the Queen Elizabeth the second page from wikipedia; 
-#] 			and, if not, reply sorry, I don't know Queen Elizabeth the second;
-#] 			otherwise, get the born date;
+#]			extract the born date of Queen Elizabeth the second;
 #] 			and, if not, reply say so;
 #] 			otherwise, reply ok, Queen Elizabeth the second 
 #]				was born on whatever-it-was.

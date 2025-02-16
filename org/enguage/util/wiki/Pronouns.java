@@ -76,7 +76,7 @@ public class Pronouns {
 		trace.OUT();
 	}
 	
-	public static void main( String[] args ) {
+	public static void xmain( String[] args ) {
 		Fs.root( UnitTest.UT_LOCATION );
 		Overlay.attach( "uid" );
 		readLines( "EXTRACT.ATTRS" );

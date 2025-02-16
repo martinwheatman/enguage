@@ -14,6 +14,7 @@ import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.sign.symbol.where.Where;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.html.Attribution;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.strings.Terminator;
 import org.enguage.util.sys.Fs;
@@ -21,7 +22,7 @@ import org.enguage.util.sys.Shell;
 
 public class Enguage {
 	
-	private static final String COPYRIGHT = "Martin Wheatman, 2001-4, 2011-24";
+	private static final String COPYRIGHT = "Martin Wheatman, 2001-4, 2011-25";
 	public  static final String RO_SPACE  = "etc"+ File.separator;
 	public  static final String RW_SPACE  = "var"+ File.separator;
 
@@ -74,6 +75,11 @@ public class Enguage {
 		completeTransaction( r.toStrings() );
 		reply = Reply.say().appendAll( r.toStrings() );
 		Reply.say( null );
+		
+		// According to Wikipedia, ...  (set in config.xml)
+		// If we've picked up a source, attribute it!
+		reply = Attribution.attributeSource( reply );
+		Reply.previous( reply );
 		
 		audit.out();
 		return reply;
