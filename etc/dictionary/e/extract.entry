@@ -42,13 +42,13 @@ On "extract the NAME of PHRASE-SOMEONE" :
 
 ######################################################################
 
-On "extract the description of PHRASE-SOMEONE" :
+On "extract a description of PHRASE-SOMEONE" :
 	get the SOMEONE page from wikipedia;
 	if not, reply "sorry, i can't get the SOMEONE page";
 	perform "extract one paragraph PAGE";
 	reply "ok, ...".
 	
-#] extract the description of barack obama:
+#] extract a description of barack obama:
 #]		According to wikipedia , 
 #]			Barack Hussein Obama II president of the United States 
 #]			from 2009 to 2017.

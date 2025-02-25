@@ -19,6 +19,7 @@ import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Indentation;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 
 public class Pattern extends ArrayList<Frag> {
@@ -825,7 +826,7 @@ public class Pattern extends ArrayList<Frag> {
 		audit.debug( "     Sign: "+ s.toXml(0, -1) );
 		
 		if (null != (as = u.match( s )))
-			Audit.passed( "  matches: "+ as.toString());
+			Test.pass( "  matches: "+ as.toString());
 		else
 			audit.debug( "notMatched ("+ s.pattern().notMatched() +")" );
 		audit.out();
@@ -874,5 +875,5 @@ public class Pattern extends ArrayList<Frag> {
 				"need+needs",
 				"from the dairy aisle i need milk" );
 		Audit.off();
-		Audit.PASSED();
+		Test.passed();
 }	}

@@ -6,6 +6,7 @@ import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 
 public class Pronoun {
@@ -274,7 +275,7 @@ public class Pronoun {
 	private static void possessiveOutbound( String value ) {
 		String subj = get( subject, value );
 		if (possessive( value ))
-			Audit.passed( "passes: "+ value +" => "+
+			Test.pass( "passes: "+ value +" => "+
 					pronouns[POSSESSIVE][plurality( subj )][Gendered.valueMfn( subj )]);
 		else
 			audit.debug( "failed: "+ value +" != possessive"  );
@@ -284,10 +285,10 @@ public class Pronoun {
 		String ans = "internalising failed";
 		// e.g. "his"->SUBJECT/"her"->SUBJECT/"its"->OBJECT/"their"
 		if (possessivePn( pn ))
-			Audit.passed( "Passed: "+ pn +" => "+
+			Test.pass( "Passed: "+ pn +" => "+
 					(ans = values[SUBJECTIVE][snglPlIs( pn )][gend( pn )]));
 		else
-			Audit.passed( "Test fails: Pronoun type not possessive ("+
+			Test.pass( "Test fails: Pronoun type not possessive ("+
 					type( pn ) +"!="+ POSSESSIVE +")" );
 		audit.out( ans );
 	}
@@ -325,5 +326,5 @@ public class Pronoun {
 		a.add( new Attribute( subject, "he" ));
 		audit.debug( "a="+ a );
 		audit.debug( "a="+ update( a ));
-		Audit.PASSED();
+		Test.passed();
 }	}

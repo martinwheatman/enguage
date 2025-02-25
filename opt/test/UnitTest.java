@@ -9,6 +9,7 @@ import org.enguage.Enguage;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
@@ -39,12 +40,11 @@ public class UnitTest {
 	
 	private static final String   TEST_PROMPT = "\nuser> ";
 	private static final String  REPLY_PROMPT = "enguage> ";
+	private static final String IGNORE_PROMPT = "ignore> ";
 	
 	public  static void test( String  cmd ) {test( cmd, null );}
 	public  static void test( String  cmd, String expected ) {test( cmd, expected, null );}
 	private static void test( String  cmd, String expected, String unexpected ) {
-		
-
 		// decapitalise the first letter in command...
 		char capital = cmd.charAt( 0 );
 		if (Character.isUpperCase( capital ))
@@ -59,8 +59,11 @@ public class UnitTest {
 
 		if (expected == null || !expected.equals( "-" )) {
 		
-			if (expected == null || new Strings(reply).equals( new Strings( expected )))
-				Audit.passed( REPLY_PROMPT+ reply +"." );// 1st success
+			if (expected == null)
+				Test.ignore( "("+ IGNORE_PROMPT+ reply +".)" );
+			
+			else if (new Strings(reply).equals( new Strings( expected )))
+				Test.pass( REPLY_PROMPT+ reply +"." ); // count it
 				
 			else if (unexpected == null)                 // no second chance
 				audit.FATAL(
@@ -69,7 +72,7 @@ public class UnitTest {
 				);
 		
 			else if (new Strings(reply).equals( new Strings( unexpected )))
-				Audit.passed( REPLY_PROMPT+ reply +".\n" );
+				Test.pass( REPLY_PROMPT+ reply +".\n" ); // count 2nd opt
 			
 			else                                        // second chance failed too!
 				//Repertoire.signs.show()
@@ -149,7 +152,7 @@ public class UnitTest {
 				testGrp++;
 		}
 		Audit.log( "\n"+ testGrp +" test group(s) found" );
-		Audit.PASSED();
+		Test.passed();
 	}
 
 	public static Strings listUnitTests( String dirname, String ext ) {
@@ -163,7 +166,6 @@ public class UnitTest {
 								dirname +File.separator+ li.next() +File.separator, 
 								ext
 				)		);
-
 		else
 			while (li.hasNext()) {
 				String test = li.next();

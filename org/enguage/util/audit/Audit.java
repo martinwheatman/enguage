@@ -62,13 +62,6 @@ public class Audit {
 	public  static  void    resume() {if (suspended > 0) suspended--;}
 	public  static  boolean suspended() {return suspended>0;}
 	
-	// test count
-	private static int  numberOfTests = 0;
-	public  static int  numberOfTests() {return numberOfTests;}
-	public  static void passed() {numberOfTests++;}
-	public  static void passed( String msg ) {log( msg ); passed();}
-	public  static void PASSED() {log( "+++ PASSED "+ numberOfTests +" tests in "+ interval()+"ms +++" );}
-	
 	// === allOn - tracing AND debug
 	// allOn vs. auditOn - turning auditOn when allOn, suppresses for this level
 	public  static  boolean allAreOn() {return auditOn;}

@@ -12,6 +12,7 @@ import org.enguage.sign.symbol.where.Where;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 
 public class Item {
@@ -348,9 +349,9 @@ public class Item {
 		if (expected != null && !expected.equals( ans ))
 			audit.FATAL( "the item: '" + ans +"'\n  is not the expected: '"+ expected +"'");
 		else if (expected == null)
-			Audit.passed( " is ===> "+ ans );
+			Test.pass( " is ===> "+ ans );
 		else
-			Audit.passed( " PASSED: "+ ans );
+			Test.pass( " PASSED: "+ ans );
 	}
 	public  static void main( String args[] ) {
 		//Audit.on();
@@ -399,5 +400,5 @@ public class Item {
 		Audit.title( "Groups" );
 		audit.debug( groups.toString() +"." );
 		
-		Audit.PASSED();
+		Test.passed();
 }	}

@@ -5,6 +5,7 @@ import java.io.File;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
@@ -149,12 +150,12 @@ public class Value {
 		if (!answer.equals( new Strings( expected )))
 			audit.error( "expecting:"+ expected +", but got: "+ answer );
 		else
-			Audit.passed();
+			Test.pass();
 	}
  	public static void main( String[] args ) {
 		Overlay.set( Overlay.get());
 		Overlay.attach( NAME );
 		test( "set martin name martin j wheatman", "TRUE" );
 		test( "get martin name",      "martin j wheatman" );
-		Audit.PASSED();
+		Test.passed();
 }	}

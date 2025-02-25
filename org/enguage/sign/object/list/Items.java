@@ -12,6 +12,7 @@ import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 
 public class Items extends ArrayList<Item> {
@@ -450,7 +451,7 @@ public class Items extends ArrayList<Item> {
 					+ "\t'"+ result +"'"
 			);
 		else
-			Audit.passed( result );
+			Test.pass( result );
 	}
 	static public void test( int id, String cmd ) { test( id, cmd, "" );}
 	static public void test( String cmd ) { test( -1, cmd, "" );}
@@ -534,5 +535,5 @@ public class Items extends ArrayList<Item> {
 		test( 302, "isLinked martin causal effect='i am baking a cake'  cause='i need to go to the shop'", "FALSE" ); //not trans
 		test( 303, "isLinked martin causal  cause='i am baking a cake' effect='sophie is so fashionable'", "FALSE" );
 		
-		Audit.PASSED();
+		Test.passed();
 }	}

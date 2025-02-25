@@ -3,6 +3,7 @@ package org.enguage.sign.object.sofa;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
@@ -102,7 +103,7 @@ public class Link {
 		if (expected != null && !reply.equals( new Strings( expected )))
 			audit.FATAL( cmd + "\nExpecting: "+ expected + "\n  but got: "+ reply );
 		else
-			Audit.passed();
+			Test.pass();
 		return reply;
 	}
 	public static void main( String args[] ) {
@@ -128,5 +129,5 @@ public class Link {
 		test( "attribute martin isa age 42",     Felicity.okay().toString() );
 		test( "attribute martin isa age 55",     Felicity.notOkay().toString() );
 			
-		Audit.PASSED();
+		Test.passed();
 }	}
