@@ -1,0 +1,16 @@
+## Cache an HTML file from the internet:
+##
+## The URL is set in config.xml as: URLS="<location>:<text>;"
+## The QUERY phrase is a search term to be added to the URL, see example.
+
+On "get the PHRASE-QUERY web page from LOCATION",
+	perform "http get QUERY from LOCATION";
+	if not, reply "sorry, this page at LOCATION was not found";
+	set page to ... ;
+	reply "ok, got the QUERY web page from LOCATION".
+
+#]	get the queen elizabeth the second web page from wikipedia:
+#]		Ok, got the queen elizabeth the second web page from wikipedia.
+
+#] Ok: ok.
+	

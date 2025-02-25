@@ -24,12 +24,11 @@ import org.enguage.sign.symbol.where.Where;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.html.Extract;
 import org.enguage.util.html.Http;
 import org.enguage.util.strings.Strings;
-import org.enguage.util.wiki.Extract;
-import org.enguage.util.wiki.InfoBox;
-import org.enguage.util.wiki.SapGraph;
-import org.enguage.util.wiki.Wikitext;
+import org.enguage.util.wikipedia.InfoBox;
+import org.enguage.util.wikipedia.Wikitext;
 
 public class Perform {
 	
@@ -73,7 +72,6 @@ public class Perform {
 				case Temporal   .ID: return    Temporal.perform( Attribute.expand23( a ));
 				case Function   .ID: return    Function.perform( Attribute.expand23( a ));
 				case Variable   .ID: return    Variable.perform( Attribute.expand23( a ));
-				case SapGraph   .ID: return    SapGraph.perform( Attribute.expand23( a ));
 				case Similarity .ID: return  Similarity.perform( Attribute.expand23( a ));
 				case Colloquial .ID: return  Colloquial.perform(                     a  );
 				case Transitive .ID: return  Transitive.perform( Attribute.expand23( a ));

@@ -80,19 +80,20 @@ public class Http implements AutoCloseable {
 	private static Strings doGet( Strings cmds, String location, String url ) {
 		Strings rc;
 		// "nelson mandela" => "Nelson_Mandela"
-		String title = cmds.normalise()      // => ["nelson", "mandela"]
-				.capitalise()                // => ["Nelson", "Mandela"]
-				.toString( Strings.UNDERSC );// => "Nelson_Mandela"
-		title = Strings.stripQuotes(title).replace( " ", "_" );;
-		//Audit.log( ">>>>>>>>>>>>>>>>>>>>>>>>>>page="+ url+title );
+		String title = Strings.stripQuotes(
+					cmds.normalise() // => ["nelson", "mandela"]
+					.capitalise()    // => ["Nelson", "Mandela"]
+					.toString()      // => "Nelson_Mandela"
+				).replace( " ", "_" );
 		
 		String cacheName = Fs.root()+ location +File.separator+ title +".html";
 		
+		// see if we've already got it...
 		if (new File( cacheName ).exists()) {
-			rc = new Strings( "\""+ cacheName +"\"" );
+			rc = Felicity.okay( "\""+ cacheName +"\"" );
 			audit.debug( "Found: "+ rc );
 
-		} else
+		} else // otherwise go get it from the 'net
 			try (Http http = new Http( url+title )) {
 				
 				audit.debug( "Downloading to: "+ cacheName );
@@ -101,7 +102,7 @@ public class Http implements AutoCloseable {
 							cacheName,
 							http.response()
 					);
-					rc = new Strings( "\""+ cacheName +"\"" );
+					rc = Felicity.okay( "\""+ cacheName +"\"" );
 					
 				} else
 					rc = Felicity.notOkay( "the response was "+http.responseCode());

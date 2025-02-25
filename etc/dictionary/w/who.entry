@@ -1,18 +1,23 @@
 ### what is like who
 
-On "who was  PHRASE-NAME", who is NAME.
-On "who are  PHRASE-NAME", who is NAME.
-On "who were PHRASE-NAME", who is NAME.
-
 On "who is PHRASE-NAME":
-	get the NAME page from wikipedia;
+	get the NAME web page from wikipedia;
 	if not, reply "sorry, I can't find the NAME page on wikipedia";
 	set page to ... ;
+#	is this a disambiguation page;
+#	if so, reply "sorry, ...";
 	get the wikitext for NAME;
 	if not, say so;
 	reply "ok, ...".
 
-#] who is science publishing group.
+On "who was  PHRASE-NAME", who is NAME.
+On "who are  PHRASE-NAME", who is NAME.
+On "who were PHRASE-NAME", who is NAME.
+
+#] who is science publishing group:
+#] 		According to wikipedia ,
+#]			Science Publishing Group ( SPG ) is an open minus access
+#]			publisher of academic journals and books established in 2012.
 
 #] who is barack obama:
 #]		According to wikipedia , Barack Hussein Obama II 

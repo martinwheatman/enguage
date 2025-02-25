@@ -1,47 +1,25 @@
-package org.enguage.util.wiki;
+package org.enguage.util.html;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.audit.Audit;
-import org.enguage.util.html.Html;
-import org.enguage.util.html.HtmlStream;
+import org.enguage.util.audit.Trace;
 import org.enguage.util.strings.Strings;
-import org.enguage.util.sys.Fs;
 
 public class HtmlTable {
 	
 	public  static final int      ID = 0; // "html"
 	private static final String NAME = "HtmlTable";
-	private static final Audit audit = new Audit( NAME );
+	private static final Trace trace = new Trace( NAME );
 
 	private static final String TABLE = "table";
 	private static final String TBODY = "tbody";
 	private static final String    TR = "tr";
 	
-	public HtmlTable( String fname) {
-		attributes = doTBody(
-			new HtmlStream( fname )
-		);
+	public HtmlTable( String fname ) {
+		attributes = doTBody( new HtmlStream( fname ));
 	}
 	private Attributes attributes = new Attributes();
 	public  Attributes attributes() {return attributes;}
-	
-	private static Html consumeHtml( HtmlStream hs, Html html, boolean toFile ) {
-		int n = 1;
-		StringBuilder sb = new StringBuilder();
-		while (n>0 && !html.isEmpty()) {
-			html = hs.getHtml(); // this consumes text :)
-			if (html.type() == Html.Type.END)
-				n--;
-			else if (html.type() == Html.Type.BEGIN)
-				n++;
-			if (toFile)
-				sb.append( html.toString());
-		}
-		if (toFile)
-			Fs.stringToFile( "fname.html", sb.toString() );
-		return html;
-	}
 	
 	private static String doCell( HtmlStream hs, String type ) {
 		// "<td>Princess Elizabeth<br/>21 April, 1926<br/>Mayfair, London</td>
@@ -66,7 +44,7 @@ public class HtmlTable {
 
 			// Consume non-displayable text
 			if (html.attributes().contains( "style", "display:none" ))
-				html = consumeHtml( hs, html, false );
+				html = hs.consumeTag( html );
 			
 			// skip script and style tags
 			if (!html.name().equals( "script" ) &&
@@ -121,7 +99,7 @@ public class HtmlTable {
 	private static Attributes doTBody( HtmlStream hs ) {
 		Attributes attrs = new Attributes();
 		Html html = hs.getHtml();
-		audit.in( "doTBody", "next="+ html );
+		trace.in( "doTBody", "next="+ html );
 		while (!html.isEmpty() &&
 				!(html.type() == Html.Type.END &&
 				  html.name().equalsIgnoreCase( TBODY )))
@@ -140,16 +118,16 @@ public class HtmlTable {
 			
 			html = hs.getHtml();
 		}
-		audit.out( attrs );
+		trace.out( attrs );
 		return attrs;
 	}
 	private static Attributes doTable( HtmlStream hs ) {
 		Attributes attrs = new Attributes();
 		Html html = hs.getHtml();
-		audit.in( "doTable", "next="+ html );
+		trace.in( "doTable", "next="+ html );
 		while (!html.isEmpty() &&
 				!(html.type() == Html.Type.END &&
-				  html.name().equalsIgnoreCase("table"))) {
+				  html.name().equalsIgnoreCase( TABLE ))) {
 			
 			if (html.name().equalsIgnoreCase( TBODY ))
 				attrs.addAll( doTBody( hs ));
@@ -159,26 +137,40 @@ public class HtmlTable {
 			
 			html = hs.getHtml();
 		}
-		audit.out( attrs );
+		trace.out( attrs );
 		return attrs;
 	}
-	public static Attributes asAttributes( HtmlStream hs ) {
+	public static Attributes asAttributes( HtmlStream hs, int n ) {
+		int i = -1;
 		Attributes attrs = new Attributes();
 		Html html = hs.getHtml();
-		audit.in( "doHtml", "html="+ html );
+		trace.in( "doHtml", "html="+ html );
 		while (!html.isEmpty()) {
 			
 			if (html.name().equalsIgnoreCase( TABLE ) &&
-				html.attributes().contains("class", "infobox")
-				&& !(html.type() == Html.Type.END &&
-				     html.name().equalsIgnoreCase("html")))
+				(n >= 0 &&  ++i == n))
 			{
-				//Audit.on()
 				attrs.addAll( doTable( hs ));
-				//Audit.off()
 			}
 			html = hs.getHtml();
 		}
-		audit.out(attrs);
+		trace.out(attrs);
+		return attrs;
+	}
+	public static Attributes asAttributes( HtmlStream hs, String id ) {
+		Attributes attrs = new Attributes();
+		Html html = hs.getHtml();
+		trace.in( "doHtml", "html="+ html );
+		while (!html.isEmpty()) {
+			
+			if (html.name().equalsIgnoreCase( TABLE ) &&
+				(id.equals( "" ) ||
+						html.attributes().contains("class", id )))
+			{
+				attrs.addAll( doTable( hs ));
+			}
+			html = hs.getHtml();
+		}
+		trace.out(attrs);
 		return attrs;
 }	}

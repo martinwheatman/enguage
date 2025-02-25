@@ -1,0 +1,35 @@
+#On "is this a disambiguation page":
+#	perform "wikitext disambiguation PAGE";
+#	if not, say so;
+#	reply "ok, this is not a disambiguation page".
+
+# if this is a Wikipedia disambiguation page...
+On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
+	perform "wikitext list LIST_NAME NAME PAGE";
+	if not, say so;
+	reply "...".
+
+########################################################################
+
+#] get the charles morris web page from wikipedia:
+#]		ok , got the charles morris web page from wikipedia.
+
+#] get the wikitext for charles morris:
+#] 		sorry , are you looking for Musicians , Soldiers , 
+#]			Politicians , Scientists and academics , 
+#]			Sportsmen , Writers , or Fictional characters.
+
+#] academics : 
+#]		sorry , are you referring to 
+#]			charles a morris , 
+#]			charles morris baron morris of grasmere , 
+#]			charles w morris , or charles morris ( legal educator ).
+
+#] baron : 
+#]		According to wikipedia , 
+#]			Charles Richard Morris , Baron Morris of Grasmere , KCMG ( 25 January 1898 â   30 May 1990 )
+#]			was an academic philosopher and Vice minus Chancellor of the 
+#]			University of Leeds.
+
+#] Ok : ok.
+	

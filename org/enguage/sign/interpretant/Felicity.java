@@ -1,5 +1,6 @@
 package org.enguage.sign.interpretant;
 
+import java.util.ListIterator;
 import java.util.Locale;
 
 import org.enguage.util.audit.Trace;
@@ -23,11 +24,10 @@ public class Felicity {
 		public  void    value( String s ) {value = new Strings( s.toLowerCase( Locale.getDefault() ));}
 		public  Strings value() {return value;}
 		
-		public boolean stripable( Strings uttr ) {
-			return //uttr.equals( value ) || don't want to strip only chars?
-					(   uttr.begins( value )
-					 && uttr.size() > value.size()
-					 && uttr.get( value.size() ).equals( "," ));
+		public boolean stripable( Strings uttr ) { // "<type> ',' ..."
+			return (   uttr.size() > value.size()
+					&& uttr.begins( value )
+					&& uttr.get( value.size() ).equals( "," ));
 		}
 		
 		private final boolean felicitous;
@@ -63,8 +63,11 @@ public class Felicity {
 		trace.in( "strip", "s="+ s );
 		Felicity.Type type = Felicity.typeFromStrings(s); 
 		if (type.stripable( s )) {
-			for(String x : type.value())
-				s.remove( 0 ); // remove corresponding value
+			ListIterator<String> si = type.value().listIterator();
+			while (si.hasNext()) {
+				s.remove( 0 ); // remove nth value
+				si.next();
+			}
 			s.remove( 0 ); // remove ','
 		}
 		return trace.out( s );

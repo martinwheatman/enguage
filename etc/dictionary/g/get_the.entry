@@ -1,0 +1,70 @@
+##
+## Infobox entry:
+##
+On "get the PHRASE-VALUE",
+	get the VALUE from PAGE.
+
+On "get the PHRASE-VALUE from PAGE":
+	perform "infobox get VALUE PAGE";
+	if not, say so;
+	reply "ok, the VALUE is ...".
+
+On "get the header list PHRASE-ATTR",
+	get the header list ATTR from PAGE.
+
+On "get the header value PHRASE-ATTR",
+	get the header value PHRASE-ATTR from PAGE.
+	
+On "get the header value PHRASE-ATTR from PAGE",
+	perform "infobox listHeader ATTR PAGE".
+
+On "get the attribute values":
+	perform "infobox listValues PAGE";
+	if not, say so;
+	reply "ok, ...".
+
+###
+###
+#]	get the queen elizabeth the second web page from wikipedia:
+#]		Ok, got the queen elizabeth the second web page from wikipedia.
+
+#]	get the attribute values:
+#]		According to wikipedia , "Reign" , "Coronation" , "Predecessor" , "Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue ; Detail" , "Father" , "Mother" , "Religion" , "Signature".
+#]	extract the born date of queen elizabeth the second :
+#]		According to wikipedia , the born date
+#]			of queen elizabeth the second
+#]			is 21 April 1926.
+#]	extract the born place of queen elizabeth the second :
+#]		According to wikipedia , the born place 
+#]			of queen elizabeth the second
+#]			is Mayfair , London , England.
+#]	extract the born name of queen elizabeth the second :
+#]		According to wikipedia , the born name 
+#]			of queen elizabeth the second
+#]			is Princess Elizabeth of York.
+#]	extract the born value of queen elizabeth the second :
+#]		According to wikipedia , the born value 
+#]			of queen elizabeth the second
+#]			is Princess Elizabeth of York ; 21 April 1926 ; Mayfair , London , England.
+
+#	get the france web page from wikipedia:
+#		Ok, got the france web page from wikipedia.
+#	extract the capital name of france:
+#		According to wikipedia , the capital name of france is Paris.
+		
+#	get the eiffel tower web page from wikipedia:
+#		ok, got the eiffel tower web page from wikipedia.
+#	get the attribute values:
+#		According to wikipedia , "Preceded by" , "Surpassed by" , "Type" , "Location" , "Coordinates" , "Construction started" , "Completed" , "Opening" , "Owner" , "Management" , "Architectural" , "Tip" , "Top floor" , "Floor count" , "Lifts / elevators" , "Architect ( s )" , "Structural engineer" , "Main contractor".
+
+
+##
+## Wikitext, including disambiguation stuff:
+##	
+On "get the wikitext for PHRASE-NAME":
+	perform "wikitext get NAME PAGE";
+	#perform "extract one paragraph PAGE";
+	if not, say so;
+	reply "...".
+
+#] ok: ok.

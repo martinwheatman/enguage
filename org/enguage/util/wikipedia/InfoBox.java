@@ -1,10 +1,9 @@
-package org.enguage.util.wiki;
+package org.enguage.util.wikipedia;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ListIterator;
 
 import org.enguage.repertoires.Repertoires;
-import org.enguage.repertoires.concepts.Autoload;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.attr.Attribute;
@@ -12,7 +11,10 @@ import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Attribution;
+import org.enguage.util.html.Extract;
 import org.enguage.util.html.HtmlStream;
+import org.enguage.util.html.HtmlTable;
+import org.enguage.util.html.Topic;
 import org.enguage.util.strings.Strings;
 import org.enguage.util.token.TokenStream;
 
@@ -20,38 +22,26 @@ public class InfoBox {
 	
 	public  static final int      ID = 113445711;
 	private static final String NAME = "Infobox";
-	private static final Audit audit = new Audit( NAME );
 	private static final Trace trace = new Trace( NAME );
 	
-	/* Infobox: is an html table with the class="infobox vcard"
-	 *      it is a 2 column table of th and td tags.
-	 *      This class reads and presents it as an Attributes list.
-	 *      E.g.:
-	 *      +-----------------------+----------------------------+
-	 *      |            Queen Elizabeth the Second              |
+	private static final String INFO_BOX_CONCEPT = NAME+"Gen";
+	public  static final String           HEADER = "header";
+
+	/* Infobox: is a Wikipedia table with the class="infobox vcard"
+	 *      it is a 2 column table of th and td tags. E.g.:
 	 *      +-----------------------+----------------------------+
 	 *      | Reign                 | <1st date>  --  <2nd date> |
-	 *      +-----------------------+----------------------------+
-	 *      |                                                    |
 	 *      +-----------------------+----------------------------+
 	 *      | Born                  | Princess Elizabeth of York |
 	 *      |                       | 21 April 1926              |
 	 *      |                       | Mayfair London England     |
 	 *      +-----------------------+----------------------------+
-	 *
-	 *      +----------------------------------------------------+
 	 *      |                      Height                        |
-	 *      +-----------------------+----------------------------+
-	 *      | Architectural         | 300m                       |
 	 *      +-----------------------+----------------------------+
 	 *      | Tip                   | 330m                       |
 	 *      +-----------------------+----------------------------+
 	 *      | Top Floor             | 276m                       |
 	 *      +-----------------------+----------------------------+
-	 *      
-	 * doHtml() => header="Elizabeth II" Born="..." Died="..." ...
-	 *      
-	 * For testing, see:- get_the-page_from-.entry
 	 */
 	
 	private static final class Commands {
@@ -61,33 +51,20 @@ public class InfoBox {
 		public  static final String    GROUP =      "group";
 	}
 	
-	private static final String INFO_BOX_CONCEPT = "InfoBoxGen";
-	private static final String           HEADER = "header";
-	
-	private final String fname;
+	private final String     fname;
 	private final Attributes attrs;
-
-	private final String topic; // e.g. "Queen Elizabeth The Second"
-	public  String topic() {return topic;}
-	private static String decodeTopic( String pathname ) {
-		// fname = "./selftest/wikipedia/Queen_Elizabeth_The_Second.html"
-		// return "Queen Elizabeth The Second"
-		// Think: "./selftest/wikipedia/Charles_A.Morris.html"
-		audit.in( "decodeTopic", "path="+ pathname );
-		String[] source = pathname.split( "/" );
-		String    fname = source[ source.length - 1 ];
-		Strings  topica = new Strings( fname.split( "\\." ));
-		topica.remove( topica.size() - 1 );
-		return audit.out( topica.toString().replace( "_", " " ));
-	}
+	private final Topic      topic; // e.g. "Queen Elizabeth The Second"
 	
-	private final  String source;
-	public         String source() {return source;}
+	private final String     source;
+	public        String     source() {return source;}
 	
 	private InfoBox( String fn ) {
-		fname  = fn;
-		attrs  = HtmlTable.asAttributes( new HtmlStream( fname ));
-		topic  = decodeTopic(  fname );
+		fname  = Strings.trim( fn, '"' );
+		attrs  = HtmlTable.asAttributes(
+						new HtmlStream( fname ),
+						"infobox"
+				);
+		topic  = new Topic( fname );
 		source = Attribution.decodeSource( fname );
 	}
 	
@@ -127,26 +104,12 @@ public class InfoBox {
 		
 		return new Strings( names.toString( Strings.DQCSV ));
 	}
-	private Attributes listHeaderGroup( String hname ) {
-		Attributes rc = new Attributes();
-		boolean list = false;
-
-		ListIterator<Attribute> ni = attrs.listIterator();
-		while (ni.hasNext()) {
-			Attribute a = ni.next();
-			
-			if (a.name().equals( HEADER ))
-				list = a.value().equalsIgnoreCase( hname );
-			
-			else if (list)
-				rc.add( a );
-		}
-		return rc;
-	}
 	private Strings doListHdr( Strings args ) {
+		trace.in( "doListHdr", "args=["+ args +"]" );
 		Strings         rc = new Strings();
 		String      header = args.remove( 0 );
-		Attributes headers = listHeaderGroup( header );
+		Attributes headers =
+				Extract.listHeaderGroup( attrs, header, HEADER ); // fr. Extract
 		
 		if (headers.isEmpty())
 			rc = Felicity.notOkay( "the "+ header +" is not a header" );
@@ -177,17 +140,15 @@ public class InfoBox {
 						+ ", according to "+ source +" "
 						+ "what is the "+ name +" of "+ header 
 						+" from "+ topic
-					).toSign().concept( INFO_BOX_CONCEPT )
+					).toSign(),
+					INFO_BOX_CONCEPT
 				);
 			}
 			
 			// [ "tip height", "or", "Architectural height", "or", ... 
 			rc = Felicity.notOkay( "is that "+ rc.toString( "", " or ", "" ));
-			
-			// Let Autoload know we've signs to remove...
-			Autoload.put( INFO_BOX_CONCEPT );
 		}
-		return rc;
+		return trace.out( rc );
 	}
 	private Strings doGroup( Strings args ) {
 
@@ -227,18 +188,17 @@ public class InfoBox {
 		trace.in( "perform", "args=\""+ args.toString( Strings.SQCSV ) +"\"");
 		
 		// args = [ '<cmd>', ... , '"<page>"' ]
-		String  cmd   = args.remove( 0 );
-		// args = [ '<cmd>', ... , '"<page>"' ]
-		String  fname = Strings.trim( args.remove( args.size()-1 ), '"' );
+		String  cmd    = args.remove( 0 );
 		
-		InfoBox ib = new InfoBox( fname );
+		String lastArg = args.remove( args.size()-1 );
+		InfoBox ib     = new InfoBox( lastArg );
 		Attribution.source( ib.source() ); // e.g. wikipedia
 		
-		if      (cmd.equals( Commands.GET      )) {
+		if      (cmd.equals( Commands.GET      ))
 			// get VALUE PAGE
 			rc = ib.doGet( args );
 		
-		} else if (cmd.equals( Commands.GROUP    ))
+		else if (cmd.equals( Commands.GROUP    ))
 			// group GROUP NAME PAGE
 			rc = ib.doGroup( args );
 			

@@ -6,7 +6,7 @@ On "how old was PHRASE-PERSON", when did PERSON die.
 
 On "how tall is PHRASE-OBJECT", how high is OBJECT. 
 On "how high is PHRASE-OBJECT":
-	get the OBJECT page from wikipedia;
+	get the OBJECT web page from wikipedia;
 	extract the height of OBJECT. 
 	
 	

@@ -15,10 +15,11 @@ import org.enguage.util.token.TokenStream;
 
 public class HtmlStream {
 	
-	public  static final int         ID = 154478; // "html"
+	public  static final int          ID = 154478; // "html"
 	private        final String filename;
-	private              TokenStream ts;
-	private static final Trace trace = new Trace( "HtmlStream" );
+	private static final Trace     trace = new Trace( "HtmlStream" );
+
+	private              TokenStream  ts;
 
 	public HtmlStream( String fname ) {
 		filename = fname;
@@ -238,8 +239,8 @@ public class HtmlStream {
 		
 		Html h = getHtml();
 		while (!h.isEmpty()) {
-			if (names.contains( h.name() ) && h.type() == Html.Type.BEGIN)
-				
+			if (names.contains(    h.name() ) &&
+				Html.Type.BEGIN == h.type()     )
 			{
 				Strings content = getContent( h.name() );
 				if (!content.isEmpty()) { 
@@ -253,24 +254,17 @@ public class HtmlStream {
 		trace.out( rc.size() +" attributes found" );
 		return rc;
 	}
-//	public  Attribute xgetFirst( String tag ) {
-//		reset(); // reopen this stream
-//		Strings content = new Strings();
-//		Html h = getHtml();
-//		
-//		while (!h.isEmpty()) {
-//			
-//			if (h.name().equals( tag ) && h.type() == Html.Type.BEGIN)
-//			{
-//				content = getContent(tag);
-//				if (!content.isEmpty())
-//					break;
-//			}
-//			h = getHtml();
-//		}
-//		return new Attribute( tag, ""+content );
-//	}
-	
+	public Html consumeTag( Html html ) {
+		int n = 1;
+		while (n>0 && !html.isEmpty()) {
+			html = getHtml(); // this consumes text :)
+			if (html.type() == Html.Type.END)
+				n--;
+			else if (html.type() == Html.Type.BEGIN)
+				n++;
+		}
+		return html;
+	}
 	public void prettyPrint() {
 		Indentation ind = new Indentation();
 		StringBuilder sb = new StringBuilder();

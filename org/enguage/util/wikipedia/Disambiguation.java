@@ -1,4 +1,4 @@
-package org.enguage.util.wiki;
+package org.enguage.util.wikipedia;
 
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.Config;
@@ -9,6 +9,7 @@ import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Html;
 import org.enguage.util.html.HtmlStream;
+import org.enguage.util.html.Topic;
 import org.enguage.util.strings.Strings;
 
 public class Disambiguation {
@@ -16,6 +17,7 @@ public class Disambiguation {
 	public  static final int      ID = 113445711;
 	private static final String NAME = "Disambiguation";
 	private static final Audit audit = new Audit( NAME );
+	//private static final Trace trace = new Trace( NAME )
 	
 	/* Text   : is an html table with the class="infobox vcard"
 	 *          it is a 2 column table of th and td tags.
@@ -39,17 +41,6 @@ public class Disambiguation {
 	private final Attributes attrs;
 	public        Attributes attrs() {return attrs;}
 
-	private final String topic; // e.g. "Queen Elizabeth The Second"
-	public  String topic() {return topic;}
-	private static String decodeTopic( String fname ) {
-		// fname = "./selftest/wikipedia/Queen_Elizabeth_The_Second.html"
-		// return "Queen Elizabeth The Second"
-		String[] source = fname.split( "\\." );
-		String[]   path = source[ source.length - 2 ].split( "/" );
-		String    topic = path[ path.length - 1 ];
-		return topic.replace( "_", " " );
-	}
-	
 	private final String source;
 	public        String source() {return source;}
 	
@@ -63,6 +54,7 @@ public class Disambiguation {
 	
 	private String attribsName = "";
 	private String sectionName = "";
+	private Topic  topic; // e.g. "Queen Elizabeth The Second"
 	
 	private Attributes doA( HtmlStream hs, Attributes a ) {
 		Attributes ats    = new Attributes();
@@ -168,7 +160,7 @@ public class Disambiguation {
 	private Disambiguation( String fn ) {
 		fname  = fn;
 		attrs  = doHtml( new HtmlStream( fname ));
-		topic  = decodeTopic(  fname );
+		topic  = new Topic(  fname );
 		source = decodeSource( fname );
 	}
 	
@@ -213,7 +205,7 @@ public class Disambiguation {
 				Repertoires.signs().insert(
 					new Written( 
 						"On \""+ cleanlySpoken +"\":"
-						+ "get the \""+ strs[0] +"\" page from wikipedia;"
+						+ "get the \""+ strs[0] +"\" web page from wikipedia;"
 						+ "if not, reply \"sorry, this page at LOCATION was not found\";"
 						+ "set page to ... ;"
 						+ "get the wikitext for "+ strs[0] +"."
@@ -227,8 +219,11 @@ public class Disambiguation {
 						+ " "
 						+ sa.toString( Config.orListFormat())
 					);
-		audit.out( rc );
-		return rc;
+		
+		return audit.out( rc );
+	}
+	public static boolean isaDisabiguationPage(Attributes as) {
+		return as.size() == 1;
 	}
 	public static Strings disambiguate( String cmd, Strings args, String fname ) {
 		Strings rc;

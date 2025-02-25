@@ -38,9 +38,9 @@ public class UnitTest {
 	private static final String       REP_EXT = Concept.REPT_EXT;
 	private static final String      WIKI_EXT = ".wiki";
 	
-	private static final String   TEST_PROMPT = "\nuser> ";
-	private static final String  REPLY_PROMPT = "enguage> ";
-	private static final String IGNORE_PROMPT = "ignore> ";
+	private static final String   TEST_PROMPT = "\nuser>  ";
+	private static final String  REPLY_PROMPT = "reply> ";
+	private static final String IGNORE_PROMPT = "ignoring: ";
 	
 	public  static void test( String  cmd ) {test( cmd, null );}
 	public  static void test( String  cmd, String expected ) {test( cmd, expected, null );}

@@ -10,17 +10,24 @@ On "what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY according to SOURCE",
 
 ## The main event...
 On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY":
-	get the ENTITY page from SOURCE;
+	get the ENTITY web page from SOURCE;
 	if not, reply "sorry, ENTITY is not on SOURCE";
 	get the ATTRIBUTE;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
 	get the header value ATTRIBUTE;
 	if not, say so;
 	reply "ok, ...".
+	
+## This gets called indirectly from according_to from
+## --->  (InfoBox).doListHdr()  <---
+On "get the PHRASE-ATTR from the PHRASE-GROUP group on this page":
+	perform "infobox group GROUP ATTR PAGE";
+	if so, reply "ok, ...";
+	reply "sorry not done".
 
 ## Grouped retrieval... see Infobox.java "tip height", ...
 On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE-ENTITY":
-	get the ENTITY page from SOURCE;
+	get the ENTITY web page from SOURCE;
 	if not, reply "sorry, ENTITY is not on SOURCE";
 	get the ATTRIBUTE from the GROUP group on this page;
 	if so, reply "the ATTRIBUTE of ENTITY is ...";
@@ -40,7 +47,7 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]	According to wikipedia what is the capital of France:
 #]		According to wikipedia, the capital of France is Paris.
 
-#]	Unset the capital of France.
+#]	Unset the capital of France : ok.
 
 #]	What is according to wikipedia the largest city of Austrailia:
 #]		According to wikipedia, the largest city of Austrailia is Sydney ( metropolitan ).

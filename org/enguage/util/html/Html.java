@@ -2,6 +2,7 @@ package org.enguage.util.html;
 
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
+import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
 public class Html {
@@ -25,6 +26,33 @@ public class Html {
 	
 	public  boolean isEmpty() {return name.equals("");}
 	
+	public  static Strings initials( Strings args ) {
+		// "table data" => "td"
+		Strings rc = new Strings();
+		StringBuilder word = new StringBuilder();
+		for (String s : args )
+			
+			if (s.equals( "and" )) {
+				rc.add( word.toString() );
+				word = new StringBuilder();
+				
+			} else {
+				if      (s.startsWith( "one" ))
+					word.append( "1" );
+				
+				else if (s.startsWith( "two" ))
+					word.append( "2" );
+				
+				else if (s.startsWith( "three" ))
+					word.append( "3" );
+				
+				else
+					word.append( s.substring( 0, 1 ));
+			}
+		rc.add( word.toString() );
+		return rc;
+	}
+
 	public String toString() {
 		return "<"
 				+ (type==Type.END?"/":"")
