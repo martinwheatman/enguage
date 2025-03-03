@@ -6,8 +6,8 @@ import java.util.ListIterator;
 import java.util.TreeMap;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Plural {
 	static public  final String NAME = "plural";

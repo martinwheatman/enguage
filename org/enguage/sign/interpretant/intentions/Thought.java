@@ -4,8 +4,8 @@ import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.Utterance;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Thought {
 	

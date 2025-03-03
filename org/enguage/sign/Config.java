@@ -12,12 +12,12 @@ import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.intentions.Commands;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.object.Variable;
+import org.enguage.util.Strings;
+import org.enguage.util.Terminator;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Attribution;
 import org.enguage.util.html.Http;
-import org.enguage.util.strings.Strings;
-import org.enguage.util.strings.Terminator;
 import org.enguage.util.sys.Fs;
 import org.enguage.util.tag.Tag;
 

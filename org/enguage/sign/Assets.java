@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Assets {
 	private Assets() {}

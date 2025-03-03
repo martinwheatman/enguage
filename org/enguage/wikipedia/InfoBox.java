@@ -1,4 +1,4 @@
-package org.enguage.util.wikipedia;
+package org.enguage.wikipedia;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ListIterator;
@@ -6,6 +6,7 @@ import java.util.ListIterator;
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
@@ -15,12 +16,10 @@ import org.enguage.util.html.Extract;
 import org.enguage.util.html.HtmlStream;
 import org.enguage.util.html.HtmlTable;
 import org.enguage.util.html.Topic;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.token.TokenStream;
 
 public class InfoBox {
 	
-	public  static final int      ID = 113445711;
 	private static final String NAME = "Infobox";
 	private static final Trace trace = new Trace( NAME );
 	
@@ -44,13 +43,6 @@ public class InfoBox {
 	 *      +-----------------------+----------------------------+
 	 */
 	
-	private static final class Commands {
-		public  static final String      GET =        "get";
-		public  static final String LIST_VAL = "listValues";
-		public  static final String LIST_HDR = "listHeader";
-		public  static final String    GROUP =      "group";
-	}
-	
 	private final String     fname;
 	private final Attributes attrs;
 	private final Topic      topic; // e.g. "Queen Elizabeth The Second"
@@ -58,7 +50,7 @@ public class InfoBox {
 	private final String     source;
 	public        String     source() {return source;}
 	
-	private InfoBox( String fn ) {
+	public  InfoBox( String fn ) {
 		fname  = Strings.trim( fn, '"' );
 		attrs  = HtmlTable.asAttributes(
 						new HtmlStream( fname ),
@@ -68,7 +60,7 @@ public class InfoBox {
 		source = Attribution.decodeSource( fname );
 	}
 	
-	private Strings doGet( Strings args ) {
+	public Strings doGet( Strings args ) {
 		// args=[ "born date", "<filename>" ]
 		Strings query = new Strings( args.get( 0 ));
 
@@ -95,7 +87,7 @@ public class InfoBox {
 		}
 		return tmp.toString();
 	}
-	private Strings doListVal() {
+	public Strings doListVal() {
 		Strings names = attrs.names();
 		ListIterator<String> ni = names.listIterator();
 		while (ni.hasNext())
@@ -104,7 +96,7 @@ public class InfoBox {
 		
 		return new Strings( names.toString( Strings.DQCSV ));
 	}
-	private Strings doListHdr( Strings args ) {
+	public Strings doListHdr( Strings args ) {
 		trace.in( "doListHdr", "args=["+ args +"]" );
 		Strings         rc = new Strings();
 		String      header = args.remove( 0 );
@@ -150,7 +142,7 @@ public class InfoBox {
 		}
 		return trace.out( rc );
 	}
-	private Strings doGroup( Strings args ) {
+	public Strings doGroup( Strings args ) {
 
 		String    group = args.remove(0);
 		String attrName = args.remove(0);
@@ -182,34 +174,4 @@ public class InfoBox {
 		else
 			type = "name";
 		return type;
-	}
-	public  static Strings perform( Strings args ) {
-		Strings rc    = Felicity.dnu( "infobox "+ args );
-		trace.in( "perform", "args=\""+ args.toString( Strings.SQCSV ) +"\"");
-		
-		// args = [ '<cmd>', ... , '"<page>"' ]
-		String  cmd    = args.remove( 0 );
-		
-		String lastArg = args.remove( args.size()-1 );
-		InfoBox ib     = new InfoBox( lastArg );
-		Attribution.source( ib.source() ); // e.g. wikipedia
-		
-		if      (cmd.equals( Commands.GET      ))
-			// get VALUE PAGE
-			rc = ib.doGet( args );
-		
-		else if (cmd.equals( Commands.GROUP    ))
-			// group GROUP NAME PAGE
-			rc = ib.doGroup( args );
-			
-		else if (cmd.equals( Commands.LIST_HDR ))
-			// listHeader PAGE
-			rc = ib.doListHdr( args );
-			
-		else if (cmd.equals( Commands.LIST_VAL ))
-			// listValues PAGE
-			rc = ib.doListVal();
-		
-		trace.out( rc );
-		return rc;
 }	}

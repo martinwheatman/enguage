@@ -10,9 +10,9 @@ import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.sign.symbol.config.Englishisms;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public final class Engine {
 	

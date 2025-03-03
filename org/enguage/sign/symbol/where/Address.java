@@ -1,8 +1,8 @@
 package org.enguage.sign.symbol.where;
 
 import org.enguage.sign.symbol.when.Date;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Address {
 	

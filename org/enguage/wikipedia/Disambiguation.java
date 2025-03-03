@@ -1,22 +1,22 @@
-package org.enguage.util.wikipedia;
+package org.enguage.wikipedia;
 
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.Config;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.audit.Audit;
-import org.enguage.util.html.Html;
+import org.enguage.util.audit.Trace;
+import org.enguage.util.html.HtmlDisambiguationPage;
 import org.enguage.util.html.HtmlStream;
 import org.enguage.util.html.Topic;
-import org.enguage.util.strings.Strings;
 
 public class Disambiguation {
 	
-	public  static final int      ID = 113445711;
+	public  static final int      ID = 51973248;
 	private static final String NAME = "Disambiguation";
-	private static final Audit audit = new Audit( NAME );
+	private static final Trace trace = new Trace( NAME );
 	//private static final Trace trace = new Trace( NAME )
 	
 	/* Text   : is an html table with the class="infobox vcard"
@@ -52,114 +52,12 @@ public class Disambiguation {
 		return source[ source.length - 2 ];
 	}
 	
-	private String attribsName = "";
-	private String sectionName = "";
 	private Topic  topic; // e.g. "Queen Elizabeth The Second"
 	
-	private Attributes doA( HtmlStream hs, Attributes a ) {
-		Attributes ats    = new Attributes();
-		audit.in( "doA", "attributes="+ a );
-		
-		// ======== read the anchor - but ignore!
-		Strings value     = hs.getText();
-		Html html = hs.getHtml();
-		while (!html.isEmpty() &&
-				!(html.type() == Html.Type.END &&
-				  html.name().equalsIgnoreCase("a")))
-		{
-			value.addAll( hs.getText());
-			html = hs.getHtml();
-		}
-		
-		// ======== ...but do add the relevant details from the a:OPEN
-		ats.add(
-			new Attribute(
-				sectionName +" "+ attribsName,
-				a.value( "title" ) +SEP+ a.value( "href" )
-		)	);
-		
-		audit.out( ats );
-		return ats;
-	}
-	private Attributes doLi( HtmlStream hs ) {
-		Attributes ats    = new Attributes();
-		audit.in( "doLi", "" );
-		Strings value     = hs.getText(); // ignoring this ftm
-		
-		Html html = hs.getHtml();
-		while (!html.isEmpty() &&
-				!(html.type() == Html.Type.END &&
-				  html.name().equalsIgnoreCase("li")))
-		{
-			if (html.name().equals( "a" )) {
-				ats.addAll( doA( hs, html.attributes() ));
-				
-			} else {
-				Strings s = hs.getText();
-				value.addAll( s ); // ignoring this ftm
-			}
-			
-			html = hs.getHtml();
-		}
-		audit.out( ats );
-		return ats;
-	}
-	private String doHeader( HtmlStream hs, String tagName ) {
-		audit.in( "doHeader", "" );
-		Strings strs = hs.getText();
-		Html html = hs.getHtml();
-		while (!html.isEmpty()  &&
-				!(html.type() == Html.Type.END &&
-				  html.name().equals(tagName)))
-		{
-			strs.addAll( hs.getText() );
-			html = hs.getHtml();
-		}
-		return audit.out( strs.toString() );
-	}
-	private Attributes doHtml( HtmlStream hs ) {
-		Attributes as = new Attributes();
-		Html html = hs.getHtml();
-		boolean parasfound = false;  // 'Contents' header is before paras
-		audit.in( "doHtml", "html="+ html );
-		while (!html.isEmpty() &&
-				!(parasfound && html.name().equalsIgnoreCase("style")))
-		{
-			if (html.name().equalsIgnoreCase( "div" ) &&
-				html.attributes().contains("class","mw-heading"))
-			
-				parasfound = true;
-				
-			else if (parasfound &&
-					(html.name().equalsIgnoreCase( "h2" ))&&
-							 html.type() != Html.Type.END) {
-				
-				sectionName = doHeader( hs, html.name() );
-				attribsName = "";
-			
-			} else if (parasfound &&
-					(html.name().equalsIgnoreCase( "h3" )) &&
-					 html.type() != Html.Type.END) {
-			
-				attribsName = doHeader( hs, html.name() );
-				sectionName = "";
-				
-				
-			} else if (parasfound &&
-					html.name().equalsIgnoreCase(  "li" ) &&
-					html.type() != Html.Type.END)
-			
-				as.addAll( doLi( hs ) );
-			
-			html = hs.getHtml();
-		}
-		audit.out( as );
-		return as;
-	}
 
 	private Disambiguation( String fn ) {
 		fname  = fn;
-		attrs  = doHtml( new HtmlStream( fname ));
+		attrs  = HtmlDisambiguationPage.doHtml( new HtmlStream( fname ));
 		topic  = new Topic(  fname );
 		source = decodeSource( fname );
 	}
@@ -177,7 +75,7 @@ public class Disambiguation {
 			Repertoires.signs().insert(
 				new Written( 
 					"On \""+ section +"\""
-					+ ", list the "+ section  
+					+", list the "+ section  
 					+" from the "+ topic +" disambiguation page"
 				).toSign().clarification( true ),
 				DISAMB_CONCEPT
@@ -189,7 +87,7 @@ public class Disambiguation {
 			);
 	}
 	private Strings ensignSection (Strings sectionName) {
-		audit.in( "ensignSection", "name="+ sectionName.toString( Strings.DQCSV ));
+		trace.in( "ensignSection", "sectionName=["+ sectionName.toString( Strings.SQCSV )+"]");
 		Strings sa = new Strings();
 			
 		for (Attribute a : attrs()) {
@@ -213,21 +111,23 @@ public class Disambiguation {
 					DISAMB_CONCEPT
 				);
 		}	}
-		
 		Strings rc = Felicity.notOkay(
 						query()
 						+ " "
 						+ sa.toString( Config.orListFormat())
 					);
-		
-		return audit.out( rc );
+		return trace.out( rc );
 	}
-	public static boolean isaDisabiguationPage(Attributes as) {
-		return as.size() == 1;
+	public static Strings disambiguationQuery( String fname ) {
+		trace.in( "disabiguationQuery", "fname="+ fname );
+		Wikitext w = new Wikitext( fname );
+		return trace.out (w.isaDisabiguationPage()?
+				Felicity.yes( "it is" ):
+				Felicity.no("it isn't"));
 	}
 	public static Strings disambiguate( String cmd, Strings args, String fname ) {
 		Strings rc;
-		audit.in( "disambiguate", "cmd="+ cmd +", args="+ args.toString( Strings.DQCSV ) +", fname="+ fname );
+		trace.in( "disambiguate", "args=["+ args.toString( Strings.DQCSV ) +"]");
 		
 		Disambiguation d = new Disambiguation( fname );
 		
@@ -240,7 +140,6 @@ public class Disambiguation {
 		else
 			rc = Felicity.dnu( cmd );
 		
-		audit.out( rc );
+		trace.out( rc );
 		return rc;
-
 }	}

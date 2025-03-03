@@ -11,9 +11,9 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.pattern.Pattern;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Variable {
 	/* As part of the Sofa library, variable manages persistent values:

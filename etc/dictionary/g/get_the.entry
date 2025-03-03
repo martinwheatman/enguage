@@ -5,7 +5,7 @@ On "get the PHRASE-VALUE",
 	get the VALUE from PAGE.
 
 On "get the PHRASE-VALUE from PAGE":
-	perform "infobox get VALUE PAGE";
+	perform "wikipedia infobox get VALUE PAGE";
 	if not, say so;
 	reply "ok, the VALUE is ...".
 
@@ -16,10 +16,10 @@ On "get the header value PHRASE-ATTR",
 	get the header value PHRASE-ATTR from PAGE.
 	
 On "get the header value PHRASE-ATTR from PAGE",
-	perform "infobox listHeader ATTR PAGE".
+	perform "wikipedia infobox listHeader ATTR PAGE".
 
 On "get the attribute values":
-	perform "infobox listValues PAGE";
+	perform "wikipedia infobox listValues PAGE";
 	if not, say so;
 	reply "ok, ...".
 
@@ -62,8 +62,7 @@ On "get the attribute values":
 ## Wikitext, including disambiguation stuff:
 ##	
 On "get the wikitext for PHRASE-NAME":
-	perform "wikitext get NAME PAGE";
-	#perform "extract one paragraph PAGE";
+	perform "wikipedia text get NAME PAGE";
 	if not, say so;
 	reply "...".
 

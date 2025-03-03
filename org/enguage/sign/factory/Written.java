@@ -7,7 +7,7 @@ import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Sign;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.symbol.pattern.Pattern;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Written {
 

@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.GregorianCalendar;
 
 import org.enguage.Enguage;
+import org.enguage.util.Strings;
+import org.enguage.util.Terminator;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
-import org.enguage.util.strings.Terminator;
 
 public class Shell {
 

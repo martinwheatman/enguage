@@ -5,8 +5,8 @@ import java.io.IOException;
 import java.net.ServerSocket;
 
 import org.enguage.Enguage;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class WebServer {
 	

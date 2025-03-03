@@ -8,8 +8,8 @@ import org.enguage.sign.Assets;
 import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Commands {
 	private static Audit audit = new Audit( "Commands" );

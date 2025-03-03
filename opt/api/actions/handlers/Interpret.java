@@ -3,8 +3,8 @@ package opt.api.actions.handlers;
 import java.util.Map;
 
 import org.enguage.Enguage;
-import org.enguage.util.strings.Strings;
-import org.enguage.util.strings.Terminator;
+import org.enguage.util.Strings;
+import org.enguage.util.Terminator;
 
 import opt.api.actions.ActionHandler;
 import opt.api.utils.http.HttpResponse;

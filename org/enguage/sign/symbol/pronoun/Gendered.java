@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 // ////////////////////////////////////////////////////////////////////////
 // gender...

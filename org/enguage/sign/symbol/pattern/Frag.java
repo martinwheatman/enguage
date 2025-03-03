@@ -6,9 +6,9 @@ import java.util.Locale;
 import org.enguage.sign.Config;
 import org.enguage.sign.symbol.config.Englishisms;
 import org.enguage.sign.symbol.config.Plural;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Indentation;
-import org.enguage.util.strings.Strings;
 
 public class Frag {
 	

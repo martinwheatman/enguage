@@ -3,11 +3,11 @@ package org.enguage.sign.symbol.pronoun;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.sign.symbol.pattern.Pattern;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Test;
-import org.enguage.util.strings.Strings;
 
 public class Pronoun {
 	public  static final String NAME = "pronoun";

@@ -3,8 +3,8 @@ package org.enguage.util.tag;
 import java.io.UnsupportedEncodingException;
 import java.util.ListIterator;
 
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 import org.enguage.util.token.TokenStream;
 

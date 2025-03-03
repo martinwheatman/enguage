@@ -5,8 +5,8 @@ import java.util.ListIterator;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.sign.symbol.when.Moment;
 import org.enguage.sign.symbol.when.When;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.token.Token;
 import org.enguage.util.token.TokenStream;
 

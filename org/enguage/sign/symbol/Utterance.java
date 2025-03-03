@@ -10,10 +10,10 @@ import org.enguage.sign.object.Variable;
 import org.enguage.sign.symbol.config.Colloquial;
 import org.enguage.sign.symbol.config.Englishisms;
 import org.enguage.sign.symbol.when.When;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
-import org.enguage.util.strings.Strings;
 
 public class Utterance {
 	//private static Audit   audit      = new Audit( "Utterance" )

@@ -5,9 +5,9 @@ import java.util.ListIterator;
 import org.enguage.sign.object.expr.Function;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.symbol.config.Englishisms;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Number {
 	/*

@@ -2,7 +2,7 @@ package org.enguage.sign.interpretant;
 
 import java.util.Locale;
 
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Response {
 

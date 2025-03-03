@@ -14,10 +14,10 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.sign.symbol.pronoun.Pronoun;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Signs extends TreeMap<Integer,Sign> {
 	

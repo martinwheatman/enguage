@@ -1,11 +1,9 @@
-#On "is this a disambiguation page":
-#	perform "wikitext disambiguation PAGE";
-#	if not, say so;
-#	reply "ok, this is not a disambiguation page".
+On "is this a wikipedia disambiguation page":
+	perform "wikipedia disambiguation query PAGE".
 
 # if this is a Wikipedia disambiguation page...
 On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
-	perform "wikitext list LIST_NAME NAME PAGE";
+	perform "wikipedia text list LIST_NAME NAME PAGE";
 	if not, say so;
 	reply "...".
 
@@ -13,6 +11,8 @@ On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
 
 #] get the charles morris web page from wikipedia:
 #]		ok , got the charles morris web page from wikipedia.
+
+#] is this a wikipedia disambiguation page: yes, it is.
 
 #] get the wikitext for charles morris:
 #] 		sorry , are you looking for Musicians , Soldiers , 

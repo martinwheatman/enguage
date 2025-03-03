@@ -2,7 +2,7 @@ package org.enguage.sign.symbol.when;
 
 import java.util.regex.Pattern;
 
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Date {
 	

@@ -7,9 +7,9 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Colloquial {
 	static public  final String NAME = "colloquial";

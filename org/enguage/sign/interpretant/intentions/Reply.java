@@ -3,9 +3,9 @@ package org.enguage.sign.interpretant.intentions;
 import org.enguage.sign.Config;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.Utterance;
+import org.enguage.util.Strings;
+import org.enguage.util.Terminator;
 import org.enguage.util.attr.Context;
-import org.enguage.util.strings.Strings;
-import org.enguage.util.strings.Terminator;
 
 public class Reply {
 	

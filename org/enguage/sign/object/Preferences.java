@@ -1,8 +1,8 @@
 package org.enguage.sign.object;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 //import android.content.SharedPreferences;
 

@@ -1,4 +1,4 @@
-package org.enguage.util.strings;
+package org.enguage.util;
 
 public class Terminator {
 	

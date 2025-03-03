@@ -3,22 +3,22 @@ package org.enguage.util.html;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.when.Date;
 import org.enguage.sign.symbol.where.Address;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Indentation;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Html.Type;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.token.Token;
 import org.enguage.util.token.TokenStream;
 
 public class HtmlStream {
 	
 	public  static final int          ID = 154478; // "html"
-	private        final String filename;
 	private static final Trace     trace = new Trace( "HtmlStream" );
 
+	private        final String filename;
 	private              TokenStream  ts;
 
 	public HtmlStream( String fname ) {
@@ -32,6 +32,9 @@ public class HtmlStream {
 		ts.close();
 		ts = new TokenStream( filename );
 	}
+	
+	public int     offset()      {return ts.offset();}
+	public boolean skip( int n ) {return ts.skip( n );}
 	
 	private Attribute getAttribute( TokenStream ts ) {
 		String  name = ts.getString();
@@ -205,7 +208,6 @@ public class HtmlStream {
 	private static final Strings emptyName = new Strings("");
 	private int find( String tag, Strings name, boolean exact ) {
 		reset();
-		int  n = 0;
 		Html h = getHtml();
 		
 		while (!h.isEmpty()) {
@@ -220,10 +222,10 @@ public class HtmlStream {
 				break;				
 			}
 			h = getHtml();
-			n++;
 		}
-		return h.isEmpty() ? -1 : n;
+		return h.isEmpty() ? -1 : offset();
 	}
+	public  int find( String tag ) {return find( tag, emptyName );}
 	public  int find( String tag, Strings name ) {
 		if (name.equals( emptyName )) name = null;
 		// see if there is an exact match first...
@@ -231,6 +233,18 @@ public class HtmlStream {
 		if (-1 != n) return n;
 		// otherwise see if there is a match...
 		return find( tag, name, false );
+	}
+	
+	public boolean findTag( String tag ) {
+		Html html = getHtml();
+		while (!html.isEmpty() &&
+				!(html.name().equalsIgnoreCase( tag )
+				  && html.type() != Html.Type.END)   )
+		{
+			getText(); // read to next '<'
+			html = getHtml();
+		}
+		return !html.isEmpty();
 	}
 	
 	public Attributes getTags( Strings names, quantifier quant ) {

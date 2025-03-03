@@ -1,4 +1,4 @@
-package org.enguage.util.strings;
+package org.enguage.util;
 
 import java.util.ArrayList;
 import java.util.Iterator;

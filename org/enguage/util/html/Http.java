@@ -10,10 +10,10 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Trace;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
 public class Http implements AutoCloseable {

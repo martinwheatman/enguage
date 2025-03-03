@@ -5,8 +5,8 @@ import java.util.ListIterator;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
 import org.enguage.sign.object.sofa.Value;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Lambda {
 	private static Audit audit = new Audit( "Lambda" );

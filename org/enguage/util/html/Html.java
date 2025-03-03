@@ -1,8 +1,8 @@
 package org.enguage.util.html;
 
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
 public class Html {

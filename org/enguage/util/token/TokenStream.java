@@ -3,12 +3,11 @@ package org.enguage.util.token;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 import org.enguage.util.sys.Fs;
 
 public class TokenStream implements AutoCloseable {
@@ -18,23 +17,17 @@ public class TokenStream implements AutoCloseable {
 	private final InputStream is;
 	
 	public TokenStream( String fname ) {
-		InputStream tmp = null;
-		try {
-			tmp = new ByteArrayInputStream(
-					Fs.stringFromFile( fname ).getBytes( "UTF-8" ));
-		} catch (UnsupportedEncodingException ignore) {}
-		is = tmp;
+		is = new ByteArrayInputStream(
+				Fs.stringFromFile( fname )
+					.getBytes( StandardCharsets.UTF_8 )
+			 );
 	}
 	public TokenStream( byte[] bs ) {
 		is = new ByteArrayInputStream( bs );
 	}
-	public boolean skipToken( int offset ) {
-		while (offset-->0 && hasNext())
-			getNext();
-		return hasNext();
-	}
+	
 	public void close() {
-		try {is.close();} catch (IOException ignore) {};
+		try {is.close();} catch (IOException ignore) {}
 	}
 	// ************************************************************************
 	
@@ -44,9 +37,6 @@ public class TokenStream implements AutoCloseable {
 	
 	private boolean dumpDoubles = false;
 	public  void    dumpDoubleQuotes (boolean dd) {dumpDoubles=dd;}
-	
-	private int offset = 0;
-	public  int offset() {return offset;}
 	
 	private int  readAhead = 0;
 	private void readAhead(int n) {
@@ -201,20 +191,18 @@ public class TokenStream implements AutoCloseable {
 		return new Token( wsp, str );
 	}
 	
-	// *** Location
-//	private int  row = 1
-//	private int  col = 1
-//	public  int  row() {return row
-//	public  int  col(int strlen) {return col - strlen
-
 	// ************************************************************************
-	// a 'modern' interface...
-	//
+	// a 'modern' interface... hasNext() getNext()
+	
+	// two lookahead tokens...
 	private Token   nn   = null;
 	private Token   next = null;
 	private Token   prev = null;
 	private Token   pp   = null;
 	
+	private int offset = 0;
+	public  int offset() {return offset;}
+
 	public  boolean hasNext() { // sets up 'next' and quantifies it
 		if (next == null) next = getToken();
 		return !next.isEmpty();
@@ -222,10 +210,6 @@ public class TokenStream implements AutoCloseable {
 	public  Token   getNext() {
 		Token rc = next == null ? getToken() // just take one blind
 				                  : next;    // if not been set up
-		
-		// remember where we are for flagging errors
-//		row += rc.row()
-//		col = (rc.row() == 0 ? col : 1) + rc.col()
 		
 		// shift buffers forwards
 		pp   = prev;
@@ -246,6 +230,11 @@ public class TokenStream implements AutoCloseable {
 		
 			offset--;
 	}	}
+	public boolean skip( int n ) {
+		while (n-->0 && hasNext())
+			getNext();
+		return hasNext();
+	}
 	
 	// ************************************************************************
 	// Helper functions
@@ -253,7 +242,6 @@ public class TokenStream implements AutoCloseable {
 	public String getString() {return getNext().string();}
 	
 	public  boolean expectLiteral( String expected ) {
-		//audit.in( "expectLiteral", "expected="+ expected )
 		boolean rc = false;
 		if (hasNext()) {
 			Token t = getNext();
@@ -262,11 +250,8 @@ public class TokenStream implements AutoCloseable {
 				audit.error(
 					"expecting '"+ expected
 					+ "', got '"+ t.string() + "'"
-//					+ ",' at line:"+ row()
-//					+ ", col:"+ col(t.string().length())
 				);
 		}
-		//audit.out( rc )
 		return rc; 
 	}
 	public  boolean expectEither( String sep, String term ) {
@@ -280,10 +265,7 @@ public class TokenStream implements AutoCloseable {
 				else
 					audit.error(
 						"got '"+ t.string() +
-						"' was expecting '"+ sep //+
-//						"' at line: "+ row() +
-//						", col="+ col(t.string().length())
-
+						"' was expecting '"+ sep
 					);
 		}	}
 		return rc;
@@ -316,8 +298,6 @@ public class TokenStream implements AutoCloseable {
 		audit.error(
 				"expecting '\"',"
 				+ " got '"+ got
-//				+ "' at line: "+ row()
-//				+ ", col="+ col(got.length())
 		);
 		return false;
 	}
@@ -338,7 +318,7 @@ public class TokenStream implements AutoCloseable {
 	// ************************************************************************
 	// Test code
 	//
-	public static void main( String[] args ) {
+	public static void xmain( String[] args ) {
 		Audit.resume();
 		//Audit.on()
 		String[] testStrings =
@@ -378,7 +358,7 @@ public class TokenStream implements AutoCloseable {
 			} catch (Exception ex) {/* ignore */}
 			
 			try (TokenStream ts = new TokenStream( s.getBytes( StandardCharsets.UTF_8 ))) {
-				ts.skipToken( size - 1 );
+				ts.skip( size - 1 );
 				int ch = ts.getChar();
 				Audit.log( "last char = "+ ch + " >" + ((char)ch) +"< (skipped: "+ (size-1) +")");
 			} catch (Exception ex) {/* ignore */}

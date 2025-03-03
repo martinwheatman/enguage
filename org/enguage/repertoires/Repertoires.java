@@ -11,9 +11,9 @@ import org.enguage.sign.interpretant.intentions.Engine;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.symbol.Utterance;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Repertoires {
 	

@@ -5,8 +5,8 @@ import java.util.Date;
 import java.util.ListIterator;
 
 import org.enguage.sign.symbol.config.Englishisms;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Day {
 

@@ -4,8 +4,8 @@ import org.enguage.sign.Assets;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.symbol.when.Day;
 import org.enguage.sign.symbol.when.When;
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.strings.Strings;
 
 public class Temporal {
 	

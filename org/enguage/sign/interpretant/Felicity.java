@@ -3,8 +3,8 @@ package org.enguage.sign.interpretant;
 import java.util.ListIterator;
 import java.util.Locale;
 
+import org.enguage.util.Strings;
 import org.enguage.util.audit.Trace;
-import org.enguage.util.strings.Strings;
 
 public class Felicity {
 	private static final Trace trace = new Trace( "Felicity" );

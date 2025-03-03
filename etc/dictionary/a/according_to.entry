@@ -21,7 +21,7 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-ENTITY":
 ## This gets called indirectly from according_to from
 ## --->  (InfoBox).doListHdr()  <---
 On "get the PHRASE-ATTR from the PHRASE-GROUP group on this page":
-	perform "infobox group GROUP ATTR PAGE";
+	perform "wikipedia infobox group GROUP ATTR PAGE";
 	if so, reply "ok, ...";
 	reply "sorry not done".
 
@@ -60,10 +60,10 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		i said , sorry , is that Architectural height or Tip height or Top floor height.
 #]	Top floor height:
 #]       According to wikipedia , the Top floor of The Eiffel Tower is 276 m ( 906 ft ).
-# So we  ] Ok.
-# forget ] Ok.
-# this   ] Ok.
-# sign!  ] Ok.
+# So we  ] Ok : ok.
+# forget ] Ok : ok.
+# this   ] Ok : ok.
+# sign!  ] Ok : ok.
 #        ] Top floor height: i don't understand , top floor height.
 
 #]	What is the architectural of the Eiffel tower:
@@ -73,16 +73,38 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 
 #] when was michael gove born:
 #]		According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
-#] What is the founded date of apple inc.
+#] What is the founded date of apple inc:
+#]		According to wikipedia , 
+#]			the founded date of apple inc is April 1 , 1976 & # 59.
 
-#] When was apple inc founded.
+#] When was apple inc founded : 
+#]		i don't understand , when was apple inc founded.
 
-#] When was Rory Stewart born: According to wikipedia , Rory Stewart was born on 1973 ( age 51 52 ).
+#] When was Rory Stewart born:
+#]		According to wikipedia , 
+#]			Rory Stewart was born on 1973 ( age 51 52 ).
 
 
-#] what is the population of israel.
-#] 2023 estimate population: i don't understand , 2023 estimate population.
-#] 2025 estimate population: According to wikipedia , the 2025 estimate of Israel is 10 , 9 , 800 93 rd ).
+#] what is the population of israel:
+#]		sorry , is that 2025 estimate population or
+#]			2022 census population or Density population.
+#] 2025 estimate population: 
+#]		According to wikipedia ,
+#]			the 2025 estimate of Israel is 10 , 9 , 800 93 rd ).
 
 #] get the attribute values:
-#]		According to wikipedia , "Capital and largest city" , "Official language" , "Special status" , "Ethnic groups ( 2022 est . )" , "Religion ( 2022 est . )" , "Demonym ( s )" , "Government" , "â  ¢ & # 160 ; President" , "â  ¢ & # 160 ; Prime Minister" , "â  ¢ & # 160 ; Knesset Speaker" , "â  ¢ & # 160 ; Chief Justice" , "Legislature" , "â  ¢ & # 160 ; Declaration of independence" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Water ( % )" , "â  ¢ & # 160 ; 2025 estimate" , "â  ¢ & # 160 ; 2022 census" , "â  ¢ & # 160 ; Density" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Per capita" , "Gini & # 160 ; ( 2021 )" , "HDI & # 160 ; ( 2022 )" , "Currency" , "â  ¢ & # 160 ; Summer ( DST )" , "Drives on" , "Calling code" , "ISO 3166 code" , "Internet TLD".
+#]		According to wikipedia , "Capital and largest city" , 
+#]			"Official language" , "Special status" , "Ethnic groups ( 2022 est . )",
+#]			"Religion ( 2022 est . )" , "Demonym ( s )" , "Government" ,
+#]			"â  ¢ & # 160 ; President" , "â  ¢ & # 160 ; Prime Minister" ,
+#]			"â  ¢ & # 160 ; Knesset Speaker" , 
+#]			"â  ¢ & # 160 ; Chief Justice" , "Legislature" , 
+#]			"â  ¢ & # 160 ; Declaration of independence" ,
+#]			"â  ¢ & # 160 ; Total" , "â  ¢ & # 160 ; Water ( % )" ,
+#]			"â  ¢ & # 160 ; 2025 estimate" , "â  ¢ & # 160 ; 2022 census" ,
+#]			"â  ¢ & # 160 ; Density" , "â  ¢ & # 160 ; Total" ,
+#]			"â  ¢ & # 160 ; Per capita" , "â  ¢ & # 160 ; Total" ,
+#]			"â  ¢ & # 160 ; Per capita" , "Gini & # 160 ; ( 2021 )" ,
+#]			"HDI & # 160 ; ( 2022 )" , "Currency" , 
+#]			"â  ¢ & # 160 ; Summer ( DST )" ,
+#]			"Calling code" , "ISO 3166 code" , "Internet TLD".

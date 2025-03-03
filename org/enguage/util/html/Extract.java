@@ -6,10 +6,10 @@ import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Trace;
-import org.enguage.util.strings.Strings;
 
 public class Extract {
 	private Extract() {} // Java needs a 'static' class modifier :^)

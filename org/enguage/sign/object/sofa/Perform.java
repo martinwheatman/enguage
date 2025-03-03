@@ -21,14 +21,13 @@ import org.enguage.sign.symbol.pronoun.Pronoun;
 import org.enguage.sign.symbol.when.Moment;
 import org.enguage.sign.symbol.when.When;
 import org.enguage.sign.symbol.where.Where;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Extract;
 import org.enguage.util.html.Http;
-import org.enguage.util.strings.Strings;
-import org.enguage.util.wikipedia.InfoBox;
-import org.enguage.util.wikipedia.Wikitext;
+import org.enguage.wikipedia.Wikipedia;
 
 public class Perform {
 	
@@ -62,16 +61,15 @@ public class Perform {
 				case Assets     .ID: return      Assets.perform( Attribute.expand(   a ));
 				case Entity     .ID: return      Entity.perform( Attribute.expand23( a ));
 				case Concept    .ID: return     Concept.perform( Attribute.expand23( a ));
-				case InfoBox    .ID: return     InfoBox.perform( Attribute.expand(   a ));
 				case Pronoun    .ID: return     Pronoun.perform( Attribute.expand23( a ));
 				case Context    .ID: return     Context.perform( Attribute.expand23( a ));
 				case Numeric    .ID: return     Numeric.perform( Attribute.expand23( a ));
 				case Overlay    .ID: return     Overlay.perform( Attribute.expand23( a ));
 				case Extract    .ID: return     Extract.perform(                     a  );
-				case Wikitext   .ID: return    Wikitext.perform( Attribute.expand(   a ));
 				case Temporal   .ID: return    Temporal.perform( Attribute.expand23( a ));
 				case Function   .ID: return    Function.perform( Attribute.expand23( a ));
 				case Variable   .ID: return    Variable.perform( Attribute.expand23( a ));
+				case Wikipedia  .ID: return   Wikipedia.perform( Attribute.expand  ( a ));
 				case Similarity .ID: return  Similarity.perform( Attribute.expand23( a ));
 				case Colloquial .ID: return  Colloquial.perform(                     a  );
 				case Transitive .ID: return  Transitive.perform( Attribute.expand23( a ));

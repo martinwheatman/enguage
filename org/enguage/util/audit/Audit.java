@@ -4,7 +4,7 @@ import java.util.GregorianCalendar;
 
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Audit {
 	private static final Audit audit = new Audit( "Audit" );

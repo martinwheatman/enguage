@@ -1,7 +1,7 @@
 package org.enguage.util.html;
 
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 public class Attribution {
 	
@@ -20,7 +20,7 @@ public class Attribution {
 	public  static void   source( String s ) {source = s;}
 	
 	public  static String decodeSource( String fname ) {
-		// e.g. "./selftest/wikipedia/topic.html" => "wikipedia"
+		// e.g. "./fsroot/wikipedia/topic.html" => "wikipedia"
 		String[] source = fname.split( "/" );
 		// can't be certain of the length of the path...
 		// ...so take if from the end!

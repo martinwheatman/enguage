@@ -8,12 +8,12 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.sign.symbol.where.Where;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Test;
-import org.enguage.util.strings.Strings;
 
 public class Items extends ArrayList<Item> {
 	static final long serialVersionUID = 0L;
