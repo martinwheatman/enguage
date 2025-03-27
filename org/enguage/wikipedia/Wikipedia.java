@@ -2,6 +2,7 @@ package org.enguage.wikipedia;
 
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.Strings;
+import org.enguage.util.Text;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Attribution;
 
@@ -20,21 +21,6 @@ public class Wikipedia {
 		public  static final String    GROUP =      "group";
 	}
 	
-	private static Strings getText( String cmd, Wikitext text ) {
-		Strings rc = Felicity.notOkay( "wikipedia wikitext get <topic>" );
-		Attribution.source( text.source() ); // e.g. wikipedia
-		if (cmd.equals( "get" )) {
-			rc = new Strings( text.attrs().value( "intro" ));
-			/* need to:
-			 *     compress abbreviations. In Strings()? e.g. "U.S."
-			 *     compress hyphenated words "mid-to-late".
-			 *     remove names are replace with pronouns. Config!
-			 */
-			rc = Strings.copyUntil( rc.listIterator(), "." );
-		}
-		return rc;
-	}
-	
 	public static Strings perform( Strings args ) {
 		Strings rc = Felicity.dnu( "wikipedia "+ args );
 		trace.in( "perform", "args=["+ args.toString( Strings.SQCSV )+"]");
@@ -51,13 +37,19 @@ public class Wikipedia {
 		} else if (cmd.equals( "text" )) {
 			
 			cmd = args.remove( 0 );
+			
 			Wikitext text = new Wikitext( fname );
+			Attribution.source( text.source() ); // e.g. 'wikipedia' -- tautology ?
 			
 			if (text.isaDisabiguationPage())
 				rc = Disambiguation.disambiguate( cmd, args, fname );
 	
+			else if (cmd.equals( "get" ))
+				rc = Text.get1stSentence( text.attrs().get( 0 ).value() );
+				
 			else
-				rc = getText( cmd, text );
+				rc = Felicity.notOkay( "wikipedia wikitext get <topic>" );
+
 		
 		
 		} else if (cmd.equals( "infobox" )) {

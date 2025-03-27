@@ -1,6 +1,5 @@
 package org.enguage.wikipedia;
 
-import java.nio.charset.StandardCharsets;
 import java.util.ListIterator;
 
 import org.enguage.repertoires.Repertoires;
@@ -9,14 +8,12 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Attribution;
 import org.enguage.util.html.Extract;
 import org.enguage.util.html.HtmlStream;
 import org.enguage.util.html.HtmlTable;
 import org.enguage.util.html.Topic;
-import org.enguage.util.token.TokenStream;
 
 public class InfoBox {
 	
@@ -73,17 +70,11 @@ public class InfoBox {
 	}
 	private static String removeJunkBeforeColon( String name ) {
 		Strings tmp = new Strings();
-		try (TokenStream ts = new TokenStream( name.getBytes(StandardCharsets.UTF_8) ))
-		{
-			while (ts.hasNext()) {
-				String str = ts.getString(); 
-				if (str.equals( ";" ))
-					tmp = new Strings();
-				else
-					tmp.append( (tmp.isEmpty() ? "" :" ") + str);
-			}
-		} catch (Exception x) {
-			Audit.log( "ex:"+ x );
+		for (String str : new Strings( name )) {
+			if (str.equals( ";" ))
+				tmp = new Strings();
+			else
+				tmp.append( (tmp.isEmpty() ? "" :" ") + str);
 		}
 		return tmp.toString();
 	}

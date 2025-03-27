@@ -64,7 +64,7 @@ public class Commands {
 	
 	public  Commands injectParameter( String runningAns ) {
 		command = new Strings( command )
-				.replace( Strings.ellipsis, runningAns )
+				.replace( Strings.ELLIPSIS_STR, runningAns )
 				.replace( Config.placeholder(), runningAns )
 				.toString();
 		return this;

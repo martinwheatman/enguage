@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Locale;
-import java.util.TreeSet;
+import java.util.SortedSet;
 
 import org.enguage.sign.Sign;
 import org.enguage.sign.object.Numeric;
@@ -45,7 +45,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	public static final int OUTERSP = 8;
 	public static final int UNDERSC = 9;
 		
-	public static final String      lineTerm = "\n";
+	public static final String      LINE_END = "\n";
 	public static final String           AND = "&&";
 	public static final String            OR = "||";
 	public static final String    PLUS_ABOUT = "+~";
@@ -53,12 +53,12 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	public static final String   PLUS_EQUALS = "+=";
 	public static final String  MINUS_EQUALS = "-=";
 	public static final String      ELLIPSIS = "...";
-	public static final Strings ellipsis = new Strings( ELLIPSIS, '/' );
+	public static final Strings ELLIPSIS_STR = new Strings( ELLIPSIS, '/' );
 	
 	public static final char    SINGLE_QUOTE = '\'';
 	public static final char    DOUBLE_QUOTE = '"';
 	
-	private String[] tokens = {
+	private static final String[] tokens = {
 			ELLIPSIS,    AND,  OR,
 			PLUS_EQUALS, MINUS_EQUALS,
 			PLUS_ABOUT,  MINUS_ABOUT };
@@ -78,7 +78,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 				add( sa[ i ]);
 	}
 	
-	public Strings( TreeSet<String> sa ) {
+	public Strings( SortedSet<String> sa ) {
 		super();
 		Iterator<String> i = sa.iterator();
 		while (i.hasNext())
@@ -86,21 +86,20 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	}
 	public Strings( String buf, char sep ) {
 		super();
-		if (null != buf) {
-			int sz = buf.length();
-			if (0 < sz) {
-				int cp = 0;
-				String word = null;
-				while( cp<sz ) {
-					word="";
-					while( cp<sz && (sep != buf.charAt(cp)))
-						word += Character.toString( buf.charAt( cp++ )); // *cp++ = *buf++;
-					add( new String( word ));
-					if ( cp<sz && sep == buf.charAt(cp) ) { // not finished
-						cp++;         // avoid separator
-						if (cp>=sz) // now finished!
-							add( new String( "" )); // add trailing blank string!
-	}	}	}	}	}
+		int sz = buf.length();
+		if (0 < sz) {
+			int cp = 0;
+			StringBuilder word = new StringBuilder();
+			while( cp<sz ) {
+				while( cp<sz && (sep != buf.charAt(cp)))
+					word.append( Character.toString( buf.charAt( cp++ )));
+				add( word.toString());
+				word = new StringBuilder();
+				if ( cp<sz && sep == buf.charAt(cp) ) { // not finished
+					cp++;         // avoid separator
+					if (cp>=sz) // now finished!
+						add( "" ); // add trailing blank string!
+	}	}	}	}
 	private static boolean tokenMatch( String token, String buf, int i, int sz ) {
 		int tsz = token.length();
 		return (i+tsz <= sz) && token.equals( buf.substring( i, i+tsz ));
@@ -109,7 +108,8 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		super();
 		if (s != null && !s.equals( "" )) { // NB this doesn't tie up with parsing in Attributes.c!!!!
 			char[] buffer = s.toCharArray();
-			int  i = 0, sz = buffer.length;
+			int  i = 0;
+			int sz = buffer.length;
 			while (i<sz) {
 				if (Character.isWhitespace( buffer[ i ]))
 					i++;
@@ -511,40 +511,6 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 			sa.append( tmp );
 		return sa;
 	}
-	public static Strings fromNonWS( String buf ) {
-		Strings a = new Strings();
-		if (buf != null) {
-			char ch;
-			for (int i=0, sz=buf.length(); i<sz; i++ ) {
-				StringBuffer word = new StringBuffer();
-				while( i<sz &&  Character.isWhitespace( buf.charAt( i++ )));
-				while( i<sz && !Character.isWhitespace( ch = buf.charAt( i++ )))
-					word.append( ch );
-				a.add( word.toString());
-		}	}
-		return a;
-	}
-	public String camelise( Strings strs ) {
-		StringBuilder rc = new StringBuilder();
-		for( String s : strs )
-			rc.append( Character.toUpperCase( s.charAt( 0 )) +  s.substring( 1 ));
-		return rc.toString();
-	}
-	public Strings decamelise( String s ) {
-		Strings strs = new Strings();
-		String tmp = "";
-		char ch;
-		for (int i=0; i < s.length(); i++) {
-			ch = s.charAt( i );
-			if (Character.isUpperCase( ch )) {
-				if (!tmp.equals( "" )) strs.add( tmp );
-				tmp = "" + Character.toLowerCase( ch );
-			} else
-				tmp += ch;
-		}
-		if (!tmp.equals( "" )) strs.append( tmp );
-		return strs;
-	}
 	public Strings reverse() {
 		Strings b = new Strings();
 		for (int sz=size(), i=sz-1; i>=0; i--)
@@ -742,10 +708,14 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		return false;
 	}
 	public static boolean isUpperCase( String s ) {
+		boolean foundLetter = false;
 		for (char ch : s.toCharArray())
-			if (Character.isLowerCase( ch ))
-				return false;
-		return true;
+			if (Character.isLetter( ch )) {
+				foundLetter = true;
+				if (Character.isLowerCase( ch ))
+					return false;
+			}
+		return foundLetter;
 	}
 
 	public boolean areLowerCase() {

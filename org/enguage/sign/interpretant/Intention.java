@@ -267,7 +267,7 @@ public class Intention {
 		return 	Variable.deref( // $BEVERAGE + _BEVERAGE -> ../coffee => coffee
 					Context.deref( // X => "coffee", singular-x="80s" -> "80"
 						new Strings( values )
-								.replace( Strings.ellipsis, answer ),
+								.replace( Strings.ELLIPSIS_STR, answer ),
 						expand
 				)	);
 	}

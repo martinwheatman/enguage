@@ -5,7 +5,6 @@ import java.util.Locale;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 
-
 public class Englishisms {  // English-ism!
 	private Englishisms(){/*static class*/}
 	
@@ -51,7 +50,7 @@ public class Englishisms {  // English-ism!
 		return new Strings( asString( ans ));
 	}
 	public  static String capitalise( String a ) {
-		return a.length()>0 ? a.toUpperCase(Locale.getDefault()).charAt(0) + a.substring( 1 ) : "";
+		return a.isEmpty() ? a.toUpperCase(Locale.getDefault()).charAt(0) + a.substring( 1 ) : "";
 	}
 	public  static Strings sentenceCapitalisation( Strings a ) {
 		if (a != null && !a.isEmpty())

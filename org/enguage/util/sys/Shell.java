@@ -46,7 +46,7 @@ public class Shell {
 		name( name ).prompt( "> " ).copyright( copyright );
 	}
 	public Shell( String name ) {
-		name( name ).prompt( "> " ).copyright( "Martin Wheatman", "2001-4, 2011-20" );
+		name( name ).prompt( "> " ).copyright( "Martin Wheatman", "2001-4, 2011-25" );
 	}
 	public Shell( String name, Strings args ) {this( name );}
 	

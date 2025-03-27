@@ -68,7 +68,7 @@ public class Reply {
 			
 		// if required put in answer (verbatim!)
 		else if (format.contains( Strings.ELLIPSIS ))
-			format.replace( Strings.ellipsis, answer() );
+			format.replace( Strings.ELLIPSIS_STR, answer() );
 		
 		else if (format.contains( Config.placeholder() ))
 			format.replace( Config.placeholder(), answer() );

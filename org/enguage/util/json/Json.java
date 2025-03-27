@@ -1,11 +1,8 @@
 package org.enguage.util.json;
 
-import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 
 import org.enguage.util.audit.Audit;
-import org.enguage.util.token.Token;
-import org.enguage.util.token.TokenStream;
 
 public class Json {
 	
@@ -13,14 +10,9 @@ public class Json {
 	private static final Audit audit = new Audit( NAME );
 	
 	public Json() {}
-	public Json( String json ){
-		try {
-			load( json.getBytes( Token.BYTE_ENCODING ));
-		} catch( UnsupportedEncodingException x ) {
-			// object will be 'empty' only if UTF-8 is deprecated!
-	}	}
+	public Json( String json ){}
 	
-	private static enum Type {String,Number,Object,Array,True,False,Null};
+	private enum Type {String,Number,Object,Array,True,False,Null};
 	
 	class Value {
 		public Value( String s ) {
@@ -94,96 +86,10 @@ public class Json {
 	private int  col = 1;
 	public  int  col() {return col;}
 	
-	// -- LOAD...
-	private String getName( TokenStream ts ) {
-		return ts.expectDqString() ? ts.getString() : null;
-	}
-	private Value getValue( TokenStream ts ) {
-		Value rc = null;
-		if (ts.hasNext())
-				rc = new Value( ts.getString());
-		return rc;
-
-	}
-	private NameValue getNameValue( TokenStream ts ) {
-		audit.in( "getNameValPair", "<value> [{ ',' <value> } | '}' ]" );
-		String name;
-		Value value;
-		NameValue v = null != (name = getName( ts ))
-					&& ts.expectLiteral( ":" )
-					&& null != (value = getValue( ts ))
-						? new NameValue( name, value )
-						: null;
-		audit.out( v );
-		return v;
-	}
-	private boolean doObject( TokenStream ts ){
-		audit.in("doObject", "'{' [ \"<str>\" ':' <value> | ',' ] '}'" );
-		boolean rc = ts.expectLiteral( "{" );
-		if (!ts.doLiteral( "}" )) { // starts '}' & we're done!
-			while (values.append( getNameValue( ts ))
-					&& ts.doLiteral( "," ));
-			rc = ts.expectLiteral( "}" );
-		}
-		return audit.out( rc );
-	}
-	private void load( byte[] s ) {
-		TokenStream ts = new TokenStream(s);
-		if (!doObject(ts))
-			audit.error( "Load failed." );
-		else if (ts.hasNext())
-			audit.error( "Extra data "+ ts.getString() +" found at end of JSON object." );
-	}
-	// --- LOAD.
-	
-//	public static Json json = new Json();
-//	public static Strings interpret( Strings args) {
-//		if (!args.isEmpty()) {
-//			String cmd = args.remove(0);
-//			if (cmd.equals("add")) {
-//				if (!args.isEmpty()) {
-//					String name = args.remove(0);
-//					if (!args.isEmpty()) {
-//						String value = args.remove(0);
-//						json.values( json.new Value( name, value ));
-//						Audit.log( "JSON is "+ json +"\n");
-//					}
-//				}
-//			}
-//		}
-//		return new Strings( "ok" );
-//	}
-	
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append( "{" );
 		sb.append( values.toString() );
 		sb.append( "}" );
 		return sb.toString();
-	}
-	
-	// test code
-
-	private static void test( String s) {
-		Audit.title( s );
-		Json j = new Json( s );
-		Audit.log( "JSON is "+ j );
-	}
-	public static void main( String[] args ){
-//		Audit.on();
-		test( "{}" ); // ok!
-		test( "X}" );
-		test( "{X" );
-		test( "{}X" );
-		test( "{\n"
-			+ "  \"martin\" : \"john\",\n"
-			+ "  \"john\"   x \"wheatman\"\n"
-			+ "}"
-		);
-		test( "{\n"
-			+ "  \"martin\" : \"john\",\n"
-			+ "  \"john\"   : \"wheatman\"\n"
-			+ "}"
-		);
-//		interpret( new Strings( "add fred blogs" ));
 }	}

@@ -1,10 +1,19 @@
 # Machine Understanding
 
 Enguage is a  _Turing Complete_  speech interpreter;
-so, you can  _compute ideas_  with words.
+so, you can  _process ideas_  with words.
+
+An idea is something which talks about some future potential.
+"_Let's go and get a coffee_", is an idea 
+which may be the respose to "_I want a coffee_".
 
 Human understanding is, essentially, the  _effective sharing of ideas_.
-So, Machine Understanding is taken to be the  _conveyance of ideas to, and their subseqeunt use to interact with, a machine_ .
+We understand concepts, and concepts are constructred by ideas.
+So, for someone to understand an idea, it must be fully conveyed to them, and
+this conveyance must be  _effective_, i.e. not simply the retorical device,
+but the complete idea: what it implies.
+
+So, Machine Understanding is taken to be the  _conveyance of ideas to, and their subseqeunt use to interact with, a machine_.
 Ideas can be shared, or created within the machine, by saying: "i can say ...",
 and, "where _X_ is a variable";
 and then, meaning can be added by saying: "this implies ...".

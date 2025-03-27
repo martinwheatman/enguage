@@ -5,19 +5,15 @@ public class Terminator {
 	private Terminator() {}
 	
 	private static Strings terminators = new Strings( ". ? !" );
-	public  static void    terminators( Strings a ){ terminators = a; }
-	public  static Strings terminators() { return terminators; }
+	public  static Strings terminators() {return terminators;}
+	public  static void    terminators(Strings t) {terminators = t;}
+	
 	
 	public  static boolean isTerminator(   String s ) {
-		return terminators().contains( s );
+		return terminators.contains( s );
 	}
 	private static boolean isTerminated(   Strings a ) {
-		boolean rc = false;
-		if (null != a) {
-			int last = a.size() - 1;
-			if (last > -1) rc = isTerminator( a.get( last ));
-		}
-		return rc;
+		return isTerminator( a.get( a.size() - 1 ));
 	}
 	public static Strings stripTerminator( Strings a ) {
 		// ["what", "do", "i", "need."] => [ ... , "need", "."]

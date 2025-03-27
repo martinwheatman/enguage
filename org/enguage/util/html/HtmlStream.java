@@ -78,6 +78,7 @@ public class HtmlStream {
 		}	}
 		return h;
 	}
+	// see also org/enguage/util/Text.java
 	public Strings getText() {
 		// double quotes: "\"""\"""'""'" -- don't dump
 		ts.dumpDoubleQuotes( false );
@@ -150,6 +151,10 @@ public class HtmlStream {
 	}
 	
 	private Strings extractType( Strings rc, String type ) {
+		/* rc = ["Princess", "Elizabeth", "of", "York", "<br>",
+		 *       "23rd", "April", ",", "1926", "<br>",
+		 *       "Mayfair", ",", "London"]
+		 */
 		if (type.equals( "date" ))
 			return new Strings( Date.getDate(
 					new Strings( ""+rc, ';' ),

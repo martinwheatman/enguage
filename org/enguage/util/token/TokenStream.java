@@ -1,9 +1,9 @@
 package org.enguage.util.token;
 
-import java.io.ByteArrayInputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.io.InputStreamReader;
 
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -14,16 +14,18 @@ public class TokenStream implements AutoCloseable {
 
 	private static final Audit  audit = new Audit( "TokenStream" );
 
-	private final InputStream is;
+	private final InputStreamReader is;
 	
 	public TokenStream( String fname ) {
-		is = new ByteArrayInputStream(
-				Fs.stringFromFile( fname )
-					.getBytes( StandardCharsets.UTF_8 )
-			 );
-	}
-	public TokenStream( byte[] bs ) {
-		is = new ByteArrayInputStream( bs );
+		InputStreamReader tmp = null;
+		try {
+			tmp = new InputStreamReader(
+						new FileInputStream( fname )
+				  );
+		} catch (FileNotFoundException ex) {
+			Audit.log( "FileNotFoundException:"+ ex );
+		}
+		is = tmp;
 	}
 	
 	public void close() {
@@ -40,11 +42,11 @@ public class TokenStream implements AutoCloseable {
 	
 	private int  readAhead = 0;
 	private void readAhead(int n) {
-		readAhead = n==160?32:n;
+		readAhead = n;
 		gotch--;
 	}
 	
-	private int getCh( InputStream is ) throws IOException {
+	private int getCh( InputStreamReader is ) throws IOException {
 		int ch = is.read();
 		if (ch != -1) gotch++;
 		return ch; 
@@ -95,100 +97,98 @@ public class TokenStream implements AutoCloseable {
 		return ch;
 	}
 	
-	/* found 'Rory Stewart' the case where
-	 * <a href=...">fred</a>'s name -- where apostrophe is embedded
-	 * but may also have
-	 * name='s is the 20th letter' -- where it isn't
-	 */
-	private boolean     isEquals = false;
-	private boolean    wasEquals = false;
+	private void doDigits( StringBuilder sb ) throws IOException {
+		int ch;
+		while (-1 != (ch = getChar())) 
+			if (Character.isDigit( ch ))
+				sb.append( (char)ch );
+			else {
+				readAhead( ch );
+				break;
+	}	}
+	private void doDqString( StringBuilder sb ) throws IOException {
+		int ch;
+		while (-1 != (ch = getChar())) 
+			if ('"' == ch ) {
+				sb.append( (char)ch );
+				
+				/* a bug? in wikipedia places a double quote at
+				 * the end of the mobile 'search' input widget.
+				 * e.g.:  <input .... name="value"">
+				 * BUT:-
+				 * Style tags contain abutted double quotes:
+				 *     "\"""\"""'""'"
+				 */
+				if (dumpDoubles) {
+					ch = getChar();
+					if ('"' != ch )
+						readAhead( ch );
+				}
+				break;
+			} else
+				sb.append( (char)ch );
+	}
+	private void doSqString( StringBuilder sb ) throws IOException {
+		int ch;
+		while (-1 != (ch = getChar())) { 
+			sb.append( (char)ch );
+			if ('\'' == ch )
+				break;
+	}	}
+	private void doChs( StringBuilder sb ) throws IOException {
+		int ch;
+		while (-1 != (ch = getChar())) 
+			if (Character.isLetter( ch ) ||
+				Character.isDigit(  ch ) || // alphanums
+				ch == '-'                || // embedded hyphens
+				ch == '\''                 )// embedded apostrophe's
+				sb.append( (char)ch );
+			else {
+				readAhead( ch );
+				break;
+	}		}
+	private int doWsp( StringBuilder wsb ) throws IOException {
+		int ch;
+		while (-1 != (ch = getChar()))
+			
+			if (Character.isWhitespace( ch ))
+				wsb.append( (char)ch );
+			else
+				break;
+		
+		return ch;
+	}
 	
 	private Token getToken() {
-		String wsp;
+		
 		StringBuilder wspbuf = new StringBuilder();
 		StringBuilder strbuf = new StringBuilder();
 		
 		gotch = 0; // manipulated within getChar()
 		
 		try {
-			int ch;
+			//process whitespace, spitting out 1st non-whitespace
+			int ch = doWsp( wspbuf );
+			if (-1 != ch) {
+				strbuf.append( (char)ch ); // 1st non-whitespace
 			
-			//process whitespace
-			while (-1 != (ch = getChar())) {
-				if (Character.isWhitespace( ch )) {
-					wspbuf.append( (char)ch );
-				} else {
-					strbuf.append( (char)ch ); // 1st non-whitespace
-					wasEquals = isEquals;
-					isEquals  = ch == '='; 
-					break;
-			}	}
-			wsp = wspbuf.toString();
-			
-			// now process that non-whitespace char
-			if (Character.isLetter( ch )) {
-				while (-1 != (ch = getChar())) 
-					if (Character.isLetter( ch ) ||
-						Character.isDigit(  ch ) || // alphanums
-						ch == '\'')                 // embedded apostrophe's
-						strbuf.append( (char)ch );
-					else {
-						readAhead( ch );
-						break;
-					}
+				// now process that non-whitespace char
+				if (Character.isLetter( ch ))
+					doChs( strbuf );
+					
+				else if (Character.isDigit( ch ))
+					doDigits( strbuf );
 				
-			} else if (Character.isDigit( ch )) {
-				while (-1 != (ch = getChar())) 
-					if (Character.isDigit( ch ))
-						strbuf.append( (char)ch );
-					else {
-						readAhead( ch );
-						break;
-					}
-			
-			} else if ('"' == ch) {
-				while (-1 != (ch = getChar())) 
-					if ('"' == ch ) {
-						strbuf.append( (char)ch );
-						
-						/* a bug? in wikipedia places a double quote at
-						 * the end of the mobile 'search' input widget.
-						 * e.g.:  <input .... name="value"">
-						 * BUT:-
-						 * Style tags contain abutted double quotes:
-						 *     "\"""\"""'""'"
-						 */
-						if (dumpDoubles) {
-							ch = getChar();
-							if ('"' != ch )
-								readAhead( ch );
-						}
-						break;
-					}
-					else
-						strbuf.append( (char)ch );
-			
-			} else if ('\'' == ch 
-					 &&	!wsp.isEmpty()  // ...> '...
-					 && !wasEquals    ) // ...= '...
-			{ // read SQ string
+				else if ('"' == ch)
+					doDqString( strbuf );
 				
-				while (-1 != (ch = getChar())) 
-					if ('\'' == ch ) {
-						strbuf.append( (char)ch ); // load last '
-						break;                     // and finish!
-					} else {
-						if ('\\' == ch ) ch = getChar();
-						strbuf.append( (char)ch );
-					}
+				else if ('\'' == ch) // read SQ string
+					doSqString( strbuf );
 			}
 			
-		} catch (IOException ignore) {
-			wsp = "";
-			audit.error( "doPrefix(): error reading chars" );
-		}
-		String str = strbuf.toString();
-		return new Token( wsp, str );
+		} catch (IOException ignore) {/* ignore */}
+		
+		return new Token( wspbuf.toString(), strbuf.toString() );
 	}
 	
 	// ************************************************************************
@@ -314,50 +314,55 @@ public class TokenStream implements AutoCloseable {
 			putBack();
 		return attribute;
 	}
-
 	// ************************************************************************
 	// Test code
 	//
 	public static void xmain( String[] args ) {
+		
+		String fname = "tmp.txt";
 		Audit.resume();
 		//Audit.on()
 		String[] testStrings =
 			{	// non-breaking space is 1 char
-//				"<td> Martin&#160;Wheatman</td>",
+				"<td> Martin&#160;Wheatman</td>",
 				
 				// non-breaking space, here, is 2 chars
 				"mÂW",
 				
-//				// there's an Â between 'aged' and '95' (10 chs)
-//				"(aged 95)",
+				// there's an Â between 'aged' and '95' (10 chs)
+				"(aged 95)",
 
-//				// here there isn't (9 chars)
+				// here there isn't (9 chars)
 				"(aged 95)",
-//				
+				
+				"m–w",
+				
 				"m°N"
 			};
 		
 		audit.tracing( true );
 		audit.debugging( true );
 		
-		for (String s : new Strings( testStrings )) {
+		for (int i=0; i<testStrings.length; i++) {
+			
+			Fs.stringToFile( fname, testStrings[ i ]);
+			
 			int size = 0;
-			Audit.subtl( s +" (strlen=" +s.length() +")" );
-			try (TokenStream ts = new TokenStream(s.getBytes( StandardCharsets.UTF_8 ))) {
+			try (TokenStream ts = new TokenStream(fname)) {
 				size = 0;
 				while (ts.hasNext()) {
 					Token t = ts.getNext();
+					Audit.log( "token: "+ t );
+
 					if (t.isEmpty())
 						Audit.log( "end of tx" );
 					else
 						size += ts.offset();
 				}
 				
-				Audit.log( s +": counted = "+ size );
-				
 			} catch (Exception ex) {/* ignore */}
 			
-			try (TokenStream ts = new TokenStream( s.getBytes( StandardCharsets.UTF_8 ))) {
+			try (TokenStream ts = new TokenStream(fname )) {
 				ts.skip( size - 1 );
 				int ch = ts.getChar();
 				Audit.log( "last char = "+ ch + " >" + ((char)ch) +"< (skipped: "+ (size-1) +")");
