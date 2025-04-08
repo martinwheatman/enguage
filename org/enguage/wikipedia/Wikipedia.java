@@ -2,7 +2,6 @@ package org.enguage.wikipedia;
 
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.Strings;
-import org.enguage.util.Text;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Attribution;
 
