@@ -43,13 +43,15 @@ public class Wikipedia {
 			if (text.isaDisabiguationPage())
 				rc = Disambiguation.disambiguate( cmd, args, fname );
 	
-			else if (cmd.equals( "get" ))
-				rc = Text.get1stSentence( text.attrs().get( 0 ).value() );
-				
+			else if (cmd.equals( "get" )) // get first sentence...
+				rc = new Strings()
+						.append(
+							new Paragraph(
+									text.attrs().get( 0 ).value()
+							).sentence( 0 )
+						 );
 			else
 				rc = Felicity.notOkay( "wikipedia wikitext get <topic>" );
-
-		
 		
 		} else if (cmd.equals( "infobox" )) {
 			

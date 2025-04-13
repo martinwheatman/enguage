@@ -3,12 +3,12 @@ package org.enguage.util.html;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
-import org.enguage.util.audit.Trace;
 
 public class HtmlText {
 
-	private static final String NAME = "HtmlText";
-	private static final Trace trace = new Trace( NAME );
+	//private static final String NAME = "HtmlText"
+	//private static final Trace trace = new Trace( NAME )
+	//private static final Audit audit = new Audit( NAME )
 	
 	/* Text   : is the HTML content of the paragraphs and their headers.
 	 *          This class reads them into an Attributes list.
@@ -28,33 +28,32 @@ public class HtmlText {
 	private String attrName = "intro";
 	
 	private Attributes doParagraph( HtmlStream hs ) {
-		Attributes ats    = new Attributes();
-		trace.in( "doParagraph", "" );
-		
-		Strings value     = hs.getText();
+		Attributes    ats = new Attributes();
+		StringBuilder  sb = new StringBuilder();
 		boolean appending = true;
 		
+		sb.append( hs.getTextAsString() );
 		Html html = hs.getHtml();
 		while (!html.isEmpty() &&
 				!(html.type() == Html.Type.END &&
 				  html.name().equalsIgnoreCase("p")))
 		{
 			if (appending)
-				value.addAll( hs.getText());
+				sb.append( hs.getTextAsString());
 			
 			html = hs.getHtml();
 			if (html.name().equals( "sup" ))
 				appending = html.type() == Html.Type.END;
 		}
-		if (!value.isEmpty())
-			ats.add( new Attribute( attrName, value.toString() ));
+
+		// ignore empty paragraphs
+		if (!sb.toString().trim().equals(""))
+			ats.add( new Attribute( attrName, sb.toString().trim() ));
 		
-		trace.out( ats );
 		return ats;
 	}
 	private String doHeader( HtmlStream hs, String tagName ) {
 		Strings strs = hs.getText();
-		trace.in( "doHeader", "" );
 		Html html = hs.getHtml();
 		while (!html.isEmpty()  &&
 				!(html.type() == Html.Type.END &&
@@ -63,23 +62,18 @@ public class HtmlText {
 			strs.addAll( hs.getText() );
 			html = hs.getHtml();
 		}
-		return trace.out( strs.toString() );
+		return strs.toString();
 	}
 
 	public Attributes getHtmlPara( HtmlStream hs ) {
 		Attributes as = new Attributes();
-		Html html = hs.getHtml();
-		trace.in( "getHtmlPara", "html="+ html );
-		
-		if (hs.findTag( "p" ))
+		if (hs.findNextTag( "p" ))
 			as.addAll( doParagraph( hs ));
-		
-		return (Attributes) trace.out( as );
+		return as;
 	}
 	public Attributes getHtmlHnP( HtmlStream hs ) {
 		Attributes as = new Attributes();
 		Html html = hs.getHtml();
-		trace.in( "getHtmlHnP", "html="+ html );
 		
 		while (!html.isEmpty()) {
 			if (html.type() != Html.Type.END &&
@@ -97,6 +91,6 @@ public class HtmlText {
 			
 			html = hs.getHtml();
 		}
-		return (Attributes) trace.out( as );
+		return as;
 	}
 }

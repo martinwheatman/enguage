@@ -696,10 +696,10 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 			set( n++, Character.toUpperCase(s.charAt(0)) + s.substring(1));
 		return this;
 	}
-	private static boolean isCapitalised( String str ) {
+	public static boolean isCapitalised( String str ) {
 		if (null != str) {
 			int len = str.length();
-			if (len > 1 && Character.isUpperCase( str.charAt( 0 ))) {
+			if (len >= 1 && Character.isUpperCase( str.charAt( 0 ))) {
 				int i = 0;
 				while (len > ++i && Character.isLowerCase( str.charAt( i )))
 					;

@@ -4,6 +4,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.Reader;
+import java.io.StringReader;
 
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -14,17 +16,23 @@ public class TokenStream implements AutoCloseable {
 
 	private static final Audit  audit = new Audit( "TokenStream" );
 
-	private final InputStreamReader is;
+	private final Reader is;
 	
-	public TokenStream( String fname ) {
-		InputStreamReader tmp = null;
-		try {
-			tmp = new InputStreamReader(
-						new FileInputStream( fname )
-				  );
-		} catch (FileNotFoundException ex) {
-			Audit.log( "FileNotFoundException:"+ ex );
-		}
+	public enum Origin{ FROM_FILE, FROM_STRING }
+	
+	public TokenStream( String fname ) {this( Origin.FROM_FILE, fname );}
+	public TokenStream( Origin origin, String string ) {
+		Reader tmp = null;
+		if (origin == Origin.FROM_FILE) {
+			try {
+				tmp = new InputStreamReader(
+							new FileInputStream( string )
+					  );
+			} catch (FileNotFoundException ex) {
+				Audit.log( "FileNotFoundException:"+ ex );
+			}
+		} else
+			tmp = new StringReader( string );
 		is = tmp;
 	}
 	
@@ -46,7 +54,7 @@ public class TokenStream implements AutoCloseable {
 		gotch--;
 	}
 	
-	private int getCh( InputStreamReader is ) throws IOException {
+	private int getCh( Reader is ) throws IOException {
 		int ch = is.read();
 		if (ch != -1) gotch++;
 		return ch; 

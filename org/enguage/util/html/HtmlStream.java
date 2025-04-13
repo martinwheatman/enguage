@@ -79,6 +79,23 @@ public class HtmlStream {
 		return h;
 	}
 	// see also org/enguage/util/Text.java
+	public String getTextAsString() {
+		//trace.in( "getTextAsString" );
+		// double quotes: "\"""\"""'""'" -- don't dump
+		ts.dumpDoubleQuotes( false );
+		Strings text = new Strings();
+		while (ts.hasNext()) {
+			Token token = ts.getNext();
+			if (token.string().equals("<")) {
+				text.add( token.space() );
+				ts.putBack();
+				break;
+			}
+			text.add( token.space()+token.string() );
+		}
+		//trace.out( );
+		return text.toString( Strings.CONCAT );
+	}
 	public Strings getText() {
 		// double quotes: "\"""\"""'""'" -- don't dump
 		ts.dumpDoubleQuotes( false );
@@ -139,7 +156,8 @@ public class HtmlStream {
 			else if (html.attributes().contains( "style", "display:none" ))
 				text.addAll( skipTag( html ));
 			
-			else if (html.name().equals( "sup" ))
+			else if (html.name().equals(   "sup" ) ||
+					 html.name().equals( "style" ))
 				skipTag( html );
 			
 			else
@@ -210,7 +228,7 @@ public class HtmlStream {
 	
 	public enum quantifier {ONE, ALL}
 	
-	private static final Strings emptyName = new Strings("");
+	private static final Strings anyName = new Strings("");
 	private int find( String tag, Strings name, boolean exact ) {
 		reset();
 		Html h = getHtml();
@@ -230,9 +248,9 @@ public class HtmlStream {
 		}
 		return h.isEmpty() ? -1 : offset();
 	}
-	public  int find( String tag ) {return find( tag, emptyName );}
+	public  int find( String tag ) {return find( tag, anyName );}
 	public  int find( String tag, Strings name ) {
-		if (name.equals( emptyName )) name = null;
+		if (name.equals( anyName )) name = null;
 		// see if there is an exact match first...
 		int n = find( tag, name, true );
 		if (-1 != n) return n;
@@ -240,7 +258,7 @@ public class HtmlStream {
 		return find( tag, name, false );
 	}
 	
-	public boolean findTag( String tag ) {
+	public boolean findNextTag( String tag ) {
 		Html html = getHtml();
 		while (!html.isEmpty() &&
 				!(html.name().equalsIgnoreCase( tag )
