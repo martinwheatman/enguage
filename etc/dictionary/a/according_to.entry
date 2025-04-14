@@ -75,14 +75,15 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
 #] What is the founded date of apple inc:
 #]		According to wikipedia , 
-#]			the founded date of apple inc is April 1 , 1976 & # 59.
+#]			the founded date of apple inc is April 1 , 1976.
+#       ...49 years ago , in Los Altos , California , U . S ..
 
 #] When was apple inc founded : 
 #]		i don't understand , when was apple inc founded.
 
 #] When was Rory Stewart born:
 #]		According to wikipedia , 
-#]			Rory Stewart was born on 1973 ( age 51 52 ).
+#]			Rory Stewart was born on 1973 ( age 51 – 52 ).
 
 
 #] what is the population of israel:
@@ -96,21 +97,21 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		According to wikipedia , "Capital and largest city" , 
 #]			"Official language" , "Special status" , "Ethnic groups ( 2022 est . )" ,
 #]			"Religion ( 2022 est . )" , "Demonym ( s )" , "Government" ,
-#]			"• & # 160 ; Prime Minister" ,
-#]			"• & # 160 ; President" ,
-#]			"• & # 160 ; Knesset Speaker" , 
-#]			"• & # 160 ; Chief Justice" , "Legislature" , 
-#]			"• & # 160 ; Declaration of independence" ,
-#]			"• & # 160 ; Total" , 
-#]			"• & # 160 ; Water ( % )" ,
-#]			"• & # 160 ; 2025 estimate" , 
-#]			"• & # 160 ; 2022 census" ,
-#]			"• & # 160 ; Density" , 
-#]			"• & # 160 ; Total" ,
-#]			"• & # 160 ; Per capita" ,
-#]			"• & # 160 ; Total" ,
-#]			"• & # 160 ; Per capita" , 
-#]			"Gini & # 160 ; ( 2021 )" ,
-#]			"HDI & # 160 ; ( 2022 )" , "Currency" , 
-#]			"• & # 160 ; Summer ( DST )" ,
+#]			"Prime Minister" ,
+#]			"President" ,
+#]			"Knesset Speaker" , 
+#]			"Chief Justice" , "Legislature" , 
+#]			"Declaration of independence" ,
+#]			"Total" , 
+#]			"Water ( % )" ,
+#]			"2025 estimate" , 
+#]			"2022 census" ,
+#]			"Density" , 
+#]			"Total" ,
+#]			"Per capita" ,
+#]			"Total" ,
+#]			"Per capita" , 
+#]			"Gini ( 2021 )" ,
+#]			"HDI ( 2022 )" , "Currency" , 
+#]			"Summer ( DST )" ,
 #]			"Calling code" , "ISO 3166 code" , "Internet TLD".

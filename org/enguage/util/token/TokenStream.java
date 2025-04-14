@@ -10,7 +10,6 @@ import java.io.StringReader;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.sys.Fs;
 
 public class TokenStream implements AutoCloseable {
 
@@ -48,27 +47,45 @@ public class TokenStream implements AutoCloseable {
 	private boolean dumpDoubles = false;
 	public  void    dumpDoubleQuotes (boolean dd) {dumpDoubles=dd;}
 	
+	private boolean     doSqString = true;
+	public  TokenStream doSqString(boolean b) {doSqString = b; return  this;}
+	
 	private int  readAhead = 0;
-	private void readAhead(int n) {
-		readAhead = n;
-		gotch--;
-	}
+	private void readAhead(int n) {readAhead = n;}
+	
+	private int  gotch = 0;
+	public  int  gotch(){return gotch;}
 	
 	private int getCh( Reader is ) throws IOException {
 		int ch = is.read();
 		if (ch != -1) gotch++;
 		return ch; 
 	}
-	
-	private int  gotch = 0;
-	public  int  gotch(){return gotch;}
-	
-	private int  getChar() throws IOException {
-		int ch;
-		// &nbsp; == Non-breaking spaces... Â or &#160; ...
-		if (readAhead == 0) {
+	private int doAscii( Reader is ) throws IOException {
+		int ch = getCh( is );// read another
+		if (ch == '#') {
+			StringBuilder sb = new StringBuilder();
 			ch = getCh( is );
-			if (ch == 195) { // ... check 195-130 sequence... found in desktop page
+			while (ch != ';') {
+				sb.append( (char)ch );
+				ch = getCh( is );
+			}
+			try { // this breaks Apple's Founded value :-/
+				int i = Integer.parseInt( sb.toString() );
+				ch = i==160 ? ' ' : i; // 160 is nbsp
+			} catch (Exception x) {
+				ch = ' '; // unprintable?
+			}
+		} else {
+			readAhead( ch );
+			ch = '&';
+		}
+		return ch;
+	}
+	private int filterChar(int ch) throws IOException {
+		// &nbsp; == Non-breaking spaces... Â or &#160; ...
+		switch (ch) {
+			case 195: // ...195-130 sequence... in desktop Wikipedia page
 				ch = getCh( is );
 				if (ch == 130) {
 					ch = ' ';
@@ -76,7 +93,8 @@ public class TokenStream implements AutoCloseable {
 					readAhead( ch );
 					ch = 195;
 				}
-			} else if (ch == 194) { // ...check 194-160 sequence... found on mobile page
+				break;
+			case 194: // ...194-160 sequence... in mobile Wikipedia page
 				ch = getCh( is );
 				if (ch == 160) {
 					ch = ' ';
@@ -84,25 +102,26 @@ public class TokenStream implements AutoCloseable {
 					readAhead( ch );
 					ch = 194;
 				}
-			}
-		} else { // check "&#160;" sequence...
-			ch = readAhead; gotch++;
-			if (ch == '&') {
-				ch = getCh( is );// read another
-				if (ch == '#') {
-					while (ch != ';')
-						ch = getCh( is );
-					
-					readAhead = 0; // remove '&'
-					ch = ' '; // replace &#nnn; with space
-				} else {
-					readAhead( ch );
-					ch = '&';
-				}
-			} else
-				readAhead = 0;
+				break;
+			case '&':
+				ch = doAscii( is );
+				break;
+			case '•':
+				ch = ' ';
+				break;
+			default:
 		}
 		return ch;
+	}
+	private int  getChar() throws IOException {
+		int ch;
+		if (readAhead == 0) {
+			ch = getCh( is );
+		} else { // check "&#160;" sequence...
+			ch = readAhead;
+			readAhead = 0;
+		}
+		return filterChar( ch );
 	}
 	
 	private void doDigits( StringBuilder sb ) throws IOException {
@@ -190,7 +209,7 @@ public class TokenStream implements AutoCloseable {
 				else if ('"' == ch)
 					doDqString( strbuf );
 				
-				else if ('\'' == ch) // read SQ string
+				else if ('\'' == ch && doSqString) // read SQ string
 					doSqString( strbuf );
 			}
 			
@@ -327,53 +346,40 @@ public class TokenStream implements AutoCloseable {
 	//
 	public static void xmain( String[] args ) {
 		
-		String fname = "tmp.txt";
-		Audit.resume();
-		//Audit.on()
+		Audit.on();
 		String[] testStrings =
-			{	// non-breaking space is 1 char
-				"<td> Martin&#160;Wheatman</td>",
-				
-				// non-breaking space, here, is 2 chars
-				"mÂW",
-				
-				// there's an Â between 'aged' and '95' (10 chs)
-				"(aged 95)",
-
-				// here there isn't (9 chars)
-				"(aged 95)",
-				
-				"m–w",
-				
-				"m°N"
+			{	"George Ryan's <a href=\"/wiki/Payday_loan\" title=\"Payday loan\">payday loan</a> regulation's" //,
+					
+//				// non-breaking space is 1 char
+//				"<td> Martin&#160;Wheatman</td>",
+//				
+//				// non-breaking space, here, is 2 chars
+//				"mÂW",
+//				
+//				// there's an Â between 'aged' and '95' (10 chs)
+//				"(aged 95)",
+//
+//				// here there isn't (9 chars)
+//				"(aged 95)",
+//				
+//				"m–w",
+//				
+//				"m°N"
 			};
 		
 		audit.tracing( true );
 		audit.debugging( true );
 		
-		for (int i=0; i<testStrings.length; i++) {
+		for (String s: testStrings)
 			
-			Fs.stringToFile( fname, testStrings[ i ]);
-			
-			int size = 0;
-			try (TokenStream ts = new TokenStream(fname)) {
-				size = 0;
+			try (TokenStream ts =
+					new TokenStream( Origin.FROM_STRING, s ))
+			{
 				while (ts.hasNext()) {
 					Token t = ts.getNext();
 					Audit.log( "token: "+ t );
-
-					if (t.isEmpty())
-						Audit.log( "end of tx" );
-					else
-						size += ts.offset();
+					if (t.isEmpty()) Audit.log( "end of tx" );
 				}
 				
 			} catch (Exception ex) {/* ignore */}
-			
-			try (TokenStream ts = new TokenStream(fname )) {
-				ts.skip( size - 1 );
-				int ch = ts.getChar();
-				Audit.log( "last char = "+ ch + " >" + ((char)ch) +"< (skipped: "+ (size-1) +")");
-			} catch (Exception ex) {/* ignore */}
-		}
 }	}

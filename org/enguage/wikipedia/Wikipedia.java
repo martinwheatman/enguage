@@ -4,6 +4,8 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Trace;
 import org.enguage.util.html.Attribution;
+import org.enguage.util.html.HtmlText;
+import org.enguage.util.html.Paragraph;
 
 public class Wikipedia {
 	
@@ -37,10 +39,13 @@ public class Wikipedia {
 			
 			cmd = args.remove( 0 );
 			
-			Wikitext text = new Wikitext( fname );
+			HtmlText text = new HtmlText( fname );
 			Attribution.source( text.source() ); // e.g. 'wikipedia' -- tautology ?
 			
-			if (text.isaDisabiguationPage())
+			//If HTML still gets through, create attributes file...
+			//Fs.stringToFile( text.source()+"."+text.topic()+".txt", text.attrs().toString( "\n" ))
+			
+			if (Disambiguation.isaDisabiguationPage( text.attrs() ))
 				rc = Disambiguation.disambiguate( cmd, args, fname );
 	
 			else if (cmd.equals( "get" )) // get first sentence...

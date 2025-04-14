@@ -24,6 +24,7 @@ public class HtmlStream {
 	public HtmlStream( String fname ) {
 		filename = fname;
 		ts = new TokenStream( fname );
+		ts.doSqString( false );
 	}
 	
 	public void reset() {
@@ -80,7 +81,6 @@ public class HtmlStream {
 	}
 	// see also org/enguage/util/Text.java
 	public String getTextAsString() {
-		//trace.in( "getTextAsString" );
 		// double quotes: "\"""\"""'""'" -- don't dump
 		ts.dumpDoubleQuotes( false );
 		Strings text = new Strings();
@@ -93,7 +93,6 @@ public class HtmlStream {
 			}
 			text.add( token.space()+token.string() );
 		}
-		//trace.out( );
 		return text.toString( Strings.CONCAT );
 	}
 	public Strings getText() {
@@ -112,18 +111,11 @@ public class HtmlStream {
 	}
 	private Strings filterText() {
 		Strings text = new Strings();
+		
 		Strings tmp  = getText();
-		if (!tmp.isEmpty()) {
-			if (tmp.get( 0 ).equals("&") && tmp.size() == 4) {
-				String ch = tmp.get( 2 ); 
-				if (ch.equals( "40" ))
-					text.add( "(" );
-				else if (ch.equals( "41" ))
-					text.add( ")" );
-				// else ignore
-			} else
-				text.addAll( tmp );
-		}
+		if (!tmp.isEmpty())
+			text.addAll( tmp );
+		
 		return text;
 	}
 	private Strings skipTag( Html html ) {
@@ -136,7 +128,8 @@ public class HtmlStream {
 		}
 		return filterText(); // return any trailing text!
 	}
-	
+
+	private static final String STYLE_TAG_NAME = "style";
 	public Strings getContent( String name ) {
 		
 		Strings text = getText();
@@ -149,15 +142,15 @@ public class HtmlStream {
 			if (html.name().equals( "br" )) text.add( ";" );
 			
 			// skip style content
-			if (html.name().equals( "style" ))
+			if (html.name().equals( STYLE_TAG_NAME ))
 				getText(); // move to the next tag
 			
 			// skip hidden content
-			else if (html.attributes().contains( "style", "display:none" ))
+			else if (html.attributes().contains( STYLE_TAG_NAME, "display:none" ))
 				text.addAll( skipTag( html ));
 			
-			else if (html.name().equals(   "sup" ) ||
-					 html.name().equals( "style" ))
+			else if (html.name().equals(          "sup" ) ||
+					 html.name().equals( STYLE_TAG_NAME ))
 				skipTag( html );
 			
 			else

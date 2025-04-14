@@ -7,7 +7,7 @@ import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 
 import org.enguage.sign.interpretant.Felicity;
-import org.enguage.util.strings.Strings;
+import org.enguage.util.Strings;
 
 import java.io.File;
 import java.io.IOException;
