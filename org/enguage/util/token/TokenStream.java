@@ -36,7 +36,7 @@ public class TokenStream implements AutoCloseable {
 	}
 	
 	public void close() {
-		try {is.close();} catch (IOException ignore) {}
+		try {is.close();} catch (IOException ignore) {/*ignore*/}
 	}
 	// ************************************************************************
 	
@@ -62,6 +62,7 @@ public class TokenStream implements AutoCloseable {
 		return ch; 
 	}
 	private int doAscii( Reader is ) throws IOException {
+		// interpret: "&#8211;" as '-'
 		int ch = getCh( is );// read another
 		if (ch == '#') {
 			StringBuilder sb = new StringBuilder();
@@ -72,7 +73,13 @@ public class TokenStream implements AutoCloseable {
 			}
 			try { // this breaks Apple's Founded value :-/
 				int i = Integer.parseInt( sb.toString() );
-				ch = i==160 ? ' ' : i; // 160 is nbsp
+				switch (i) {
+					case   40: ch =  '('; break;
+					case   41: ch =  ')'; break;
+					case 8211: ch = 8211; break; // en-dash...
+					case 8212: ch = 8212; break; // any others?
+					default: ch = ' '; // plus, many unprintable chars!!
+				}
 			} catch (Exception x) {
 				ch = ' '; // unprintable?
 			}

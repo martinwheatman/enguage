@@ -75,8 +75,7 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
 #] What is the founded date of apple inc:
 #]		According to wikipedia , 
-#]			the founded date of apple inc is April 1 , 1976.
-#       ...49 years ago , in Los Altos , California , U . S ..
+#]			the founded date of apple inc is April 1 , 1976 49 years ago , in Los Altos , California , U . S ..
 
 #] When was apple inc founded : 
 #]		i don't understand , when was apple inc founded.
@@ -97,8 +96,8 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		According to wikipedia , "Capital and largest city" , 
 #]			"Official language" , "Special status" , "Ethnic groups ( 2022 est . )" ,
 #]			"Religion ( 2022 est . )" , "Demonym ( s )" , "Government" ,
-#]			"Prime Minister" ,
 #]			"President" ,
+#]			"Prime Minister" ,
 #]			"Knesset Speaker" , 
 #]			"Chief Justice" , "Legislature" , 
 #]			"Declaration of independence" ,
