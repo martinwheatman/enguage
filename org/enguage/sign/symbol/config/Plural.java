@@ -143,9 +143,7 @@ public class Plural {
 		return s;
 	}
 	public static Strings perform( Strings a ) {
-		if (null == a)
-			return Felicity.notOkay();
-		else if (a.get( 0 ).equals("exception") && a.size() == 3)
+		if (a.get( 0 ).equals("exception") && a.size() == 3)
 			addException( a.get( 1 ), a.get( 2 ));
 		else if (a.get( 0 ).equals("rule") && a.size() == 3)
 			addRule( a.get( 1 ), a.get( 2 ));

@@ -73,19 +73,19 @@ public class Value {
 			return deletedFile.renameTo( restoredFile );
 	}	}
 	
-	private static String usage( String cmd, String entity, String attr, Strings a ) {
+	private static Strings usage( String cmd, String entity, String attr, Strings a ) {
 		return usage( cmd +" "+ entity +" "+ attr +" "+ a.toString() );
 	}
-	private static String usage( String a ) {
+	private static Strings usage( String a ) {
 		audit.debug( "Usage: [set|get|add|exists|equals|delete] <ent> <attr>{/<attr>} [<values>...]\n"+
 				   "given: "+ a );
-		return Felicity.notOkay().toString();
+		return Felicity.notOkay("");
 	}
-	public static  Strings perform( Strings a ) {
+	public static Strings perform( Strings a ) {
 		// sa might be: [ "add", "_user", "need", "some", "beer", "+", "some crisps" ]
 		audit.in( "interpret", a.toString( Strings.CSV ));
 		a = a.normalise();
-		String rc = Felicity.okay().toString();
+		Strings rc = Felicity.okay();
 		if (a.size() > 2) {
 			
 			String       cmd = a.remove( 0 ); 
@@ -109,34 +109,42 @@ public class Value {
 					v.set( value );
 				
 				else if (cmd.equals( "equals" )) 
-					rc = v.equals( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
+					rc = v.equals( value ) ?
+							Felicity.okay() :
+								Felicity.notOkay("it does not equal "+ value);
 				
 				else if (cmd.equals( "contains" ))
-					rc = v.contains( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
-				
+					rc = v.contains( value ) ? 
+							Felicity.okay() :
+								Felicity.notOkay("it does not contain "+ value);
 				else
 					usage( cmd, entity, attribute, a );
 				
 			} else {
 				if (cmd.equals( "get" ))
-					rc = v.get();
+					rc = new Strings( v.get() );
 				
 				else if (cmd.equals( "unset" ))
 					v.unset();
 				
 				else if (cmd.equals( "isSet" ))
-					rc = v.isSet() ? Felicity.okay().toString() : Felicity.notOkay().toString();
+					rc = v.isSet() ?
+							Felicity.okay( entity +" "+ attribute +" is set" ) :
+								Felicity.notOkay( entity +" "+ attribute +" is not set" );
 				
 				else if (cmd.equals( "delete" ))
 					v.ignore();
 				
 				else if (cmd.equals( "undelete" ))
-					rc = v.restore() ? Felicity.okay().toString() : Felicity.notOkay().toString() ;
+					rc = v.restore() ?
+							Felicity.okay( entity +" "+ attribute +" undeleted" ) :
+								Felicity.notOkay( "cannot undelete "+ entity +" "+ attribute );
 				
 				else if (cmd.equals( "exists" ))
 					// could check to see if it contains <attribute>?
-					rc = v.exists()  ? Felicity.okay().toString() : Felicity.notOkay().toString() ;
-				
+					rc = v.exists()  ?
+							Felicity.okay( entity +" "+ attribute +" exists" ) :
+								Felicity.notOkay( entity +" "+ attribute +" does not exist" );
 				else 
 					rc = usage( cmd, entity, attribute, a );
 			}
@@ -152,7 +160,7 @@ public class Value {
 		else
 			Test.pass();
 	}
- 	public static void main( String[] args ) {
+ 	public static void xmain( String[] args ) {
 		Overlay.set( Overlay.get());
 		Overlay.attach( NAME );
 		test( "set martin name martin j wheatman", "TRUE" );

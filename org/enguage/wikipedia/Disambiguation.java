@@ -101,7 +101,7 @@ public class Disambiguation {
 		}
 		return trace.out( strs.toString() );
 	}
-	public static Attributes doHtml( org.enguage.util.html.HtmlStream hs ) {
+	public static Attributes doHtml( HtmlStream hs ) {
 			Attributes as = new Attributes();
 			Html html = hs.getHtml();
 			boolean parasfound = false;  // 'Contents' header is before paras

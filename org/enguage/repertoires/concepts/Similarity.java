@@ -2,6 +2,7 @@ package org.enguage.repertoires.concepts;
 
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -46,9 +47,9 @@ public class Similarity {
 	public  static Strings perform( Strings cmds ) {
 		// e.g. ["create", "want", "need"]
 		audit.in( "interpret", "cmds="+ cmds );
-		Strings rc = Felicity.notOkay();
-		int     sz = cmds.size();
-		if (sz > 0) {
+		Strings rc = Felicity.notOkay( "no "+ NAME +" commands given" );
+		if (!cmds.isEmpty()) {
+			int     sz = cmds.size();
 			String cmd = cmds.remove( 0 );
 			rc = Felicity.okay();
 			
@@ -71,7 +72,7 @@ public class Similarity {
 			else if (cmd.equals( "recall" ))
 				similarities = new Attributes( Variable.get( NAME ));
 			
-			else rc = Felicity.notOkay();				
+			else rc = Perform.unknownCommand( cmd, NAME );				
 		}
 		audit.out( rc );
 		return rc;

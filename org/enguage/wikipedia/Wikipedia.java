@@ -56,7 +56,7 @@ public class Wikipedia {
 							).sentence( 0 )
 						 );
 			else
-				rc = Felicity.notOkay( "wikipedia wikitext get <topic>" );
+				rc = Felicity.notOkay( "wikipedia text get <topic>" );
 		
 		} else if (cmd.equals( "infobox" )) {
 			

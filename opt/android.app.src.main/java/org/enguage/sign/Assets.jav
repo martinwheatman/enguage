@@ -45,7 +45,7 @@ public class Assets {
 	 * this expeirmental code operated the torch...
 	 */
 	public static Strings perform( Strings cmds ) {
-		Strings rc = Felicity.notOkay();
+		Strings rc = Felicity.notOkay( "no assets parameters passed" );
 		if (!cmds.isEmpty()) {
 
 			String cmd = cmds.remove( 0 );
@@ -120,7 +120,7 @@ public class Assets {
 
 				}
 			} else {
-				rc = Felicity.notOkay("device is not 'torch' or 'light'" );
+				rc = Perform.unknownCommand( cmd, NAME );
 			}
 		}
 		return rc;

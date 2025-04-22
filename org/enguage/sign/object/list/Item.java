@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.sign.symbol.when.Moment;
@@ -289,25 +290,25 @@ public class Item {
 	// ------------------------------------------------------------------------
 	public static Strings perform( Strings cmds ) {
 		audit.in( "interpret", "cmds="+ cmds );
-		Strings rc = Felicity.notOkay();
+		Strings rc = Felicity.notOkay( "no commands recieved by item" );
 		if (!cmds.isEmpty()) {
 			
 			rc = Felicity.okay();
 			String one = cmds.remove( 0 );
 			
-			if (one.equals( "ungroup" ))
+			if (one.equals( "ungroup" )) {
 				if (cmds.isEmpty())
 					groupOn( "" );
 				else
-					rc = Felicity.notOkay();
+					rc = Felicity.notOkay( "no parameter given for ungroup" );
 
-			else if (one.equals( "groupby" ))
+			} else if (one.equals( "groupby" )) {
 				if (cmds.isEmpty())
-					rc = Felicity.notOkay();
+					rc = Felicity.notOkay( "no parameter given for ungroup" );
 				else
 					groupOn( ""+cmds );
 					
-			else if (cmds.size() == 2) {
+			} else if (cmds.size() == 2) {
 
 				String two = cmds.remove( 0 );
 				String thr = cmds.remove( 0 );
@@ -325,9 +326,9 @@ public class Item {
 					stuffIs( new Strings( Strings.stripQuotes( thr )));
 					
 				else
-					rc = Felicity.notOkay();
+					rc = Perform.unknownCommand( one, NAME );
 			} else
-				rc = Felicity.notOkay();
+				rc = Perform.unknownCommand( one, NAME );
 		}
 		audit.out( rc );
 		return rc;

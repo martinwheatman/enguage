@@ -177,10 +177,9 @@ public class Overlay {
 			
 			countOverlays();
 		}
-		if (highest < 0) {
-			audit.debug( "Overlay: No such series: "+ userId );
-			rc = Felicity.notOkay();
-		}
+		if (highest < 0)
+			rc = Felicity.notOkay( "no such series" );
+		
 		return rc;
 	}
 	public static  void    detach() {
@@ -346,7 +345,7 @@ public class Overlay {
 			commit();
 		
 		else
-			return Felicity.notOkay();
+			return Perform.unknownCommand( value, NAME );
 		
 		return Felicity.okay();
 	}
@@ -371,7 +370,7 @@ public class Overlay {
 		                 +Audit.indent() +"     : save\n"
 		                 +Audit.indent() +"     : count\n"
 		                 +Audit.indent() +"given: "+ argv.toString( Strings.CSV ));
-		return Felicity.notOkay();
+		return Perform.unknownCommand( ""+argv, NAME );
 	}
 	public static Strings perform( Strings argv ) {
 		
@@ -391,7 +390,7 @@ public class Overlay {
 		else if (cmd.equals( "start"  ) && (1 == argc ))
 			startTxn();
 			
-		else if (cmd.equals( "undo"  ) && (1 == argc))
+		else if (cmd.equals(   "undo"  ) && (1 == argc))
 			undoTxn();
 			
 		else if (cmd.equals( "destroy"  ) && (1 == argc))

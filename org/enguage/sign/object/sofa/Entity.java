@@ -96,7 +96,8 @@ public class Entity {
 			String ent = argv.remove( 0 );
 			
 			if (cmd.equals( "exists" )) 
-				rc = exists( ent ) ? Felicity.okay() : Felicity.notOkay();
+				rc = exists( ent ) ? Felicity.okay(ent+" exists") :
+					Felicity.notOkay(ent+" does not exist");
 			
 			else
 				rc = ((cmd.equals(    "create" ) &&  create( ent )) ||
@@ -105,7 +106,7 @@ public class Entity {
 					  (cmd.equals(    "rename" ) &&  rename( ent, argv.remove( 0 ))) ||
 					  (cmd.equals(    "ignore" ) &&  ignore( ent )) ||
 					  (cmd.equals(   "restore" ) && restore( ent ))    )
-				? Felicity.okay() : Felicity.notOkay();
+				? Felicity.okay() : Felicity.notOkay( cmd +" "+ ent +" failed" );
 		} else
 			Audit.log(
 					"Usage: entity [create|exists|rename|ignore|delete] <entName> [<newName>]\n"+

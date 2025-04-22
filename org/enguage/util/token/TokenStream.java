@@ -59,7 +59,7 @@ public class TokenStream implements AutoCloseable {
 	private int getCh( Reader is ) throws IOException {
 		int ch = is.read();
 		if (ch != -1) gotch++;
-		return ch; 
+		return ch;
 	}
 	private int doAscii( Reader is ) throws IOException {
 		// interpret: "&#8211;" as '-'

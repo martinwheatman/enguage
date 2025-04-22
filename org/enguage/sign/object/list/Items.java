@@ -49,11 +49,15 @@ public class Items extends ArrayList<Item> {
 				audit.error( "unknown token in Xml file: "+ tmp );
 	}	}
 	private String toXml() {
-		String list = "";
-		for (Item item : this)
-			list += item.toXml()+"\n      ";
+		String list;
+		{	StringBuilder sb = new StringBuilder();
+			for (Item item : this)
+				sb.append( item.toXml()+"\n      " );
+			list = sb.toString();
+		}
 		return "<"+value.name()+ attrs.toString() +(list.equals("") ? "/" : ">"+ list +"</"+value.name()) +">";
 	}
+	@Override
 	public  String toString() { return toString( null ); }
 	private String toString( Item pattern ) { // to Items class!
 		audit.in( "toString", "item="+ (pattern==null?"ALL":pattern.toXml()));
@@ -222,7 +226,7 @@ public class Items extends ArrayList<Item> {
 	 * Returns number removed: existing - to be removed.
 	 */
 	private String removeQuantity( Item tbr, boolean exact ) {
-		String rc = Felicity.notOkay().toString();
+		String rc = null;
 		audit.in("removeQuantity", "item="+ tbr.toXml() +", exact="+ (exact?"T":"F"));
 		
 		int n;
@@ -252,9 +256,10 @@ public class Items extends ArrayList<Item> {
 				 *	// i need 37 milks/i have milk
 				 */
 				rc = tbr.toString(); // prepare return value
-				
 		}
-		if (!rc.equals( Felicity.notOkay().toString() ))
+		if (rc == null )
+			rc = Felicity.notOkay( "removing quantity of "+ tbr.name() ).toString();
+		else
 			value.set( toXml() ); // put list back...
 		return audit.out( rc );
 	}
@@ -270,7 +275,7 @@ public class Items extends ArrayList<Item> {
 		value.set( toXml() );
 		return audit.out( Felicity.okay().toString() );
 	}
-	static public Strings perform( Strings sa ) {
+	public static Strings perform( Strings sa ) {
 		
 		// first dereference 2nd and 3rd parameters
 		sa = Attribute.expand23( sa );
@@ -304,7 +309,7 @@ public class Items extends ArrayList<Item> {
 		 * in it which means the first (or last) param of each component 
 		 * needs to be converted, and the operation called for each.
 		 */
-		Strings rc = Felicity.notOkay();
+		Strings rc = Felicity.notOkay( "something went wrong in with an items command" );
 		audit.in( "perform", sa.toString());
 		
 		String	cmd = sa.remove( 0 ),
@@ -339,9 +344,10 @@ public class Items extends ArrayList<Item> {
 
 			if (Transitive.are( from.name(), to.name() ))
 				rc = list.isLinked( from, to )
-						? Felicity.okay() : Felicity.notOkay();
+						? Felicity.okay( from +" is linked to "+ to )
+								: Felicity.notOkay( from +"is not linked to "+ to );
 			else {
-				rc = Felicity.notOkay();
+				rc = Felicity.notOkay( "they are not linked" );
 				for (Item li : list)
 					if (li.attributes().contains( from, to )) {
 						rc = Felicity.okay();
@@ -349,8 +355,8 @@ public class Items extends ArrayList<Item> {
 			}		}
 
 		} else {
-			Strings paramsList = new Strings( sa ),
-			        rca        = new Strings();
+			Strings paramsList = new Strings( sa );
+			Strings rca        = new Strings();
 			
 			for (Strings params : paramsList.divide( "and" )) {
 				
@@ -361,7 +367,7 @@ public class Items extends ArrayList<Item> {
 						if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 					} else {
 						rca = new Strings();
-						rca.add( Felicity.notOkay().toString() );
+						rca.add( Felicity.notOkay( item.name() +" does not exist" ).toString() );
 						break;
 					}
 					
@@ -370,7 +376,7 @@ public class Items extends ArrayList<Item> {
 						if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 					} else {
 						rca = new Strings();
-						rca.add( Felicity.notOkay().toString() );
+						rca.add( Felicity.notOkay( item.name() +" exists" ).toString() );
 						break;
 					}
 					
@@ -379,7 +385,7 @@ public class Items extends ArrayList<Item> {
 							if (rca.size() == 0) rca.add( Felicity.okay().toString() );
 						} else {
 							rca = new Strings();
-							rca.add( Felicity.notOkay().toString() );
+							rca.add( Felicity.notOkay(item +" is not matched").toString() );
 							break;
 						}
 						
@@ -431,16 +437,17 @@ public class Items extends ArrayList<Item> {
 			}
 			// some (e.g. get) may have m-values, some (e.g. exists) only one
 			rc = rca.size() == 0 ?
-					Felicity.notOkay() : new Strings( rca.toString( Config.andListFormat()));
+					Felicity.notOkay( "no items found" ) :
+						new Strings( rca.toString( Config.andListFormat()));
 		}
 		return audit.out( rc );
 	}
 	// ----------------------------------------------------------------------------------
 	// params( "one two = three" ]) => [ "one", "two=three" ]
-	static public Strings params( String s ) {
+	public static Strings params( String s ) {
 		return new Strings( s ).contract( "+=" ).contract( "-=" ).contract( "=" );
 	}
-	static public void test( int id, String cmd, String result ) {
+	public static void test( int id, String cmd, String result ) {
 		Strings s = Items.perform( params( cmd ));
 		if (!result.equals( "" ) && !s.equals( new Strings( result )))
 			audit.FATAL(
@@ -453,11 +460,11 @@ public class Items extends ArrayList<Item> {
 		else
 			Test.pass( result );
 	}
-	static public void test( int id, String cmd ) { test( id, cmd, "" );}
-	static public void test( String cmd ) { test( -1, cmd, "" );}
-	static public void test( String cmd, String result ) {test( -1, cmd, result );}
+	public static void test( int id, String cmd ) { test( id, cmd, "" );}
+	public static void test( String cmd ) { test( -1, cmd, "" );}
+	public static void test( String cmd, String result ) {test( -1, cmd, result );}
 	
-	public static void main( String[] argv ) {
+	public static void xmain( String[] argv ) {
 		
 		Items l = new Items( "martin", "needs" );
 		l.append( new Item( new Strings( "coffee   unit='cup' quantity='1' locator='from' location='Sainsburys'"   )));

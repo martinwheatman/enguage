@@ -5,6 +5,7 @@ import org.enguage.repertoires.concepts.Concept;
 import org.enguage.repertoires.concepts.Similarity;
 import org.enguage.sign.Assets;
 import org.enguage.sign.Sign;
+import org.enguage.sign.factory.Spoken;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.intentions.Reply;
@@ -37,6 +38,9 @@ public class Perform {
 	
 	private static final Audit audit = new Audit( "Perform" );
 	
+	public static Strings unknownCommand( String name, String ctx ) {
+		return Felicity.notOkay( name +" is an unknown "+ ctx +" command" );
+	}
 	public  static Strings interpret( Strings a ) {
 		if (a.isEmpty()) {
 			audit.error("Perform interpret: not enough params: "+ a.toString());
@@ -52,14 +56,14 @@ public class Perform {
 				case Item       .ID: return        Item.perform( Attribute.expand23( a ));
 				case Link       .ID: return        Link.perform(                     a  );
 				case Http       .ID: return        Http.perform(                     a  );
-				case Sign       .ID: return        Sign.perform( Attribute.expand(   a ));
 				case Audit      .ID: return       Audit.perform( Attribute.expand(   a ));
 				case Items      .ID: return       Items.perform(                     a  );
 				case Value      .ID: return       Value.perform( Attribute.expand23( a ));
 				case Where      .ID: return       Where.perform( Attribute.expand23( a ));
-				case Plural     .ID: return      Plural.perform( Attribute.expand23( a ));
 				case Assets     .ID: return      Assets.perform( Attribute.expand(   a ));
 				case Entity     .ID: return      Entity.perform( Attribute.expand23( a ));
+				case Plural     .ID: return      Plural.perform( Attribute.expand23( a ));
+				case Sign       .ID: return      Spoken.perform( Attribute.expand(   a ));
 				case Concept    .ID: return     Concept.perform( Attribute.expand23( a ));
 				case Pronoun    .ID: return     Pronoun.perform( Attribute.expand23( a ));
 				case Context    .ID: return     Context.perform( Attribute.expand23( a ));
@@ -76,9 +80,9 @@ public class Perform {
 				case Repertoires.ID: return Repertoires.perform(                     a  );
 				default :
 					audit.error( "Perform interpret: "+ type +".ID should be set to "+ Strings.hash( type ));
-					return Felicity.notOkay();
+					return Perform.unknownCommand( type, "perform" );
 		}	}
-		return Felicity.notOkay();
+		return Felicity.notOkay( "no parameters provided to perform" );
 	}
 	private static final String ARGS = "args=";
 	

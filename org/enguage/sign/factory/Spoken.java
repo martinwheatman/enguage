@@ -6,10 +6,11 @@ import java.util.Locale;
 import org.enguage.repertoires.Repertoires;
 import org.enguage.repertoires.concepts.Concept;
 import org.enguage.sign.Sign;
+import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.Hook;
 import org.enguage.sign.interpretant.Intention;
-import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
@@ -149,10 +150,10 @@ public class Spoken {
 				&& !reply.get( Felicity.okay().size()).equals(","))
 			reply.add( Felicity.okay().size(), "," );
 		
-		else if (reply.size() > Felicity.notOkay().size()
-				&& reply.begins( Felicity.notOkay())
-				&& !reply.get( Felicity.notOkay().size()).equals(","))
-			reply.add( Felicity.notOkay().size(), "," );
+		else if (reply.size() > Felicity.Type.SOZ.value().size()
+				&& reply.begins( Felicity.Type.SOZ.value())
+				&& !reply.get( Felicity.Type.SOZ.value().size()).equals(","))
+			reply.add( Felicity.Type.SOZ.value().size(), "," );
 		
 		else if (reply.size() > Felicity.yes().size()
 				&& reply.begins( Felicity.yes())
@@ -318,7 +319,7 @@ public class Spoken {
 			doFinally( args, isThen, isElse, isYes, isNo );
 			
 		else {
-			rc = Felicity.notOkay( cmd +" is an unknown command" );
+			rc = Perform.unknownCommand( cmd, NAME );
 			audit.error( "Unknown Sign.interpret() command: "+ cmd );
 		}
 		audit.out( rc );

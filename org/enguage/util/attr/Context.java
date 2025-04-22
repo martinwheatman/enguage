@@ -3,6 +3,7 @@ package org.enguage.util.attr;
 import java.util.ArrayList;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 /** Context: a list of attributes, so a list of list of attribute
@@ -12,7 +13,8 @@ import org.enguage.util.audit.Audit;
  *  We request one and get 123, five and get 789, or thr and get 789.
  */
 public class Context {
-	static Audit audit = new Audit( "Context" );
+	private static String NAME = "Context";
+	private static Audit audit = new Audit( NAME );
 	
 	public  static final int ID = 42758506; // "context"???
 	
@@ -42,14 +44,16 @@ public class Context {
 	}
 	public  static Strings perform( Strings a ) {
 		audit.in( "interpret", "a="+ a );
-		Strings rc = new Strings( Felicity.notOkay().toString() );
+		Strings rc = Felicity.notOkay( "too few parameters given to context perform");
 		if (a.size() > 1) {
 			String cmd = a.remove( 0 );
 			if (cmd.equals( "add" )) {
 				String name = a.remove( 0 );
 				append( new Attribute( name, a.toString() ));
 				rc = new Strings( Felicity.okay().toString() );
-		}	}
+			} else
+				rc =  Perform.unknownCommand( cmd, NAME );
+		}
 		return audit.out( rc );
 	}
 	public  static String valueOf() {
@@ -58,10 +62,10 @@ public class Context {
 			sb.append( context.toString() );
 		return sb.toString();
 	}
-	public static void main( String args[]) {
-		audit.debug( "hello there, "+ get( "martin" ) );
-		push( new Attributes().add( "martin", "world" ));
-		audit.debug( "hello there, "+ get( "martin" ) );
+	
+	// --- test code
+	public static void xmain( String[] args) {
+		push( new Attributes().add( "herro", "martin" ));
 		push( new Attributes().add( "hello", "there" ));
-		audit.debug( "ctx>>>"+ valueOf() );
+		Audit.log( "ctx>>>"+ valueOf() );
 }	}

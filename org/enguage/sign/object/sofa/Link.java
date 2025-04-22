@@ -54,10 +54,10 @@ public class Link {
 				"given: "+ a );
 	}
 	public static Strings perform( Strings args ) {
-		audit.in( "interpret", "["+ args.toString( Strings.CSV ) +"]" ); 
-		Strings rc = Felicity.notOkay();
+		audit.in( "perform", "["+ args.toString( Strings.CSV ) +"]" ); 
+		Strings rc = Felicity.notOkay( "unable to perform link command" );
 		int argc = args.size();
-		if (argc >= 3 || argc <= 5) {
+		if (argc >= 3 && argc <= 5) {
 			rc = Felicity.okay();
 			String	cmd    = args.remove( 0 );
 			String	entity = args.remove( 0 );
@@ -71,15 +71,19 @@ public class Link {
 			if (Attribute.isAttribute( target )) target = new Attribute( target ).value();
 					
 			if (cmd.equals("set") || cmd.equals( "create" ))
-				rc = new Value( entity, attr+EXT ).set( target ) ? Felicity.okay() : Felicity.notOkay();
+				rc = new Value( entity, attr+EXT ).set( target ) ?
+						Felicity.okay( "created "+ entity+ " "+ attr ) :
+							Felicity.notOkay( "unable to create "+ entity +" "+ attr );
 				
 			else if (cmd.equals("get"))
 				rc = new Strings( new Value( entity, attr+EXT ).get());
 				
 			else if (cmd.equals("exists"))
 				rc = (target.equals( "" ) ?
-						new Value( entity, attr+EXT ).exists() ? Felicity.yes() : Felicity.no()
-						: exists( entity, attr+EXT, target ) ? Felicity.yes() : Felicity.no());
+						new Value( entity, attr+EXT ).exists() ?
+								Felicity.yes() : Felicity.no()
+						: exists( entity, attr+EXT, target ) ?
+								Felicity.yes() : Felicity.no());
 				
 			else if (cmd.equals("delete"))
 				if (target.equals( "" ) ||
@@ -87,10 +91,12 @@ public class Link {
 					new Value( entity, attr+EXT ).ignore();
 			
 				else
-					rc =  Felicity.notOkay();
+					rc =  Felicity.notOkay("problems deleting "+ entity +"'s "+ target );
 				
 			else if (cmd.equals("attribute"))
-				rc = attribute( entity, attr, target, value ) ? Felicity.okay(): Felicity.notOkay();
+				rc = attribute( entity, attr, target, value ) ?
+						Felicity.okay( entity+" "+attr+" exists ") :
+							Felicity.notOkay( entity+" "+attr+" does not exist" );
 			
 			else
 				usage( "cmd="+ cmd +", ent="+ entity +", attr="+ attr +", [ "+ args +" ]" );
@@ -106,7 +112,7 @@ public class Link {
 			Test.pass();
 		return reply;
 	}
-	public static void main( String args[] ) {
+	public static void xmain( String[] args ) {
 		
 		Fs.root( null );
 		
@@ -127,7 +133,7 @@ public class Link {
 		
 		new Value( "person", "age" ).set( "42" );
 		test( "attribute martin isa age 42",     Felicity.okay().toString() );
-		test( "attribute martin isa age 55",     Felicity.notOkay().toString() );
+		test( "attribute martin isa age 55",     Felicity.notOkay("").toString() );
 			
 		Test.passed();
 }	}

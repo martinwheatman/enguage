@@ -36,7 +36,6 @@ public class Transitive {
 		audit.in( "interpret", args.toString() );
 		Strings rc = new Strings( Perform.S_IGNORE );
 		if (args.size() > 1) {
-			rc = Felicity.notOkay();
 			String cmd = args.remove( 0 );
 			if (cmd.equals( "add" )) {
 				int sz = args.size();
@@ -48,7 +47,9 @@ public class Transitive {
 				if (sz == 1)
 					addConcepts( args );
 				rc = Felicity.okay();
-		}	}
+			} else
+				rc = Perform.unknownCommand( cmd, NAME );
+		}
 		return audit.out( rc );
 	}
 	public static void main( String[] args ) {

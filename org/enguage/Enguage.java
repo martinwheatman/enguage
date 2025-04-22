@@ -35,9 +35,9 @@ public class Enguage {
 	private static Shell   shell   = new Shell( "Enguage", COPYRIGHT );
 	public  static Shell   shell() {return shell;}
 	
-	private boolean imagined = false;
-	public  boolean imagined() {return imagined;}
-	public  void    imagined( boolean img ) {imagined = img;}
+	private        boolean imagined = false;
+	public         boolean imagined() {return imagined;}
+	public         void    imagined( boolean img ) {imagined = img;}
 		
 	public  Enguage() {this( RW_SPACE );}
 	public  Enguage( String root ) {

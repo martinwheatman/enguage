@@ -125,7 +125,7 @@ public class Where {
 			else if (cmd.equals( "locator" ))
 				locatorIs( Attribute.value( args ));
 			else
-				rc = Felicity.notOkay();
+				rc = Perform.unknownCommand( cmd, NAME );
 		}
 		//audit.out( rc )
 		return rc;

@@ -1,14 +1,11 @@
 package org.enguage.sign;
 
-import org.enguage.sign.factory.Spoken;
 import org.enguage.sign.interpretant.Intention;
 import org.enguage.sign.interpretant.Intentions;
-import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Temporal;
 import org.enguage.sign.symbol.pattern.Frag;
 import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.sign.symbol.where.Where;
-import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.sys.Fs;
@@ -136,15 +133,4 @@ public class Sign {
 	public String  toLine() {return toString( false ) + "\n";}
 	public boolean toFile( String fname ){return Fs.stringAppendFile( fname, toLine());}
 	public void    toFile() {Fs.stringToFile( pattern.toFilename(), toLine());}
-
-	/*  -----------------------------------------------------------------------
-	 *  'Sign' commands are fielded by 'spoken' SignBuilder factory, to
-	 *  work upon the sign under construction.
-	 */
-	public static Strings perform( Strings args ) {
-		
-		if (args.isEmpty())
-			return new Strings( Felicity.notOkay().toString());
-		
-		return Spoken.perform( args );
-}	}
+}

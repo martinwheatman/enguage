@@ -88,7 +88,6 @@ public class Colloquial {
 	}
 	static public Strings interpret( String  a ) { return perform( new Strings( a )); }
 	static public Strings perform( Strings a ) {
-		if (null == a) return Felicity.notOkay();
 		//audit.in( "interpret", a.toString( Strings.CSV ));
 		
 		// expand 2nd and 3rd attribute parameters

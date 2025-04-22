@@ -1,6 +1,7 @@
 package org.enguage.sign.symbol.pronoun;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.config.Plural;
 import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
@@ -15,21 +16,21 @@ public class Pronoun {
 	private static final Audit audit = new Audit( NAME );
 	
 	// hard-coded three dimensions...
-	public  static final    int SUBJECTIVE  = 0;
-	public  static final    int  OBJECTIVE  = 1;
-	public  static final    int POSSESSIVE  = 2;
+	public  static final    int    SUBJECTIVE = 0;
+	public  static final    int     OBJECTIVE = 1;
+	public  static final    int    POSSESSIVE = 2;
 	
-	public  static final    int    SINGULAR = 0;
-	public  static final    int      PLURAL = 1;
+	public  static final    int      SINGULAR = 0;
+	public  static final    int        PLURAL = 1;
 	
-	public  static final String    singular = "singular";
-	public  static final String      plural = "plural";
+	public  static final String   S_SINGGULAR = "singular";
+	public  static final String      S_PLURAL = "plural";
 	
-	public  static final String  subjective = "subjective";
-	public  static final String   objective = "objective";
-	public  static final String subjectives = "subjectives";
-	public  static final String  objectives = "objectives";
-	public  static final String  possessive = "possessive";
+	public  static final String  S_SUBJECTIVE = "subjective";
+	public  static final String   S_OBJECTIVE = "objective";
+	public  static final String S_SUBJECTIVES = "subjectives";
+	public  static final String  S_OBJECTIVES = "objectives";
+	public  static final String  S_POSSESSIVE = "possessive";
 		
 	private static int plurality( String name ) {
 		return !possessive( name ) && !Plural.isSingular( name ) ? PLURAL : SINGULAR;
@@ -160,22 +161,22 @@ public class Pronoun {
 	//
 	private static Strings set( Strings sa ) {
 		// the masculine personal objective pronoun is him =>
-		//    set([ "objective", "singular", "masculine", "him" ]);
-		Strings rc = Felicity.notOkay();
+		//    set([ "objective", "singular", "masculine", "him" ])
+		Strings rc = Felicity.notOkay( "something went wrong in setting pronouns");
 		if (sa.size() == 4) {
 			int so = -1, mfn = -1, sp = -1;
 			rc = Felicity.okay();
 			while (sa.size() > 1) {
 				String s = sa.remove( 0 );
-				if (s.equals( singular ))
+				if (s.equals( S_SINGGULAR ))
 					sp = SINGULAR;
-				else if (s.equals( plural ))
+				else if (s.equals( S_PLURAL ))
 					sp = PLURAL;
-				else if (s.equals( possessive ))
+				else if (s.equals( S_POSSESSIVE ))
 					so = POSSESSIVE;
-				else if (s.equals( objective ))
+				else if (s.equals( S_OBJECTIVE ))
 					so = OBJECTIVE;
-				else if (s.equals( subjective ))
+				else if (s.equals( S_SUBJECTIVE ))
 					so = SUBJECTIVE;
 				else if (s.equals( Gendered.personal ))
 					mfn = Gendered.PERSONAL;
@@ -186,7 +187,7 @@ public class Pronoun {
 				else if (s.equals( Gendered.neutral ))
 					mfn = Gendered.NEUTRAL;
 				else {
-					rc = Felicity.notOkay();
+					rc = Felicity.notOkay( s +" is not a pronoun");
 					break;
 			}	}
 			if (rc.equals( Felicity.okay() ) && so != -1 && sp != -1 && mfn != -1)
@@ -197,23 +198,23 @@ public class Pronoun {
 	private static Strings name (String name, String value) {
 		// e.g. name subjectives subjects
 		Strings rc = Felicity.okay();
-		if (name.equals( subjective ))
+		if (name.equals( S_SUBJECTIVE ))
 			subjective( value );
 		
-		else if (name.equals( subjectives ))
+		else if (name.equals( S_SUBJECTIVES ))
 			subjectives( value );
 		
-		else if (name.equals( objective ))
+		else if (name.equals( S_OBJECTIVE ))
 			objective( value );
 		
-		else if (name.equals( objectives ))
+		else if (name.equals( S_OBJECTIVES ))
 			objectives( value );
 		
-		else if (name.equals( possessive ))
+		else if (name.equals( S_POSSESSIVE ))
 			possessive( value );
 		
 		else
-			rc = Felicity.notOkay();
+			rc = Felicity.notOkay( name +" is not a pronoun type" );
 
 		return rc;
 	}
@@ -222,22 +223,21 @@ public class Pronoun {
 		//      (pronoun) set OBJECTIVE PLURAL MASCULINE him
 		//      (pronoun) name subjectives [subjects]
 		audit.in( "interpret", ""+ sa );
-		Strings rc = Felicity.notOkay();
-		int sz = sa.size();
-		if (sz > 0) {
+		Strings rc = Felicity.okay();
+		if (!sa.isEmpty()) {
 			rc = Felicity.okay();
 			String cmd = sa.remove( 0 );
 			if (cmd.equals("set" ))
 				rc = set( sa );
 			else if (cmd.equals( "add" ))
 				rc = Gendered.add( sa );
-			else if (cmd.equals( "name" ))
-				if (1==sz) // original size!
-					rc = Felicity.notOkay(); // just cmd
+			else if (cmd.equals( "name" )) {
+				if (sa.isEmpty()) // original size!
+					rc = Felicity.notOkay( " unnamed pronoun type" ); // just cmd
 				else
 					name( sa.get( 0 ), sa.get( 1 ));
-			else
-				rc = Felicity.notOkay();
+			} else
+				rc = Perform.unknownCommand( cmd, NAME );
 		}
 		return audit.out( rc );
 	}
@@ -254,7 +254,6 @@ public class Pronoun {
 	}
 	private static String get( String name, String value ) {
 		// N.B value is only used in get to deref pronoun table!
-		//audit.in( "get", name + (isPronoun(value)?" (pronoun="+ value +")":""));
 		int os = nameOs( name );
 		return os != -1 && isPronoun( value ) ?
 				values[os][plurality( value )][Gendered.valueMfn( value )]
@@ -294,7 +293,7 @@ public class Pronoun {
 	}
 	private static void testInterpret( String u ) { perform( new Strings( u ));}
 	
-	public  static void main( String[] args ) {
+	public  static void xmain( String[] args ) {
 		
 		testInterpret( "set singular subjective neutral they" );
 		audit.debug( "pronoun: "+ pronouns[SUBJECTIVE][SINGULAR][Gendered.NEUTRAL]);

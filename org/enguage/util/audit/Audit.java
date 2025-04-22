@@ -4,10 +4,12 @@ import java.util.GregorianCalendar;
 
 import org.enguage.repertoires.Repertoires;
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.util.Strings;
 
 public class Audit {
-	private static final Audit audit = new Audit( "Audit" );
+	private static final String NAME = "Audit";
+	private static final Audit audit = new Audit( NAME );
 	
 	public  static final int            ID = 829030;
 	private static       Strings funcNames = new Strings( "zeroStack" );
@@ -181,10 +183,10 @@ public class Audit {
 					hideSignsOnFatal();				
 				
 			} else
-				rc = Felicity.notOkay();
+				rc = Perform.unknownCommand( cmd, NAME );
 		}			
 
-		return audit.out( rc) ;
+		return audit.out( rc );
 	}
 	
 	// === title/underline

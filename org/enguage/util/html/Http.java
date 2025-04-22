@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import org.enguage.sign.interpretant.Felicity;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
@@ -121,10 +122,11 @@ public class Http implements AutoCloseable {
 	}
 	public static Strings perform( Strings cmds ) {
 		// e.g. http get X from Y
+		Strings rc;
+		
 		trace.in( "perform", "cmds="+ cmds.toString(Strings.DQCSV) );
 		expandParameters( cmds.listIterator());
 		
-		Strings rc = Felicity.notOkay();
 		String cmd = cmds.remove(0);
 		
 		cmds.remove(cmds.size()-2); // remove 'from'
@@ -136,6 +138,9 @@ public class Http implements AutoCloseable {
 		
 		else if (cmd.equals( "get" ))
 			rc = doGet( cmds, location, url );
+		
+		else
+			rc = Perform.unknownCommand( cmd, NAME );
 		
 		trace.out( rc );
 		return rc;

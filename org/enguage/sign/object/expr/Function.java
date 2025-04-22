@@ -5,6 +5,7 @@ import java.util.ListIterator;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
 import org.enguage.sign.object.sofa.Overlay;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -81,10 +82,9 @@ public class Function {
 					.substitute(
 						new Strings( f.lambda.signature() ), // formals
 						actuals.derefVariables() );
-		return ss; //audit.out( ss );
+		return ss;
 	}
 	private static Strings evaluate( String name, Strings argv ) {
-		//audit.in( "evaluate", "name="+ name +", args='"+ argv +"'" );
 		Strings  rc = Felicity.dnk();
 		Strings ss = substitute( name, argv.divvy( "and" ));
 		if (ss != null) {
@@ -92,15 +92,14 @@ public class Function {
 			if (rc.equals( Number.NotANumber ))
 				rc = Felicity.dnk();
 		}
-		return rc; //audit.out( rc );
+		return rc;
 	}
 	public static Strings interpret( String arg ) { return perform( new Strings( arg ));}
 	public static Strings perform( Strings argv ) {
-		//audit.in( "interpret", argv.toString( Strings.DQCSV ));
-		Strings rc = Felicity.notOkay();
+		Strings rc = Felicity.notOkay( "not enough function arguments" );
 		if (argv.size() >= 2) {
-			String      cmd = argv.remove( 0 ),
-			       function = argv.remove( 0 );
+			String      cmd = argv.remove( 0 );
+			String function = argv.remove( 0 );
 			argv = argv.normalise().contract( "=" );
 	
 			if (cmd.equals( "create" ))
@@ -112,9 +111,8 @@ public class Function {
 				rc = evaluate( function, argv );
 			
 			else
-				audit.error( "Unknown "+ NAME +".interpret() command: "+ cmd );
+				rc = Perform.unknownCommand( cmd, NAME );
 		}
-		//audit.out( rc );
 		return rc;
 	}
 	// === test code below! ===
@@ -122,7 +120,7 @@ public class Function {
 		audit.debug( "The "+ fn +" of "+ formals +" is "+ body );
 		perform(	new Strings( "create "+ fn +" "+ formals +" / "+
 							     Attribute.asString( "body", body )
-				 )			   );
+				)			   );
 	}
 	private static void testQuery( String fn, String actuals ) {
 		audit.debug( "What is the "+ fn +" of "+ actuals );
@@ -130,7 +128,7 @@ public class Function {
 		audit.debug( eval.equals( new Strings( Felicity.dnk())) ?
 			eval.toString() : "The "+ fn +" of "+ actuals +" is "+ eval.toString() +"\n" );
 	}
-	public static void main( String args[]) {
+	public static void xmain( String[] args) {
 		Audit.resume();
 		Overlay.set( Overlay.get());
 		Overlay.attach( NAME );
@@ -152,6 +150,6 @@ public class Function {
 		
 		testCreate( "factorial", "1", "1" );
 		testQuery(  "factorial", "1" );
-		//testQuery(  "factorial", "4" );
+		
 		audit.debug( "PASSED" );
 }	}

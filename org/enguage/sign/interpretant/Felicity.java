@@ -9,7 +9,6 @@ import org.enguage.util.audit.Trace;
 public class Felicity {
 	private static final Trace trace = new Trace( "Felicity" );
 
-
 	public enum Type {
 		DNU( "DNU"   , false ), // DO NOT UNDERSTAND
 		UDU( "UDU"   , false ), // user does not understand
@@ -73,7 +72,6 @@ public class Felicity {
 		return trace.out( s );
 	}
 
-
 	private static Strings build( Type t, String s ) {
 		Strings rc = new Strings( t.value() );
 		if (!s.equals( "" )) {
@@ -93,7 +91,9 @@ public class Felicity {
 	public  static Strings okay() {return Type.OK.value();}
 	public  static Strings okay( String s ) {return build( Type.OK, s );}
 
-	public  static Strings notOkay() {return Type.SOZ.value();}
+	// prevent the calling of notOkay without a reason...
+	private static Strings notOkay() {return Type.SOZ.value();}
+	public  static int     notOkaySize() {return Type.SOZ.value().size();}
 	public  static Strings notOkay( String s ) {return build( Type.SOZ, s );}
 	
 	public  static Strings dnk() {return Type.DNK.value();}

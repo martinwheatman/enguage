@@ -9,6 +9,7 @@ import java.util.TreeMap;
 
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
@@ -210,12 +211,12 @@ public class Variable {
 		int sz = args.size();
 		if (sz > 0) {
 			String name = args.remove( 0 );
-			if (sz > 1)
+			if (sz > 1) {
 				if (cmd.equals( "set" ))
 					rc = new Strings( set( name, args.toString() ));
 
 				else if (cmd.equals( "equals" ))
-					rc = isSet( name, args.toString()) ? Felicity.okay() : Felicity.notOkay();
+					rc = isSet( name, args.toString()) ? Felicity.okay("equal") : Felicity.notOkay( "not equal" );
 			
 				else if (cmd.equals( "exception" )) {
 					
@@ -225,26 +226,28 @@ public class Variable {
 					else if (direction.equals( "remove" ))
 						exceptionRemove( args );
 					else
-						rc = Felicity.notOkay();
+						rc = Felicity.notOkay( "unknown direction "+ direction );
 				} else
-					rc = Felicity.notOkay();
+					rc = Perform.unknownCommand( cmd, NAME );
 				
-			else { // sz == 1, name and no params
+			} else { // sz == 1, name and no params
 				if (cmd.equals( "exists" ))
-					rc = isSet( name, null ) ? Felicity.okay() : Felicity.notOkay();
+					rc = isSet( name, null ) ?
+							Felicity.okay( name +" exists" )
+							: Felicity.notOkay( name+" does not exist" );
 				else if (cmd.equals( "unset" ))
 					unset( name );
 				else if (cmd.equals( "get" ))
 					rc = new Strings( get( name.toUpperCase( Locale.getDefault() )));
 				else
-					rc = Felicity.notOkay();
+					rc = Perform.unknownCommand( cmd, NAME );
 			}
 		} else if (cmd.equals( "show" )) {
 			audit.debug( "printing cache" );
 			printCache();
 			audit.debug( "printed" );
 		} else
-			rc = Felicity.notOkay();
+			rc = Perform.unknownCommand( cmd, NAME );
 		rc = rc==null?new Strings(""):rc;
 		audit.out( rc );
 		return rc;

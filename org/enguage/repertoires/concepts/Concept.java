@@ -19,6 +19,7 @@ import org.enguage.sign.factory.Spoken;
 import org.enguage.sign.factory.Written;
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.Variable;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
@@ -307,8 +308,7 @@ public class Concept {
 			rc = Repertoires.signs().saveAs(
 								Sign.USER_DEFINED,
 								name
-				 ) ? Felicity.okay() : Felicity.notOkay();
-
+				 ) ? Felicity.okay() : Felicity.notOkay( "unable to save signs" );
 			
 		} else if (cmd.equals( "delete" )) {
 			String concept = cmds.toString( Strings.UNDERSC );
@@ -317,7 +317,6 @@ public class Concept {
 			delete( concept ); // delete the concept file
 			Repertoires.signs().remove( concept ); // remove the loaded concept
 			Spoken.delete(); // remove sign under construction
-			
 			
 		} else if (cmd.equals( "load" ))
 			/* load is used by create, delete, ignore and restore to
@@ -336,7 +335,7 @@ public class Concept {
 					? Felicity.no() : Felicity.yes();
 			
 		else
-			rc = Felicity.notOkay( "i don't understand "+ cmd );
+			rc = Perform.unknownCommand( cmd, NAME );
 		
 		return rc;
 }	}

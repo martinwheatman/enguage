@@ -4,6 +4,7 @@ import java.util.ListIterator;
 
 import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.object.sofa.Overlay;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.object.sofa.Value;
 import org.enguage.sign.symbol.number.Number;
 import org.enguage.util.Strings;
@@ -12,9 +13,9 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.sys.Fs;
 
 public class Numeric extends Value {
-	public static  final String NAME = "numeric";
-	static public  final int      ID = 176168105; //Strings.hash( NAME );
-	static private       Audit audit = new Audit( "Numeric" );
+	public  static final String NAME = "numeric";
+	public  static final int      ID = 176168105; //Strings.hash( NAME );
+	private static       Audit audit = new Audit( "Numeric" );
 	
 	public Numeric( String e, String a ) { super( e, a ); }
 	
@@ -58,7 +59,7 @@ public class Numeric extends Value {
 		}
 		return rc;
 	}
-	static private String deref( String s ){
+	private static String deref( String s ){
 		try {
 			s = Number.floatToString( Float.parseFloat( s ));
 		} catch ( Exception e ) {
@@ -69,28 +70,29 @@ public class Numeric extends Value {
 		} // otherwise fail silently!
 		return s;
 	}
-	static public Strings deref( Strings sa ){
+	public static Strings deref( Strings sa ){
 		ListIterator<String> i = sa.listIterator();
 		while (i.hasNext())
 			i.set( deref( i.next()));
 		return sa;
 	}
-	static private String usage( Strings a ) {
-		System.out.println(
+	private static Strings usage( Strings a ) {
+		audit.error(
 				"Usage: numeric [set|get|remove|increase|decrease|exists|equals|delete] <ent> <attr>[ / <attr> ...] [<values>...]\n"+
 				"given: "+ a.toString( Strings.CSV ));
-		return Felicity.notOkay().toString();
+		return Perform.unknownCommand( a.get( 0 ), NAME );
 	}
-	static public Strings perform( Strings a ) {
+	public static Strings perform( Strings a ) {
 		// interpret( ["increase", "device", "textSize", "4"] )
 		audit.in( "interpret", a.toString( Strings.DQCSV ));
-		String rc = Felicity.okay().toString();
+		Strings rc = Felicity.okay();
 		if (a.size() > 1) {
 			String cmd = a.get( 0 );
 			
 			if (cmd.equals("isAbs")) { // => Numeric.java?
 				char firstChar = a.get( 1 ).charAt( 0 ); 
-				rc = firstChar == '-' || firstChar == '+' ? Felicity.notOkay().toString() : Felicity.okay().toString();
+				rc = firstChar == '-' || firstChar == '+' ?
+						Felicity.notOkay( "expecting plus or minus" ) : Felicity.okay();
 				
 			} else if (cmd.equals( "evaluate" )) {
 				// parameters no longer expanded in sofa...!
@@ -104,19 +106,20 @@ public class Numeric extends Value {
 				if (ai.hasNext()) {
 					ai.next(); // read over command
 					Number number = new Number( ai );
-					rc = number.valueOf() + a.copyAfter( 1 + number.representamen().size()).toString();
+					rc = new Strings( number.valueOf() + a.copyAfter( 1 + number.representamen().size()).toString());
 				} else
-					rc = Felicity.notOkay().toString();
+					rc = Felicity.notOkay("we've run out of numbers");
 				
 			} else if (a.size() > 2) {
 				int i = 2;
-				String entity = a.get( 1 ), attribute = null;
+				String entity = a.get( 1 );
+				StringBuilder attribute = new StringBuilder();
 				if (i<a.size()) { // components? martin car / body / paint / colour red
-					attribute = a.get( i );
+					attribute.append( a.get( i ));
 					while (++i < a.size() && a.get( i ).equals( "/" ))
-						attribute += ( "/"+ a.get( i ));
+						attribute.append ( "/"+ a.get( i ));
 				}
-				Numeric n = new Numeric( entity, attribute );
+				Numeric n = new Numeric( entity, attribute.toString() );
 
 				// [ "4", "+", "3" ] => [ "7" ] ???? at some point!
 				ListIterator<String> ai = a.listIterator();
@@ -126,9 +129,9 @@ public class Numeric extends Value {
 				 */
 				
 				if (cmd.equals( "increase" )) 
-					rc = n.increase( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
+					rc = n.increase( value ) ? Felicity.okay() : Felicity.notOkay( "increase failed" );
 				else if (cmd.equals( "decrease" ))
-					rc = n.decrease( value ) ? Felicity.okay().toString() : Felicity.notOkay().toString();
+					rc = n.decrease( value ) ? Felicity.okay() : Felicity.notOkay( "decrease failed" );
 				else
 					rc = usage( a );
 			}

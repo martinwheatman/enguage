@@ -10,6 +10,7 @@ import org.enguage.sign.interpretant.Felicity;
 import org.enguage.sign.interpretant.intentions.Engine;
 import org.enguage.sign.interpretant.intentions.Reply;
 import org.enguage.sign.object.Variable;
+import org.enguage.sign.object.sofa.Perform;
 import org.enguage.sign.symbol.Utterance;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -74,13 +75,13 @@ public class Repertoires {
 			signs.show();
 			
 		} else
-			rc = Felicity.notOkay();
+			rc = Perform.unknownCommand( name, NAME );
 		
 		return rc;
 	}
 	
 	public static Strings perform( Strings cmds ) {
-		Strings rc = Felicity.notOkay();
+		Strings rc = Felicity.notOkay( "no commands given to repertoire" );
 		audit.in( "perform", "cmds="+ cmds );
 		if (!cmds.isEmpty()) {
 			String cmd = cmds.remove( 0 );
@@ -103,6 +104,8 @@ public class Repertoires {
 								(TreeSet<String>)Concept.loaded()
 						).toString( Config.andListFormat() )
 				);
+			else
+				rc = Perform.unknownCommand( cmd, NAME );
 		}
 		return audit.out( rc );
 }	}
