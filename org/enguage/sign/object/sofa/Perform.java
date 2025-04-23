@@ -32,16 +32,16 @@ import org.enguage.wikipedia.Wikipedia;
 
 public class Perform {
 	
-	public  static final String  S_IGNORE  = "";
-	
 	private Perform() {}
 	
-	private static final Audit audit = new Audit( "Perform" );
+	private static final Audit      audit = new Audit( "Perform" );
+	public  static final String S_IGNORE  = "";
+	private static final String      ARGS = "args=";
 	
-	public static Strings unknownCommand( String name, String ctx ) {
+	public  static final Strings unknownCommand( String name, String ctx ) {
 		return Felicity.notOkay( name +" is an unknown "+ ctx +" command" );
 	}
-	public  static Strings interpret( Strings a ) {
+	public  static final Strings interpret( Strings a ) {
 		if (a.isEmpty()) {
 			audit.error("Perform interpret: not enough params: "+ a.toString());
 		} else {
@@ -84,10 +84,9 @@ public class Perform {
 		}	}
 		return Felicity.notOkay( "no parameters provided to perform" );
 	}
-	private static final String ARGS = "args=";
 	
-	public  static void command( Reply r, Strings values) {command( r, values, false );}
-	public  static void command( Reply r, Strings values, boolean ignore ) {
+	public  static final void command( Reply r, Strings values) {command( r, values, false );}
+	public  static final void command( Reply r, Strings values, boolean ignore ) {
 		audit.in( "command", "cmd='"+ values +"', ignore="+ (ignore?"yes":"no"));
 		Strings cmd = Intention.format( values, r.answer(), true ); // DO expand, UNIT => unit='non-null value'
 		

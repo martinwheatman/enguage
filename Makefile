@@ -8,6 +8,7 @@ default:
 	@echo "Usage: make [ snap | jar | shar | swing | android | flatpak | clean ]" >&2
 
 install: android
+	rm -rf ${INSTALL}/src/main/assets/etc
 	cp -a etc ${INSTALL}/src/main/assets
 	cp -a lib/anduage.jar ${INSTALL}/libs
 
