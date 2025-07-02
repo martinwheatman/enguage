@@ -5,8 +5,8 @@ On "SAID-EFFECT because SAID-CAUSE":
 	if so, reply "sorry, EXT-CAUSE because EXT-EFFECT";
 	is EFFECT because CAUSE;
 	if so, reply "yes, i know";
-	EFFECT;	if not, say so;
 	CAUSE;	if not, say so;
+	EFFECT;	if not, say so;
 	perform "items add i causal EFFECT CAUSE";
 	reply "ok, EXT-EFFECT because EXT-CAUSE".
 	

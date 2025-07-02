@@ -63,7 +63,7 @@ the demonstrators fear violence: ok, the demonstrators fear violence.
 # test 1
 the councillors refused the demonstrators a permit because they fear violence:
 					 ok, the councillors refused the demonstrators a permit because they fear violence.
-who are they: they are the councillors , the voters , and the demonstrators.
+who are they: they are the voters , the councillors , and the demonstrators.
 			
 # test 2
 the councillors refused the demonstrators a permit because they advocate violence:
