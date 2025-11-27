@@ -24,7 +24,7 @@ public class Attribution {
 		String[] source = fname.split( "/" );
 		// can't be certain of the length of the path...
 		// ...so take if from the end!
-		return source[ source.length - 2 ];
+		return source.length>=2 ? source[ source.length - 2 ] : "";
 	}
 
 	// this is only when replying to the user...

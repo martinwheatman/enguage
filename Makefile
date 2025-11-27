@@ -94,5 +94,5 @@ clean:
 	(cd opt/swing;   make clean)
 	(cd opt/flatpak; make clean)
 	(cd opt/snapcraft; snapcraft clean; rm -f enguage.tgz enguage_*.snap)
-	@rm -rf ${TMP} lib/ selftest/ variable ${SHAR} values/ var
+	@rm -rf ${TMP} lib/ selftest/uid variable ${SHAR} values/ var
 	find . -name "*.class" -exec /bin/rm {} \;

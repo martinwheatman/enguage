@@ -49,8 +49,8 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 
 #]	Unset the capital of France : ok.
 
-#]	What is according to wikipedia the largest city of Austrailia:
-#]		According to wikipedia, the largest city of Austrailia is Sydney ( metropolitan ).
+#]	What is according to wikipedia the largest city of Australia:
+#]		According to wikipedia, the largest city of Australia is Sydney ( metropolitan ).
 #]	What according to wikipedia is the capital of France:
 #]		According to wikipedia, the capital of France is Paris.
 
@@ -72,17 +72,18 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		Sorry , is that Architectural height or Tip height or Top floor height.
 
 #] when was michael gove born:
-#]		According to wikipedia , michael gove was born on 26 August 1967 ( age 57 ).
+#]		According to wikipedia , michael gove was born on 26 August 1967 ( age 58 ).
 #] What is the founded date of apple inc:
 #]		According to wikipedia , 
-#]			the founded date of apple inc is April 1 , 1976 49 years ago , in Los Altos , California , U . S ..
+#]			the founded date of apple inc is 
+#]			April 1 , 1976 ( 49 years ago ) , in Los Altos , California , US.
 
 #] When was apple inc founded : 
 #]		i don't understand , when was apple inc founded.
 
 #] When was Rory Stewart born:
 #]		According to wikipedia , 
-#]			Rory Stewart was born on 1973 ( age 51 – 52 ).
+#]			Rory Stewart was born on 3 January 1973 ( age 52 ).
 
 
 #] what is the population of israel:
@@ -90,12 +91,12 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]			2022 census population or Density population.
 #] 2025 estimate population: 
 #]		According to wikipedia ,
-#]			the 2025 estimate of Israel is 10 , 9 , 800 93 rd ).
+#]			the 2025 estimate of Israel is 10 , 147 , 200 93 rd ).
 
 #] get the attribute values:
 #]		According to wikipedia , "Capital and largest city" , 
-#]			"Official language" , "Special status" , "Ethnic groups ( 2022 est . )" ,
-#]			"Religion ( 2022 est . )" , "Demonym ( s )" , "Government" ,
+#]			"Official language" , "Special status" , "Ethnic groups ( 2025 est . )" ,
+#]			"Religion ( 2023 est . )" , "Demonym" , "Government" ,
 #]			"President" ,
 #]			"Prime Minister" ,
 #]			"Knesset Speaker" , 
@@ -111,6 +112,6 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]			"Total" ,
 #]			"Per capita" , 
 #]			"Gini ( 2021 )" ,
-#]			"HDI ( 2022 )" , "Currency" , 
+#]			"HDI ( 2023 )" , "Currency" , 
 #]			"Summer ( DST )" ,
 #]			"Calling code" , "ISO 3166 code" , "Internet TLD".
