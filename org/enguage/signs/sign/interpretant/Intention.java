@@ -141,28 +141,29 @@ public class Intention {
 	private static Strings noPrefix() {return conditionalFormat( noPrefix );}
 	public  static void    noPrefix( String s ) {noPrefix = s;}
 	
-	public  static final int condType( int base,
+	public static final int condType( int base,
 			boolean isThen, boolean isElse,
-			boolean isYes, boolean isNah ) {
+			boolean isYes,  boolean isNah )
+	{
 		if (isThen) return base | N_THEN;
 		if (isElse) return base | N_ELSE;
-		if (isYes) return base | N_YEH;
-		if (isNah) return base | N_NAH;
+		if (isYes)  return base | N_YEH;
+		if (isNah)  return base | N_NAH;
 		return base;
 	}
 	private static int condTypeFromHookStr(
 			String hook, boolean pos, boolean neg, boolean yeh, boolean nah )
 	{
-		if (      hook.equals(    Hook.DO_HOOK))
+		if (     hook.equals( Hook.DO_HOOK))
 			return condType( N_DO,    pos, neg, yeh, nah );
 		
-		else  if (hook.equals(   Hook.RUN_HOOK ))
+		else if (hook.equals( Hook.RUN_HOOK ))
 			return condType( N_RUN,   pos, neg, yeh, nah );
 		
-		else  if (hook.equals( Hook.REPLY_HOOK ))
+		else if (hook.equals( Hook.REPLY_HOOK ))
 			return condType( N_REPLY, pos, neg, yeh, nah );
 			
-		else  if (hook.equals( Hook.FNLLY_HOOK ))
+		else if (hook.equals( Hook.FNLLY_HOOK ))
 			return N_FINALLY;
 		
 		return UNDEFINED;
@@ -263,7 +264,7 @@ public class Intention {
 	public  boolean   isSpatial() {return spatial;}
 	public  Intention spatialIs( boolean s ) {spatial = s; return this;}
 
-	// "ok, PERSON needs ..." => "ok martin needs a coffee"
+	// "okay, PERSON needs ..." => "okay Martin needs a coffee"
 	public  static Strings format( Strings values, String answer, boolean expand ) {
 		return 	Variable.deref( // $BEVERAGE + _BEVERAGE -> ../coffee => coffee
 					Context.deref( // X => "coffee", singular-x="80s" -> "80"
