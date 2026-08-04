@@ -1,0 +1,168 @@
+####################################################
+### Concept: You must/must not PRHASE-X
+###
+### ---     ---> must
+### ---     ---> mustNot
+### ---     ---> may
+### must    -x-> mustNot
+### must    -x-> may
+### mustNot -x-> must
+### mustNot -x-> may
+### may     -x-> must
+### may     -x-> mustNot
+###
+####################################################
+
+####################################################
+# Affirmative statements
+On "SUBJECT must PHRASE-X":
+	X exists in SUBJECT mustNot list;
+	if so, reply "no, you must not X";
+	X exists in SUBJECT may list;
+	if so, reply "no, SUBJECT may X";
+	add X to SUBJECT must list;
+	if not, append X onto SUBJECT must list;
+	reply "OK, SUBJECT must X".
+
+On "SUBJECT may PHRASE-X":
+	X exists in SUBJECT must list;
+	if so, reply "no, SUBJECT must X";
+	X exists in SUBJECT mustNot list;
+	if so, reply "no, SUBJECT must not X";
+	add X to SUBJECT may list;
+	if not, append X onto SUBJECT may list;
+	reply "OK, SUBJECT may X".
+
+On "SUBJECT must not PHRASE-X":
+	X exists in SUBJECT must list;
+	if so, reply "no, SUBJECT must X";
+	X exists in SUBJECT may list;
+	if so, reply "no, SUBJECT may X";
+	add X to SUBJECT mustNot list;
+	if not, append X onto SUBJECT mustNot list;
+	reply "OK, SUBJECT must not X".
+
+###############################################################################
+###############################################################################
+## undoing "must"... need to undo "may" and "must not" ???
+
+On "SUBJECT need not PHRASE-X":
+	remove X from SUBJECT must list;
+	reply "ok, SUBJECT need not X".
+	
+
+###############################################################################
+###############################################################################
+# Specific Queries
+On "must SUBJECT PHRASE-X":
+	X exists in SUBJECT mustNot list;
+	if so, reply "No, SUBJECT must not X";
+	X exists in SUBJECT may list;
+	if so, reply "No, SUBJECT may X";
+	X exists in SUBJECT must list;
+	if so, reply "Yes, SUBJECT must X";
+	reply "I don't know".
+
+On "must SUBJECT not PHRASE-X":
+	X exists in SUBJECT must list;
+	if so, reply "No, SUBJECT must X";
+	X exists in SUBJECT may list;
+	if so, reply "No, SUBJECT may X";
+	X exists in SUBJECT mustNot list;
+	if so, reply "Yes, SUBJECT must not X";
+	reply "I don't know".
+
+On "may SUBJECT PHRASE-X":
+	X exists in SUBJECT must list;
+	if so, reply "No, SUBJECT must X";
+	X exists in SUBJECT mustNot list;
+	if so, reply "No, SUBJECT must not X";
+	X exists in SUBJECT may list;
+	if so, reply "Yes, SUBJECT must not X";
+	reply "I don't know".
+
+## General Queries...
+On "what must SUBJECT do":
+	get SUBJECT must list;
+	if not, reply "I don't know";
+	reply "SUBJECT must ...".
+
+On "what must SUBJECT not do":
+	get SUBJECT mustNot list;
+	if not, reply "I don't know";
+	reply "SUBJECT must not ...".
+
+On "what may SUBJECT do":
+	get SUBJECT may list;
+	if not, reply "I don't know";
+	reply "SUBJECT may ...".
+
+
+###############################################################################
+##
+## Deontic Norm tests:
+
+#] you must go to the store:        OK, you must go to the store.
+#] you must help with the project:  Ok, you must help with the project.
+
+#] you must not help with the project: no, you must help with the project.
+#] you must not eat junk food:     OK, you must not eat junk food.
+#] you must not skip breakfast:    OK, you must not skip breakfast.
+
+#] you may skip breakfast:         no, you must not skip breakfast.
+#] you may wear pink:              Ok, you may wear pink.
+#] you may take a day off:         Ok, you may take a day off.
+
+#] you must wear pink:             No, you may wear pink.
+
+#] must you attend the meeting:    I don't know.
+#] must you help with the project: Yes, you must help with the project.
+#] may  you help with the project: no,  you must help with the project.
+
+## General responses
+#] what must you do:               You must go to the store, and help with the project.
+#] what must you not do:           You must not eat junk food, and skip breakfast.
+#] what may you do:                You may wear pink, and take a day off.
+
+
+###############################################################################
+##
+## Deontic Rule based test:
+
+## 1) two null tests...
+On "SUBJECT borrows a rare book", reply "ok, SUBJECT has borrowed a rare book".
+On "SUBJECT returns a rare book", reply "ok, SUBJECT has returned a rare book".
+
+## 2) Apply rule...
+On "when SUBJECT borrows a rare book then SUBJECT must wear gloves":
+	to the phrase SUBJECT borrows a rare book reply ok SUBJECT must wear gloves;
+	this implies SUBJECT must wear gloves;
+	reply "ok, that's a rule".
+	
+## 3) Rescind rule...
+On "when SUBJECT returns a rare book then SUBJECT need not wear gloves":
+	to the phrase SUBJECT returns a rare book reply ok SUBJECT need not wear gloves;
+	this implies SUBJECT need not wear gloves;
+	reply "ok, that's a rule".
+	
+## a) null test...
+#] what must Alice do:         i don't know.
+#] Alice borrows a rare book:  ok, Alice has borrowed a rare book.
+#] what must Alice do:         i don't know.
+
+## b) apply rule
+#] when Alice borrows a rare book then Alice must wear gloves:
+#]                             ok , that's a rule.
+#] Alice borrows a rare book:  ok , Alice must wear gloves.
+#] what must Alice do:         Alice must wear gloves.
+
+## c) null test...
+#] Alice returns a rare book:  ok , Alice has returned a rare book.
+#] what must Alice do:         Alice must wear gloves.
+
+## d) rescind rule
+#] when Alice returns a rare book then Alice need not wear gloves:
+#]                             ok , that's a rule.
+#] Alice returns a rare book:  ok , Alice need not wear gloves.
+#] what must Alice do:         i don't know.
+
