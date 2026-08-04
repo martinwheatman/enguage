@@ -2,10 +2,6 @@
 # A list of things we 'should' do...
 # Using both we and you as common English third person pronouns.
 
-On "you should PHRASE-ACTION":
-	add ACTION to our should list;
-	reply "ok, ACTION".            
-
 On "we should PHRASE-ACTION":
 	add ACTION to our should list;
 	reply "ok, ACTION".            
@@ -15,17 +11,7 @@ On "should we PHRASE-ACTION":
 	if so, reply "yes, we should ACTION";
 	reply "no, we do not need to ACTION".
 
-On "should you PHRASE-ACTION":
-	ACTION exists in our should list;
-	if so, reply "yes, we should ACTION";
-	reply "no, we do not need to ACTION".
-
 On "what should we do":
-	get our should list;
-	if not, reply "i don't know what we should do";
-	reply we should ... .
-
-On "what should you do":
 	get our should list;
 	if not, reply "i don't know what we should do";
 	reply we should ... .
@@ -41,9 +27,9 @@ On "what should you do":
 #]		ok , you can say wearing a mask prevents the spread of covid 
 #]			because a mask soaks up moisture from my breath.
 
-#] you should wear a mask 
+#] we should wear a mask 
 #]	because wearing a mask prevents the spread of covid:
-#]		ok , i should wear a mask 
+#]		ok , we should wear a mask 
 #]			because wearing a mask prevents the spread of covid.
 
 #] what should we do: we should wear a mask.

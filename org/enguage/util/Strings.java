@@ -390,8 +390,8 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		boolean doNext = false;
 		ListIterator<String> si = listIterator();
 		while (si.hasNext()) {
-			String tmp;
-			if ((tmp = si.next()).equals( "--" ))
+			String tmp = si.next();
+			if (tmp.equals( "--" ))
 				break;
 			else if (tmp.equals( "-" )) {
 				si.remove();
@@ -1324,7 +1324,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		audit.debug( "Plural:     "+ Strings.hash(    Plural.NAME));
 		audit.debug( "Numeric:    "+ Strings.hash(   Numeric.NAME));
 		audit.debug( "Overlay:    "+ Strings.hash(   Overlay.NAME));
-		audit.debug( "Function:   "+ Strings.hash(  Function.NAME));
+		audit.debug( "Function:   "+ Strings.hash(  Function.NAME_));
 		audit.debug( "Temporal:   "+ Strings.hash(  Temporal.NAME));
 		audit.debug( "Variable:   "+ Strings.hash(  Variable.NAME));
 		audit.debug( "Colloquial: "+ Strings.hash(Colloquial.NAME));

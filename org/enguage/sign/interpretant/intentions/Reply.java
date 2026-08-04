@@ -75,7 +75,7 @@ public class Reply {
 		
 		// According to Wikipedia, ...  (set in config.xml)
 		// If we've picked up a source, attribute it!
-		//format = Attribution.attributeSource( format );
+		//format = Attribution.attributeSource( format )
 		
 		return format;
 	}

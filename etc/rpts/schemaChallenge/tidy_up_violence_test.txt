@@ -3,5 +3,6 @@ On"tidy up violence test":
 	delete violence fear     list;
 	delete i causal list;
 	unset the value of they;
+	ok;
 	reply "ok, tidied up".
 

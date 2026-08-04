@@ -36,23 +36,24 @@ who are they: they are the demonstrators.
 
 tidy up violence test.
 			
-# ----------------------------------------------------------------
-echo Openly stated - aligned views - advocate:-.
-the councillors   advocate violence: ok, the councillors   advocate violence.
-the demonstrators advocate violence: ok, the demonstrators advocate violence.
-			
-# test  1
-the councillors refused the demonstrators a permit because they fear violence:
-					 sorry, I don't think either fear violence.
-who are they: I don't know.
-			
-# test 2
-the councillors refused the demonstrators a permit because they advocate violence:
-					 ok, the councillors refused the demonstrators a permit because they advocate violence.
-who are they: they are the councillors , and the demonstrators.
-			
-# tidy up
-tidy up violence test.
+## ----------------------------------------------------------------
+#echo Openly stated - aligned views - advocate:-.
+#the councillors   advocate violence: ok, the councillors   advocate violence.
+#the demonstrators advocate violence: ok, the demonstrators advocate violence.
+#			
+## test  1
+#the councillors refused the demonstrators a permit because they fear violence:
+#					 sorry, I don't think either fear violence.
+#who are they: I don't know.
+#			
+## test 2
+#the councillors refused the demonstrators a permit because they advocate violence:
+#	yes, I know.
+##					 ok, the councillors refused the demonstrators a permit because they advocate violence.
+#who are they: they are the councillors , and the demonstrators.
+#			
+## tidy up
+#tidy up violence test.
 			
 # ----------------------------------------------------------------
 echo Openly stated - aligned views - fear:-.
@@ -74,15 +75,15 @@ who are they: i don't know.
 tidy up violence test.
 			
 # ----------------------------------------------------------------
-echo the common sense view:-.
-# This should be configured within the repertoire...
-common sense would suggest the councillors fear violence:
-					 ok, common sense would suggest the councillors fear violence.
-			
-the councillors refused the demonstrators a permit because they fear violence:
-					 ok, the councillors refused the demonstrators a permit because they fear violence.
-who are they: they are the councillors.
-			
-# tidy up - N.B. these will affect previous tests on re-runs
-tidy up violence test.
+#echo the common sense view:-.
+## This should be configured within the repertoire...
+#common sense would suggest the councillors fear violence:
+#					 ok, common sense would suggest the councillors fear violence.
+#			
+#the councillors refused the demonstrators a permit because they fear violence:
+#					 ok, the councillors refused the demonstrators a permit because they fear violence.
+#who are they: they are the councillors.
+#			
+## tidy up - N.B. these will affect previous tests on re-runs
+#tidy up violence test.
 

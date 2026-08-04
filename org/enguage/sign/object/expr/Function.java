@@ -13,8 +13,8 @@ import org.enguage.util.audit.Audit;
 
 public class Function {
 	
-	public static  final String NAME = "function";
-	public static  final int      ID = 81133373; //Strings.hash( NAME );
+	public  static final String NAME_ = "function";
+	public  static final int      ID = 81133373; //Strings.hash( _NAME )
 	private static       Audit audit = new Audit( "Function" );
 	
 	public Function( String nm ) { name = nm; } // find
@@ -52,17 +52,17 @@ public class Function {
 	public String toString() {return name + (lambda==null ? "<noLambda/>" : lambda.toString());}
 	
 	private static Function getFunction( String name, Strings actuals ) {
-		//audit.in( "getFunction", name +", "+ actuals.toString("[", ", ", "]"));
+		//audit.in( "getFunction", name +", "+ actuals.toString("[", ", ", "]"))
 		Function fn = new Function( name );
 		fn.lambda = new Lambda( fn, actuals ); // this is a 'find', body="" == !found
 		if (fn.lambda.body().equals( "" )) {
 			audit.debug( "FUNCTION: no body found for "+ actuals +"/"+ name );
 			fn = null;
 		}
-		return fn; //(Function) audit.out( fn );
+		return fn; //(Function) audit.out( fn )
 	}
 	private static Strings substitute( String function, Strings actuals ) {
-		//audit.in( "substitute", "Function="+ function +", argv="+ actuals.toString( Strings.DQCSV ));
+		//audit.in( "substitute", "Function="+ function +", argv="+ actuals.toString( Strings.DQCSV ))
 		Strings ss = null;
 		
 		// resolve actual expressions into value
@@ -111,7 +111,7 @@ public class Function {
 				rc = evaluate( function, argv );
 			
 			else
-				rc = Perform.unknownCommand( cmd, NAME );
+				rc = Perform.unknownCommand( cmd, NAME_ );
 		}
 		return rc;
 	}
@@ -131,7 +131,7 @@ public class Function {
 	public static void xmain( String[] args) {
 		Audit.resume();
 		Overlay.set( Overlay.get());
-		Overlay.attach( NAME );
+		Overlay.attach( NAME_ );
 		
 		Felicity.Type.DNU.value( "I do not know\n" );
 		testQuery(  "sum", "1 , 1" ); // error!
