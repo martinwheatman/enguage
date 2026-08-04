@@ -2,10 +2,10 @@ package org.enguage.util.audit;
 
 import java.util.GregorianCalendar;
 
-import org.enguage.repertoires.Repertoires;
-import org.enguage.sign.interpretant.Felicity;
-import org.enguage.sign.object.sofa.Perform;
+import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
+import org.enguage.util.objectspace.sofa.Perform;
 
 public class Audit {
 	private static final String NAME = "Audit";

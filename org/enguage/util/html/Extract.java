@@ -2,14 +2,14 @@ package org.enguage.util.html;
 
 import java.util.ListIterator;
 
-import org.enguage.repertoires.Repertoires;
-import org.enguage.sign.factory.Written;
-import org.enguage.sign.interpretant.Felicity;
-import org.enguage.sign.object.Variable;
+import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.sign.induction.Written;
+import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Trace;
+import org.enguage.util.objectspace.Variable;
 
 public class Extract {
 	private Extract() {} // Java needs a 'static' class modifier :^)

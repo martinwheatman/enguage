@@ -2,9 +2,9 @@ package org.enguage.util.attr;
 
 import java.util.ListIterator;
 
-import org.enguage.sign.symbol.config.Plural;
-import org.enguage.sign.symbol.when.Moment;
-import org.enguage.sign.symbol.when.When;
+import org.enguage.signs.sign.symbol.config.Plural;
+import org.enguage.signs.sign.symbol.when.Moment;
+import org.enguage.signs.sign.symbol.when.When;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.token.Token;

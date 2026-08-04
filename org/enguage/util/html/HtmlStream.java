@@ -1,8 +1,8 @@
 package org.enguage.util.html;
 
-import org.enguage.sign.interpretant.Felicity;
-import org.enguage.sign.symbol.when.Date;
-import org.enguage.sign.symbol.where.Address;
+import org.enguage.signs.sign.referent.Felicity;
+import org.enguage.signs.sign.symbol.when.Date;
+import org.enguage.signs.sign.symbol.where.Address;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;

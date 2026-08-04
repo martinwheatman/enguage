@@ -6,26 +6,26 @@ import java.util.ListIterator;
 import java.util.Locale;
 import java.util.SortedSet;
 
-import org.enguage.sign.Sign;
-import org.enguage.sign.object.Numeric;
-import org.enguage.sign.object.Temporal;
-import org.enguage.sign.object.Variable;
-import org.enguage.sign.object.expr.Function;
-import org.enguage.sign.object.list.Item;
-import org.enguage.sign.object.list.Items;
-import org.enguage.sign.object.list.Transitive;
-import org.enguage.sign.object.sofa.Entity;
-import org.enguage.sign.object.sofa.Link;
-import org.enguage.sign.object.sofa.Overlay;
-import org.enguage.sign.object.sofa.Value;
-import org.enguage.sign.symbol.Utterance;
-import org.enguage.sign.symbol.config.Colloquial;
-import org.enguage.sign.symbol.config.Englishisms;
-import org.enguage.sign.symbol.config.Plural;
-import org.enguage.sign.symbol.where.Where;
+import org.enguage.signs.sign.Sign;
+import org.enguage.signs.sign.symbol.Utterance;
+import org.enguage.signs.sign.symbol.config.Colloquial;
+import org.enguage.signs.sign.symbol.config.Englishisms;
+import org.enguage.signs.sign.symbol.config.Plural;
+import org.enguage.signs.sign.symbol.where.Where;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.objectspace.Numeric;
+import org.enguage.util.objectspace.Temporal;
+import org.enguage.util.objectspace.Variable;
+import org.enguage.util.objectspace.expr.Function;
+import org.enguage.util.objectspace.list.Item;
+import org.enguage.util.objectspace.list.Items;
+import org.enguage.util.objectspace.list.Transitive;
+import org.enguage.util.objectspace.sofa.Entity;
+import org.enguage.util.objectspace.sofa.Link;
+import org.enguage.util.objectspace.sofa.Overlay;
+import org.enguage.util.objectspace.sofa.Value;
 
 public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	
@@ -295,7 +295,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 			return Float.parseFloat( s );
 		} catch (NumberFormatException nfe) {
 			// this will return Float.NaN is not successful 
-			return org.enguage.sign.symbol.number.Number.value( s );
+			return org.enguage.signs.sign.symbol.number.Number.value( s );
 	}	}
 
 	public int peekwals( ListIterator<String> si ) {

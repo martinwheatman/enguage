@@ -1,6 +1,6 @@
 package org.enguage.util.html;
 
-import org.enguage.sign.interpretant.Felicity;
+import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 
 public class Attribution {

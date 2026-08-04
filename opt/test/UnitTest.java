@@ -6,11 +6,11 @@ import java.util.ListIterator;
 import java.util.Scanner;
 
 import org.enguage.Enguage;
-import org.enguage.repertoires.concepts.Concept;
-import org.enguage.sign.object.sofa.Overlay;
+import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Test;
+import org.enguage.util.objectspace.sofa.Overlay;
 import org.enguage.util.sys.Fs;
 
 /**

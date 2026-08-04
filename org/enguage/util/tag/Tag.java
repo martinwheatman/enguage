@@ -3,7 +3,7 @@ package org.enguage.util.tag;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import org.enguage.sign.symbol.config.Plural;
+import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;

@@ -5,11 +5,11 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Locale;
 
-import org.enguage.sign.object.Variable;
-import org.enguage.sign.symbol.config.Plural;
-import org.enguage.sign.symbol.pattern.Pattern;
+import org.enguage.signs.sign.symbol.config.Plural;
+import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.objectspace.Variable;
 import org.enguage.util.token.TokenStream;
 
 public class Attributes extends ArrayList<Attribute> {

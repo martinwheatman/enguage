@@ -18,8 +18,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import org.enguage.Enguage;
-import org.enguage.sign.object.Variable;
 import org.enguage.util.Strings;
+import org.enguage.util.objectspace.Variable;
 
 public class EnguagePanel extends JPanel {
 	static final long serialVersionUID = 0L;

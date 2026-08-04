@@ -2,27 +2,26 @@ package org.enguage;
 
 import java.io.File;
 
-import org.enguage.repertoires.Repertoires;
-import org.enguage.repertoires.concepts.Autoload;
-import org.enguage.repertoires.concepts.Concept;
-import org.enguage.sign.Config;
-import org.enguage.sign.factory.Spoken;
-import org.enguage.sign.interpretant.Felicity;
-import org.enguage.sign.interpretant.intentions.Reply;
-import org.enguage.sign.object.list.Item;
-import org.enguage.sign.object.sofa.Overlay;
-import org.enguage.sign.symbol.Utterance;
-import org.enguage.sign.symbol.where.Where;
+import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.repertoires.concepts.Autoload;
+import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.sign.induction.Spoken;
+import org.enguage.signs.sign.interpretant.intentions.Reply;
+import org.enguage.signs.sign.referent.Felicity;
+import org.enguage.signs.sign.symbol.Utterance;
+import org.enguage.signs.sign.symbol.where.Where;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Attribution;
+import org.enguage.util.objectspace.list.Item;
+import org.enguage.util.objectspace.sofa.Overlay;
 import org.enguage.util.sys.Fs;
 import org.enguage.util.sys.Shell;
 
 public class Enguage {
 	
-	private static final String COPYRIGHT = "Martin Wheatman, 2001-4, 2011-25";
+	private static final String COPYRIGHT = "Martin Wheatman, 2001-4, 2011-26";
 	public  static final String RO_SPACE  = "etc"+ File.separator;
 	public  static final String RW_SPACE  = "var"+ File.separator;
 

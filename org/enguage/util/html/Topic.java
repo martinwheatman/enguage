@@ -1,6 +1,6 @@
 package org.enguage.util.html;
 
-import org.enguage.sign.interpretant.intentions.Reply;
+import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 

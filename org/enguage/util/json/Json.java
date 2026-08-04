@@ -9,39 +9,36 @@ public class Json {
 	private static final String NAME = "Json";
 	private static final Audit audit = new Audit( NAME );
 	
-	public Json() {}
-	public Json( String json ){}
-	
-	private enum Type {String,Number,Object,Array,True,False,Null};
+	private enum Type {STRING,NUMBER,OBJECT,ARRAY,TRUE,FALSE,NULL}
 	
 	class Value {
 		public Value( String s ) {
 			values.add( s );
 			char t = s.charAt( 0 );
 			switch (t) {
-			case '"' : type = Type.String; break; 
-			case '[' : type = Type.Array ; break; 
-			case '{' : type = Type.Object; break; 
-			case 't' : type = Type.True  ; break; 
-			case 'f' : type = Type.False ; break; 
-			case '-' : type = Type.Number; break; 
+			case '"' : type = Type.STRING; break; 
+			case '[' : type = Type.ARRAY ; break; 
+			case '{' : type = Type.OBJECT; break; 
+			case 't' : type = Type.TRUE  ; break; 
+			case 'f' : type = Type.FALSE ; break; 
+			case '-' : type = Type.NUMBER; break; 
 			default : 
 				type = Character.isDigit( t ) 
-						? Type.Number : Type.Null;
+						? Type.NUMBER : Type.NULL;
 		}	}
 		
 		private final Type   type;
 		public  final Type   type() {return type;}
-		ArrayList<String> values = new ArrayList<String>();;
+		ArrayList<String> values = new ArrayList<>();
 		Json object;
 		
 		public String toString() {
 			switch (type) {
-			case String : return ""+values.get( 0 );
-			case Array  : return ""+values;
-			case Object : return object.toString();
-			case True   : return "true";
-			case False  : return "false";
+			case STRING : return ""+values.get( 0 );
+			case ARRAY  : return ""+values;
+			case OBJECT : return object.toString();
+			case TRUE   : return "true";
+			case FALSE  : return "false";
 			default : return "null";
 	}	}	}
 
@@ -68,6 +65,7 @@ public class Json {
 			values.add( v );
 			return true;
 		}
+		@Override
 		public String toString() {
 			StringBuilder sb = new StringBuilder();
 			int n = 0;
