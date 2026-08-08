@@ -84,17 +84,17 @@ On "may SUBJECT PHRASE-X":
 ## General Queries...
 On "what must SUBJECT do":
 	get SUBJECT must list;
-	if not, reply "I don't know";
+	if not, reply "SUBJECT need not do anything";
 	reply "SUBJECT must ...".
 
 On "what must SUBJECT not do":
 	get SUBJECT mustNot list;
-	if not, reply "I don't know";
+	if not, reply "there is nothing SUBJECT must not do";
 	reply "SUBJECT must not ...".
 
 On "what may SUBJECT do":
 	get SUBJECT may list;
-	if not, reply "I don't know";
+	if not, reply "there is nothing SUJECT is permitted to do";
 	reply "SUBJECT may ...".
 
 
@@ -124,45 +124,45 @@ On "what may SUBJECT do":
 #] what must you not do:           You must not eat junk food, and skip breakfast.
 #] what may you do:                You may wear pink, and take a day off.
 
+#] ok : ok.
 
 ###############################################################################
 ##
 ## Deontic Rule based test:
 
-## 1) two null tests...
-On "SUBJECT borrows a rare book", reply "ok, SUBJECT has borrowed a rare book".
-On "SUBJECT returns a rare book", reply "ok, SUBJECT has returned a rare book".
-
-## 2) Apply rule...
-On "when SUBJECT borrows a rare book then SUBJECT must wear gloves":
-	to the phrase SUBJECT borrows a rare book reply ok SUBJECT must wear gloves;
-	this implies SUBJECT must wear gloves;
+## A) Apply a rule...
+On "when SUBJECT PHRASE-PACTION then SUBJECT must PHRASE-OACTION":
+	to the phrase SUBJECT PACTION reply ok SUBJECT must OACTION;
+	this implies SUBJECT must OACTION;
 	reply "ok, that's a rule".
 	
-## 3) Rescind rule...
-On "when SUBJECT returns a rare book then SUBJECT need not wear gloves":
-	to the phrase SUBJECT returns a rare book reply ok SUBJECT need not wear gloves;
-	this implies SUBJECT need not wear gloves;
+## B) Rescind a rule...
+On "when SUBJECT PHRASE-PACTION then SUBJECT need not PHRASE-OACTION":
+	to the phrase SUBJECT PACTION reply ok SUBJECT need not OACTION;
+	this implies SUBJECT need not OACTION;
 	reply "ok, that's a rule".
 	
-## a) null test...
-#] what must Alice do:         i don't know.
-#] Alice borrows a rare book:  ok, Alice has borrowed a rare book.
-#] what must Alice do:         i don't know.
 
-## b) apply rule
+## A i) null test... (see borrows,returns.entry)
+#] what must Alice do:         Alice need not do anything.
+#] Alice borrows a rare book:  ok, Alice borrows a rare book.
+#] what must Alice do:         Alice need not do anything.
+
+##  ii) apply rule A...
 #] when Alice borrows a rare book then Alice must wear gloves:
 #]                             ok , that's a rule.
 #] Alice borrows a rare book:  ok , Alice must wear gloves.
 #] what must Alice do:         Alice must wear gloves.
 
-## c) null test...
-#] Alice returns a rare book:  ok , Alice has returned a rare book.
+
+## B i) null rescind test... (see borrows,returns.entry)
+#] Alice returns a rare book:  ok , Alice returns a rare book.
 #] what must Alice do:         Alice must wear gloves.
 
-## d) rescind rule
+##  ii) rescind rule B...
 #] when Alice returns a rare book then Alice need not wear gloves:
 #]                             ok , that's a rule.
 #] Alice returns a rare book:  ok , Alice need not wear gloves.
-#] what must Alice do:         i don't know.
+#] what must Alice do:         Alice need not do anything.
 
+#] ok : ok.

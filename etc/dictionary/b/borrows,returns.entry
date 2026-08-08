@@ -1,0 +1,12 @@
+## borrows/returns: a simple repertoire for Deontic examples in must,may.entry
+
+On "SUBJECT borrows PHRASE-ITEM":
+	add ITEM to SUBJECT borrowed list;
+	reply "ok, SUBJECT borrows ITEM".
+	
+On "SUBJECT returns PHRASE-ITEM",
+	remove ITEM from SUBJECT borrowed list;
+	reply "ok, SUBJECT returns ITEM".
+
+##
+#] Alice borrows a book : OK, Alice borrows a book.

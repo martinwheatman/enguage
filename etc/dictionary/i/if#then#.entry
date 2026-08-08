@@ -19,7 +19,5 @@ On "if SAID-CONTEXT then SAID-DEPENDENCY":
 
 #] whose hand am i holding:        sorry, you're not holding anyone's hand.
 
-#] how many overlays are there.
-#] if shr then echo hello.
-#] how many overlays are there.
-
+#] if we are holding hands then echo hello: hello.
+#] if blah blah blah blah  then echo hello: i don't understand , blah blah blah blah.
