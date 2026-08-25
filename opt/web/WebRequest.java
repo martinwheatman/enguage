@@ -13,8 +13,7 @@ import opt.web.admin.users.User;
 
 public class WebRequest extends Thread {
 	
-	static final private String  name = "Request";
-	static       private Audit  audit = new Audit( name );
+	private static Audit audit = new Audit( "WebRequest" );
 
 	private Socket connection;
 	
@@ -35,6 +34,16 @@ public class WebRequest extends Thread {
 	private String response() {return response;}
 	public  void   response( String s ) {response = s;}
 
+	private void parseCookie(String cookie) {
+		if (cookie.startsWith( "sessionID=" )) {
+			String[] tmp = cookie.split( "'" );
+			if (tmp.length > 1)	sID( tmp[ 1 ]);
+		} else if (cookie.startsWith( "param=" )) {
+			String[] tmp = cookie.split( "'" );
+			if (tmp.length > 1)	param( tmp[ 1 ]);
+		}			
+	}
+	
 	private void parseSID( Scanner header ) {
 		// parse header for cookies...
 		String headerLine = "";
@@ -44,13 +53,8 @@ public class WebRequest extends Thread {
 			else if	(headerLine.startsWith( "Cookie:" )) 
 				// parse cookies for sessionId
 				for (String cookie : headerLine.split(" "))
-					if (cookie.startsWith( "sessionID=" )) {
-						String[] tmp = cookie.split( "'" );
-						if (tmp.length > 1)	sID( tmp[ 1 ]);
-					} else if (cookie.startsWith( "param=" )) {
-						String[] tmp = cookie.split( "'" );
-						if (tmp.length > 1)	param( tmp[ 1 ]);
-	}				}
+					parseCookie( cookie );
+	}
 
 	private static boolean validAttr( String param ) {
 		// each param must be named, e.g. name="value"
@@ -98,6 +102,7 @@ public class WebRequest extends Thread {
 		}
 		return audit.out( reply );
 	}
+	@Override
 	public void run() {
 		try (Scanner           in = new Scanner( connection.getInputStream());
 			 DataOutputStream out = new DataOutputStream(

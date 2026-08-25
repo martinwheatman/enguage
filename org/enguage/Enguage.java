@@ -59,8 +59,10 @@ public class Enguage {
 		Item.resetFormat();
 		Repertoires.signs().firstMatch( true );
 		
-		if (Utterance.isUnderstood()) // from previous interpretation!
+		if (Utterance.isUnderstood()) { // from previous interpretation!
+			Overlay.commitTxn();
 			Overlay.startTxn(); // all work in this new overlay
+		}
 		
 		Reply r = Repertoires.mediate( new Utterance( utterance ));
 
