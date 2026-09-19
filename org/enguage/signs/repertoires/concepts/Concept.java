@@ -39,7 +39,7 @@ public class Concept {
 	private static final Audit     audit = new Audit( NAME ).tracing( true );
 	
 	public  static final String     RPTS = "rpts";
-	public  static final String     DICT = "dictionary";
+	public  static final String     DICT = "concepts";
 	
 	private static final String      DOT = ".";
 	private static final String      TXT = "txt";

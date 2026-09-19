@@ -1,0 +1,58 @@
+## Meta-functional Flapjacks
+## =========================
+##
+## This is a prototype repertoire of meta-functional utterances which interrogate
+## the Sign Intepretant. The interpretant is the instructions for the creation of 
+## Flapjacks, which can be stepped through to allow a recipe to tbe followed.
+## This still needs some work ;-)
+
+# Step 1 is to creat the flapjack ingredients list...
+# The recipe is defined by:
+# "for flapjacks you need ..." - this is a named-list.
+# and interrogated by... 
+On "what do I need for flapjacks":
+	reply "for flapjacks you will need 500 grams of oats, 250 grams of sugar, 250 grams of butter, 125 grams of golden syrup and vanilla essence".
+
+## Step 2 is to allow the step through of this list...
+# Including: "first" and "next" to maintainin a step number for the current recipie.
+# and "get the NUMERIC-STEP step for flapjacks"
+
+##
+## COULD THIS BE THE SOLUTION TO SAVING LISTS IN SIGNS?
+##
+ 
+On "warm the AND-LIST-INGREDIENTS in a large pan", reply "ok".
+On "stir in the PHRASE-INGREDIENTS", reply "ok".
+On "stir in the INGREDIENT", reply "ok".
+On "spread the mixture into a baking tray", reply "ok".
+On "bake for 25 minutes at 180, do not over cook", reply "ok".
+
+On "how do i make flapjacks":
+	warm the sugar and butter and golden syrup and vanilla in a large pan;
+	stir in the oats;
+	spread the mixture into a baking tray;
+	bake for 25 minutes at 180, do not over cook.
+	
+#] what do I need for flapjacks: 
+#]		for flapjacks you'll need 
+#]		500 grams of oats ,
+#]		250 grams of sugar ,
+#]		250 grams of butter ,
+#]		125 grams of golden syrup and
+#]		vanilla essence.
+
+#] how do i make flapjacks: ok.
+
+#] what is implied by how do I make flapjacks :
+#] 		so , this implies , 
+#]			warm the sugar and 
+#] 			butter and 
+#]			golden syrup and 
+#] 			vanilla in a large pan ; 
+#] 		then , 
+#] 			stir in the oats ; and 
+#] 		then , 
+#] 			spread the mixture into a baking tray ; and 
+#] 		then , 
+#] 			bake for 25 minutes at 180 , don't over cook.
+
