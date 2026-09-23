@@ -106,7 +106,7 @@ public class HtmlText {
 	
 	public HtmlText( String fn ) {
 		fname  = fn;
-		source = Attribution.decodeSource( fname );
+		source = Topic.decodeSource( fname );
 		topic  = new Topic(  fname );
 		
 		// Get text contents as attributes...

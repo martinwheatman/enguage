@@ -1,4 +1,4 @@
-package org.enguage.signs.sign.induction;
+package org.enguage.signs.semiosis;
 
 import java.util.Iterator;
 import java.util.ListIterator;

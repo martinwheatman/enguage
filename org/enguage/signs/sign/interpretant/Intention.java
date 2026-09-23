@@ -1,10 +1,11 @@
 package org.enguage.signs.sign.interpretant;
 
 import org.enguage.Config;
-import org.enguage.signs.sign.interpretant.intentions.Commands;
-import org.enguage.signs.sign.interpretant.intentions.Engine;
+import org.enguage.signs.sign.interpretant.intentions.Builtins;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.interpretant.intentions.Thought;
+import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
+import org.enguage.signs.sign.interpretant.intentions.hooks.RunHook;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -154,16 +155,16 @@ public class Intention {
 	private static int condTypeFromHookStr(
 			String hook, boolean pos, boolean neg, boolean yeh, boolean nah )
 	{
-		if (     hook.equals( Hook.DO_HOOK))
+		if (     hook.equals( HookType.DO_HOOK))
 			return condType( N_DO,    pos, neg, yeh, nah );
 		
-		else if (hook.equals( Hook.RUN_HOOK ))
+		else if (hook.equals( HookType.RUN_HOOK ))
 			return condType( N_RUN,   pos, neg, yeh, nah );
 		
-		else if (hook.equals( Hook.REPLY_HOOK ))
+		else if (hook.equals( HookType.REPLY_HOOK ))
 			return condType( N_REPLY, pos, neg, yeh, nah );
 			
-		else if (hook.equals( Hook.FNLLY_HOOK ))
+		else if (hook.equals( HookType.FNLLY_HOOK ))
 			return N_FINALLY;
 		
 		return UNDEFINED;
@@ -274,6 +275,25 @@ public class Intention {
 				)	);
 	}
 	
+	/* ------------------------------------------------------------------------
+	 *  Intention
+	 */
+	public Reply reply( Reply r, Strings values ) {
+		
+		audit.in( "rely", "values="+ values +", said="+ Reply.previous() );
+		if (values.equals( Config.propagateReplys() ))
+			r.doneIs( true ); // just pass out this reply
+			
+		else { // reply "I don't understand" is like an exception?
+			Felicity.Type t = Felicity.typeFromStrings( values ); 
+			r.type( t );
+			r.format( new Strings( values ));
+			r.doneIs( t != Felicity.Type.DNU );
+		}
+		audit.out( r );
+		return r;
+}
+	
 	/*
 	 * Perform works at the code level to obtain/set an answer.
 	 * This was initially the object model, but now includes any code.
@@ -299,7 +319,7 @@ public class Intention {
 	
 			case N_NADA_RUN:
 				if (previous.type() == Felicity.Type.NO)
-					previous = Commands.run(
+					previous = RunHook.run(
 							format( values, previous.answer(), false ).toString(),
 							previous.answer()
 					);
@@ -307,12 +327,12 @@ public class Intention {
 	
 			case N_NADA_REPLY:
 				if (previous.type() == Felicity.Type.NO)
-					previous.reply( values );
+					previous = reply( previous, values );
 				break;
 			
 			case N_NADA_ALLOP:
 				if (previous.type() == Felicity.Type.NO)
-					previous = Engine.interp( this, previous );
+					previous = Builtins.interp( this, previous );
 				break;
 	
 			default:
@@ -335,7 +355,7 @@ public class Intention {
 				
 			case N_ELSE_RUN:
 				if (!previous.isFelicitous())
-					previous = Commands.run(
+					previous = RunHook.run(
 							format( values, previous.answer(), false ).toString(),
 							previous.answer()
 					);
@@ -343,12 +363,12 @@ public class Intention {
 				
 			case N_ELSE_REPLY:
 				if (!previous.isFelicitous())
-					previous.reply( values );
+					previous = reply( previous, values );
 				break;
 			
 			case N_ELSE_ALLOP:
 				if (!previous.isFelicitous())
-					previous = Engine.interp( this, previous );
+					previous = Builtins.interp( this, previous );
 				break;
 			
 			default:
@@ -370,7 +390,7 @@ public class Intention {
 		
 			case N_YEAH_RUN:
 				if (previous.type() == Felicity.Type.YES)
-					previous = Commands.run(
+					previous = RunHook.run(
 							format( values, previous.answer(), false ).toString(),
 							previous.answer()
 					);
@@ -378,12 +398,12 @@ public class Intention {
 		
 			case N_YEAH_REPLY:
 				if (previous.type() == Felicity.Type.YES)
-					previous.reply( values );
+					previous = reply( previous, values );
 				break;
 				
 			case N_YEAH_ALLOP:
 				if (previous.type() == Felicity.Type.YES)
-					previous = Engine.interp( this, previous );
+					previous = Builtins.interp( this, previous );
 				break;
 				
 			default:
@@ -406,7 +426,7 @@ public class Intention {
 			
  			case N_THEN_RUN:
  				if (previous.isFelicitous())
-	 				previous = Commands.run(
+	 				previous = RunHook.run(
 	 						format( values, previous.answer(), false ).toString(),
 	 						previous.answer()
 	 				);
@@ -414,12 +434,12 @@ public class Intention {
  				
  			case N_THEN_REPLY:
  				if (previous.isFelicitous())
- 					previous.reply( values );
+ 					previous = reply( previous, values );
  				break;
  				
  			case N_THEN_ALLOP:
  				if (previous.isFelicitous())
-	 				previous = Engine.interp( this, previous );
+	 				previous = Builtins.interp( this, previous );
  				break;
 
  			default:
@@ -439,22 +459,22 @@ public class Intention {
  				break;
  				
  			case N_RUN:
- 				previous = Commands.run(
+ 				previous = RunHook.run(
 						format( values, previous.answer(), false ).toString(),
 						previous.answer()
 				);
  				break;
  				
- 			case N_REPLY: previous.reply( values );
+ 			case N_REPLY: previous = reply( previous, values );
  				break;
  				
- 			case N_ALLOP: previous = Engine.interp( this, previous );
+ 			case N_ALLOP: previous = Builtins.interp( this, previous );
  				break;
  				
 			default:
 				previous = conditionalMediation( previous );
  		}
-		audit.out( "felicity="+ previous.type() +", format="+previous.format() +", answer="+ previous.answer() );
+		audit.out( previous );
 		return previous;
 	}
 	
@@ -483,7 +503,7 @@ public class Intention {
 			case N_ELSE_RUN   : return ELSE_RUN;
 			case N_YEAH_RUN   : return THEN_RUN;
 			case N_NADA_RUN   : return ELSE_RUN;
-			case N_ALLOP      : return Engine.NAME;
+			case N_ALLOP      : return Builtins.NAME;
 			case N_AUTOP      : return NAME;
 			case N_FINALLY    : return FINALLY;
 			default:
@@ -516,20 +536,20 @@ public class Intention {
 			default : return Attribute.asString( typeToString( type ), value() );
 	}	}
 	
-	// Various separators for sep(), below, 
-	// and Intentions.toSpokenList()
-	public static final String      AND_SEP = "; and, ";
-	public static final String     THEN_SEP = "; then, ";
-	public static final String     ELSE_SEP = "; otherwise, ";
-	public static final String       IF_SEP = "if ";
-	public static final String AND_THEN_SEP = "; and then, ";
-	
-	public String sep( boolean first ) {
-		// a REPLY will force a break in the description.
-		if (type == N_REPLY      ||
-		    type == N_THEN_REPLY ||
-		    type == N_ELSE_REPLY)
-			return ELSE_SEP;
-		else
-			return first ? THEN_SEP : AND_THEN_SEP;
+	// to string, various formats
+	public void toXml( StringBuilder sb ){
+		sb.append(	"\n" );
+		sb.append( Audit.indent() );
+		sb.append(
+				Attribute.asString( 
+						Intention.typeToString( type() ),
+						value()
+		)		);
+	}
+	public void toStringIndented( StringBuilder sb, int line, boolean auditIntents ) {
+		sb.append( line == 0 ? ":" : ";" );
+		sb.append( "\n" );
+		sb.append( (auditIntents ? Audit.indent():"") );
+		sb.append( "    " );
+		sb.append( this );
 }	}

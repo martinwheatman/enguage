@@ -1,4 +1,4 @@
-package org.enguage.signs.sign.interpretant.intentions;
+package org.enguage.signs.sign.interpretant.intentions.hooks;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -6,16 +6,17 @@ import java.io.InputStreamReader;
 
 import org.enguage.Assets;
 import org.enguage.Config;
+import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
 
-public class Commands {
+public class RunHook {
 	private static Audit audit = new Audit( "Commands" );
 	
 	private String   command = "";
-	public  Commands command( String c ) {
+	public  RunHook command( String c ) {
 		command = Variable.deref( Strings.getStrings( c ))
 				.replace( new Strings( "SOFA" ), new Strings( java() ))
 				.contract( "/" ) // this gets undone!
@@ -37,7 +38,7 @@ public class Commands {
 	public  static String shell() { return shell; }
 	
 	private Reply runResult( int rc, Strings results ) {
-		//audit.in( "runresult", "rc="+ rc +", result=["+ results +"]")
+		audit.in( "runResult", "rc="+ rc +", result=["+ results +"]");
 		Reply r = new Reply();
 		
 		for (String result : results)
@@ -49,20 +50,13 @@ public class Commands {
 	 	 * No room for other response types
 	 	 */
 	 	r.type( rc == 0 ? Felicity.Type.OK : Felicity.Type.SOZ );
-	 	r.format(
- 			new Strings(
-	 			(rc == 0 ?
-	 					Felicity.Type.OK.value() :
-	 					Felicity.Type.SOZ.value())
-	 			+", ..."
- 			)
-	 	);
+	 	r.format( null ); // force reply to use answer verbatim
 		
-		//audit.out( "run result: "+ r )
+		audit.out( r );
 	 	return r;
 	}
 	
-	public  Commands injectParameter( String runningAns ) {
+	private RunHook injectRunParameter( String runningAns ) {
 		command = new Strings( command )
 				.replace( Strings.ELLIPSIS_STR, runningAns )
 				.replace( Config.placeholder(), runningAns )
@@ -70,7 +64,7 @@ public class Commands {
 		return this;
 	}
 	
-	public Reply run() {
+	private Reply run() {
 		Reply r = new Reply();
 		Strings results = new Strings();
 
@@ -81,7 +75,7 @@ public class Commands {
 			command = Assets.path() + command;
 				
 		audit.debug( "running: "+ command );
-		ProcessBuilder pb = new ProcessBuilder( "bash", "-c", command );
+		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command );
 		
 		try {
 			Process p = pb.start();
@@ -122,8 +116,11 @@ public class Commands {
 	}
 	
 	public static Reply run( String cmd, String answer ) {
-		return new Commands()
+		//audit.in( "run", "cmd="+ cmd +", answer="+ answer);
+		Reply r = new RunHook()
 				.command( cmd )
-				.injectParameter( answer )
+				.injectRunParameter( answer )
 				.run();
+		//audit.out( r );
+		return r;
 }	}

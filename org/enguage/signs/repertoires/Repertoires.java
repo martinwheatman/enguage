@@ -1,12 +1,10 @@
 package org.enguage.signs.repertoires;
 
-import java.util.TreeSet;
-
 import org.enguage.Config;
 import org.enguage.signs.Signs;
 import org.enguage.signs.repertoires.concepts.Autoload;
 import org.enguage.signs.repertoires.concepts.Concept;
-import org.enguage.signs.sign.interpretant.intentions.Engine;
+import org.enguage.signs.sign.interpretant.intentions.Builtins;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
@@ -27,7 +25,7 @@ public class Repertoires {
 	private static Signs signs = new Signs( "user" );
 	public  static Signs signs() {return signs;}
 	
-	private static Signs engine = new Signs( Engine.NAME ).add( Engine.commands() );
+	private static Signs engine = new Signs( Builtins.NAME ).add( Builtins.commands() );
 	private static Signs engine() {return engine;}
 	
 	// entry point for Enguage, re-entry point for Intentions
@@ -46,7 +44,7 @@ public class Repertoires {
 		if (Felicity.Type.DNU == r.type())
 			r = engine().mediate( u );
 	
-		audit.out();
+		audit.out( r );
 		return r;
 	}
 	
@@ -61,7 +59,7 @@ public class Repertoires {
 			name.equals("user"))
 			signs.show();
 			
-		else if (name.equals( Engine.NAME ))
+		else if (name.equals( Builtins.NAME ))
 			engine().show();
 
 		else if (name.equals( "intents" ))
@@ -101,7 +99,7 @@ public class Repertoires {
 				rc = new Strings(
 						"loaded repertoires include "+
 						new Strings( 
-								(TreeSet<String>)Concept.loaded()
+								Concept.loaded()
 						).toString( Config.andListFormat() )
 				);
 			else

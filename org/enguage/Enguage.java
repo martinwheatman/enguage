@@ -5,7 +5,7 @@ import java.io.File;
 import org.enguage.signs.repertoires.Repertoires;
 import org.enguage.signs.repertoires.concepts.Autoload;
 import org.enguage.signs.repertoires.concepts.Concept;
-import org.enguage.signs.sign.induction.Spoken;
+import org.enguage.signs.semiosis.Spoken;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
@@ -13,7 +13,6 @@ import org.enguage.signs.sign.symbol.where.Where;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.html.Attribution;
 import org.enguage.util.objectspace.list.Item;
 import org.enguage.util.objectspace.sofa.Overlay;
 import org.enguage.util.sys.Fs;
@@ -51,7 +50,6 @@ public class Enguage {
 	
 	private Strings mediateSingle( String uid, Strings utterance ) {
 		audit.in("mediateSingle", "uid="+ uid +", utt="+ utterance );
-		Strings reply;
 	
 		imagined( false );
 		Overlay.attach( uid );
@@ -68,21 +66,18 @@ public class Enguage {
 
 		// once processed, keep a copy
 		Utterance.previous( utterance );
+
 		//asymmetry: loaded as we've gone; tidy-up once here
 		Autoload.unloadAged();
 		Overlay.detach();
 		
-		// both these need to be called... :-/
-		completeTransaction( r.toStrings() );
-		reply = Reply.say().appendAll( r.toStrings() );
-		Reply.say( null );
+		completeTransaction( r.type() );
 		
-		// According to Wikipedia, ...  (set in config.xml)
-		// If we've picked up a source, attribute it!
-		reply = Attribution.attributeSource( reply );
-		Reply.previous( reply );
+		// This is only ever constructed when finally replying...
+		// reply "ok, you need ..." ===> 'ok, you need a coffee'
+		Strings reply = r.toReferent( utterance );
 		
-		audit.out();
+		audit.out( reply );
 		return reply;
 	}
 	
@@ -103,7 +98,7 @@ public class Enguage {
 			}
 			rc.addAll( reply );
 		}
-		audit.out();
+		audit.out( rc );
 		return rc.toString();
 	}
 	
@@ -121,15 +116,16 @@ public class Enguage {
 	}
 	
 	// helper methods...
-	private void completeTransaction( Strings sayThis ) { // 
+	private void completeTransaction( Felicity.Type sayThis ) { // 
+		//audit.in( "completeTransaction", "sayThis="+ sayThis);
 		if (imagined()) {
 			Overlay.undoTxn();
-			if (sayThis.begins( Felicity.dnu() ))
+			if (sayThis == Felicity.Type.DNU)
 				Repertoires.signs().ignoreNone();
 			
 		} else if (Utterance.isUnderstood()) {
 			Overlay.commitTxn();
-			if (sayThis.begins( Felicity.dnu() ))
+			if (sayThis == Felicity.Type.DNU)
 				Repertoires.signs().ignoreNone();
 			
 		} else {
@@ -138,7 +134,9 @@ public class Enguage {
 			             +Repertoires.signs().ignore().toString() );
 			Repertoires.signs().ignoreNone();
 			shell.aloudIs( true ); // sets aloud for whole session if reading from fp
-	}	}
+		}
+		//audit.out();
+	}
 	
 	/*
 	 *  test code....

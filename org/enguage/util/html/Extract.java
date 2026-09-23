@@ -3,7 +3,8 @@ package org.enguage.util.html;
 import java.util.ListIterator;
 
 import org.enguage.signs.repertoires.Repertoires;
-import org.enguage.signs.sign.induction.Written;
+import org.enguage.signs.semiosis.Written;
+import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -112,7 +113,7 @@ public class Extract {
 				// On "no", we have found a header: list values...
 				Attributes opts = listHdrValues( hs );
 				String value = name;
-				ensignOptions( Attribution.decodeSource( fname ), name, opts );
+				ensignOptions( Topic.decodeSource( fname ), name, opts );
 				
 				// ...and prompt user to say one of these options:
 				// [ "tip height", "or", "Architectural height", "or", ... 
@@ -163,7 +164,7 @@ public class Extract {
 			
 			// unwrap fname
 			String fname = Strings.trim( args.remove( args.size()-1 ), '"' );
-			Attribution.source( Attribution.decodeSource( fname )); // e.g. wikipedia
+			Attribution.source( Topic.decodeSource( fname )); // e.g. wikipedia
 			topic = new Topic( fname );
 			
 			if (args.isEmpty())

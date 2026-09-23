@@ -1,7 +1,7 @@
-package org.enguage.signs.sign.interpretant;
+package org.enguage.signs.sign.interpretant.intentions.hooks;
 
-public class Hook {
-	private Hook() {}
+public class HookType {
+	private HookType() {}
 	public  static final String   RUN_HOOK = "run";		// external code/program
 	public  static final String    DO_HOOK = "perform"; // internal code/class
 	public  static final String REPLY_HOOK = "reply";	// Referent object

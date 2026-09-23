@@ -4,8 +4,8 @@ import org.enguage.Assets;
 import org.enguage.signs.repertoires.Repertoires;
 import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.signs.repertoires.concepts.Similarity;
+import org.enguage.signs.semiosis.Spoken;
 import org.enguage.signs.sign.Sign;
-import org.enguage.signs.sign.induction.Spoken;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
@@ -125,5 +125,5 @@ public class Perform {
 				r.answer( tmp.toString() );
 				// answer, format::- yes, it is | 5, two plus three is 5.
 		}	}
-		audit.out( "felicity="+ r.type() +", format="+r.format() +", answer="+ r.answer() );
+		audit.out( r );
 }	}

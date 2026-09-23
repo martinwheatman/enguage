@@ -3,13 +3,12 @@ package org.enguage.util.wikipedia;
 import java.util.ListIterator;
 
 import org.enguage.signs.repertoires.Repertoires;
-import org.enguage.signs.sign.induction.Written;
+import org.enguage.signs.semiosis.Written;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Trace;
-import org.enguage.util.html.Attribution;
 import org.enguage.util.html.Extract;
 import org.enguage.util.html.HtmlStream;
 import org.enguage.util.html.HtmlTable;
@@ -54,7 +53,7 @@ public class InfoBox {
 						"infobox"
 				);
 		topic  = new Topic( fname );
-		source = Attribution.decodeSource( fname );
+		source = Topic.decodeSource( fname );
 	}
 	
 	public Strings doGet( Strings args ) {

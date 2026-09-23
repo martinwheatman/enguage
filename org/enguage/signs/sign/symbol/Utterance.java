@@ -12,6 +12,7 @@ import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.attr.Context;
+import org.enguage.util.audit.Trace;
 import org.enguage.util.objectspace.Numeric;
 import org.enguage.util.objectspace.Variable;
 
@@ -76,8 +77,9 @@ public class Utterance {
 	public String toString( int layout ) { return expanded.toString( layout );}
 	public String toString() { return toString( Strings.SPACED );}
 	
+	static Trace trace = new Trace( "utterance" );
 	public  static  Strings  externalise( Strings reply, boolean verbatim ) {
-		
+		trace.in("externalise", "reply="+ reply +", "+ verbatim );
 		reply = Variable.derefOrPop( reply.listIterator());
 		
 		// outbound and general colloquials
@@ -95,8 +97,12 @@ public class Utterance {
 			tmp.add( Strings.fromUnderscored( r ));
 		reply = tmp;
 		
-		return Englishisms.asStrings( Numeric.deref( reply ))
-				.contract( Englishisms.APOSTROPHE );
+		trace.debug( reply );
+		
+		reply = Englishisms.asStrings( Numeric.deref( reply ));
+		reply.contract( Englishisms.APOSTROPHE );
+		trace.out(reply);
+		return reply;
 	}
 	
 	// --

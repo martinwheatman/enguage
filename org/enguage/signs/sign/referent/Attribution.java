@@ -1,6 +1,5 @@
-package org.enguage.util.html;
+package org.enguage.signs.sign.referent;
 
-import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 
 public class Attribution {
@@ -19,14 +18,6 @@ public class Attribution {
 	public  static String source() {return source;}
 	public  static void   source( String s ) {source = s;}
 	
-	public  static String decodeSource( String fname ) {
-		// e.g. "./fsroot/wikipedia/topic.html" => "wikipedia"
-		String[] source = fname.split( "/" );
-		// can't be certain of the length of the path...
-		// ...so take if from the end!
-		return source.length>=2 ? source[ source.length - 2 ] : "";
-	}
-
 	// this is only when replying to the user...
 	public static Strings attributeSource( Strings reply ) {
 		if (!source().equals( "" ) ) {

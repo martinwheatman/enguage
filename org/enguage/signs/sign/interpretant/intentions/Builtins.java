@@ -14,9 +14,9 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
 import org.enguage.util.objectspace.sofa.Overlay;
 
-public final class Engine {
+public final class Builtins {
 	
-	private Engine() {}
+	private Builtins() {}
 	
 	public  static final String NAME = "engine";
 	private static final Audit audit = new Audit( NAME );
@@ -119,11 +119,11 @@ public final class Engine {
 		// 'say' IS: 'say "what";' OR: 'say egress is back to the wheel;'
 		// so we need to trim the quoted speech...
 		if (cmds.size() == 1)
-			Reply.say( Variable.deref(
+			Reply.sayAppend( Variable.deref(
 				new Strings( Strings.trim( cmds.get( 0 ), Strings.DOUBLE_QUOTE ))
 			)                        );
 		else
-			Reply.say( Variable.deref( new Strings( cmds )));
+			Reply.sayAppend( Variable.deref( new Strings( cmds )));
 	}
 	
 	public static Reply interp( Intention in, Reply r ) {

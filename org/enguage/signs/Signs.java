@@ -157,7 +157,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 	}	}
 	private void auditOut(Reply r) {
 		if (Audit.allAreOn())
-			audit.out( "felicity="+ r.type() +", format="+r.format() +", answer="+ r.answer());
+			audit.out( r );
 	}
 	// --- Audit end
 	// -----------------------------

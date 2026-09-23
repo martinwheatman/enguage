@@ -1,9 +1,9 @@
 package org.enguage.util.wikipedia;
 
+import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Trace;
-import org.enguage.util.html.Attribution;
 import org.enguage.util.html.HtmlText;
 import org.enguage.util.html.Paragraph;
 

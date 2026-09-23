@@ -1,13 +1,25 @@
 package org.enguage.signs.sign.interpretant.intentions;
 
 import org.enguage.Config;
+import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 import org.enguage.util.attr.Context;
+import org.enguage.util.audit.Audit;
 
 public class Reply {
+
+	private static Audit audit= new Audit( "Reply" );
+
+	public Reply() {}
+	public Reply( Felicity.Type t ) {type = t;}
+	public Reply( Strings ans ) {
+		this( Felicity.typeFromStrings( ans ));
+		answer = ans.toString();
+	}
+	
 	
 	/** a Reply is a 'formatted' 'answer', with possibly a 'say' prefix
 	 * [ prefix = "according to Douglas Adams"
@@ -40,50 +52,40 @@ public class Reply {
 	 * Say list
 	 */
 	private static  Strings say = new Strings();
-	public  static  Strings say() {return say;}
-	public  static  void    say( Strings sa ) {
-		if (sa == null)  // null to reset it!
-			say = new Strings();
-		else
-			say.addAll( Terminator.addTerminator( sa ));
+	public  static  Strings sayOutput() {
+		Strings tmp = say;
+		say = new Strings();
+		return tmp;
 	}
+	public  static  void    sayAppend( Strings sa ) {
+		say.addAll( Terminator.addTerminator( sa ));
+	}
+	private static String sayToString() {return say.isEmpty()? "" : "SAY: "+ say +"; ";}
 	
 	/* ------------------------------------------------------------------------
 	 * Answer - a simple string "42" or list "coffee and biscuits"?
 	 */
-	private String noAnswer = "";	
-	private String answer = noAnswer;	
+	private String noAnswer = "";
+	private String answer = noAnswer;
 	public  Reply  answer( String ans ) {answer = ans; return this;}
 	public  String answer() {return answer;}
+	private String answerToString() {return answer.equals("") ? "" : "ANSWER: "+ answer +"; ";}
 	
 	/* ------------------------------------------------------------------------
 	 * Format - the shape of the reply "x y Z" intention, e.g. x y 24
 	 */
 	private Strings format = new Strings();
 
-	public  Strings format() {
-		if (format.isEmpty())
-			format = answer().isEmpty() ?
-					Felicity.dnu() : new Strings( answer() ); 
-			
-		// if required put in answer (verbatim!)
-		else if (format.contains( Strings.ELLIPSIS ))
-			format.replace( Strings.ELLIPSIS_STR, answer() );
-		
-		else if (format.contains( Config.placeholder() ))
-			format.replace( Config.placeholder(), answer() );
-		
-		// According to Wikipedia, ...  (set in config.xml)
-		// If we've picked up a source, attribute it!
-		//format = Attribution.attributeSource( format )
-		
-		return format;
-	}
 	public  Reply   format( Strings f ) {
-		format = Context.deref( f );
+		if (null==f)
+			format = new Strings(); // Empty format!!
+		else
+			format = Context.deref( f );
 		return this;
 	}
+	private String formatToString() {return format.isEmpty()?"":"FORMAT: "+ format +"; ";}
 	// ------------------------------------------------------
+	public String toString() { return sayToString() + formatToString() + answerToString();}
 	
 	private static  boolean verbatim = false; // set to true in handleDNU()
 	private static  boolean isVerbatim() {return verbatim;}
@@ -119,41 +121,64 @@ public class Reply {
 	/* ------------------------------------------------------------------------
 	 * To strings....
 	 */
-	public Strings toStrings() {
-
-		Strings reply = Utterance.externalise( format(), isVerbatim() );
-		
-		if (Utterance.understoodIs( type() != Felicity.Type.DNU )) {
-			// used in disambiguation ordering :/
-			if (!repeated())
-				previous( reply );
+	private Strings injectAnswer(Strings format, String answer, Strings said) {
+		audit.in( "injectAnswer", "fmt="+ format +", ans="+ answer );
+		if (format.isEmpty()) {
 			
-		} else
-			toDnu( Utterance.previous() );
-		
-		return reply;
+			if (answer.isEmpty())
+				format = new Strings( Felicity.dnu() + ", "+ said );
+			else // no reply "", run "" answer
+				format.append( answer );
+			
+		} else {
+			// if required put in answer (verbatim!)
+			if (format.contains( Strings.ELLIPSIS ))
+				format.replace( Strings.ELLIPSIS_STR, new Strings( answer ));
+			
+			else if (format.contains( Config.placeholder() ))
+				format.replace( Config.placeholder(), new Strings( answer ));
+		}
+		audit.out( format );
+		return format;
 	}
 	
-	// NB: no toString() as this has the side effect of cancelling 
-	// attribution: take attribution back out to top level Enguage?
-	// ...and replyToString()
-	
-	/* ------------------------------------------------------------------------
-	 *  Intention
-	 */
-	public Reply reply( Strings values ) {
-		// Accumulate reply - currently "say this"
-		if (values.equals( Config.accumulateCmds() )) // say so -- possibly need new intention type?
-			Reply.say( toStrings() );
+	public Strings toReferent( Strings said ) {
+
+		Strings reply = format; // don't alter format ;-)
 		
-		// propagate reply and return - is currently "say so"
-		else if (values.equals( Config.propagateReplys() ))
-			doneIs( true ); // just pass out this reply
+		audit.in( "toRef", "[(Reply)"+ this +"]");
+		
+		if (reply.isEmpty()) { // on: run hook
+			reply.append( answer );
 			
-		else {// reply "I don't understand" is like an exception?
-			type( Felicity.typeFromStrings( values ));
-			format( new Strings( values ));
-			doneIs( type() != Felicity.Type.DNU );
+		} else { 
+			if (Utterance.understoodIs( type() != Felicity.Type.DNU )) {
+				// used in disambiguation ordering! >:-O
+				if (!repeated())
+					previous( reply );
+				
+			} else
+				toDnu( Utterance.previous() );
 		}
-		return this;
+
+		// "According to Wikipedia", ...  (set in config.xml)
+		// If we've used up a source, attribute it!
+		reply = Attribution.attributeSource( reply );
+		
+		// .. then we can prepend things to say, e.g. caveats
+		reply = sayOutput().appendAll( reply );		
+		
+		// finally, remember what we've said...
+		previous( reply );
+		
+		/* ********************************************************************
+		 * new strings (below): with, as before, 
+		 *                      without breaks formatting of run output.
+		 */
+		reply = injectAnswer( reply,  answer, said );
+		
+		reply = Utterance.externalise( reply, isVerbatim() );
+		
+		audit.out( reply );
+		return reply;
 }	}

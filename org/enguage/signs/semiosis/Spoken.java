@@ -1,4 +1,4 @@
-package org.enguage.signs.sign.induction;
+package org.enguage.signs.semiosis;
 
 import java.util.ListIterator;
 import java.util.Locale;
@@ -6,8 +6,8 @@ import java.util.Locale;
 import org.enguage.signs.repertoires.Repertoires;
 import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.signs.sign.Sign;
-import org.enguage.signs.sign.interpretant.Hook;
 import org.enguage.signs.sign.interpretant.Intention;
+import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
@@ -220,9 +220,9 @@ public class Spoken {
 			// N.B. this method is not currently exercised!!!
 			String cmd = args.get( 0 ); // don't remove it
 			int base = Intention.N_THINK;
-			if (cmd.equals( Hook.DO_HOOK ))
+			if (cmd.equals( HookType.DO_HOOK ))
 				base = Intention.N_DO;
-			else if (cmd.equals( Hook.REPLY_HOOK ))
+			else if (cmd.equals( HookType.REPLY_HOOK ))
 				base = Intention.N_REPLY;
 			
 			voiced.append( // all finals at the end :)
