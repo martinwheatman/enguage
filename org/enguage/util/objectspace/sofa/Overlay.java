@@ -125,23 +125,19 @@ public class Overlay {
 	private static final String DETACHED = null;
 	private static       String   series = DETACHED;
 	
-	private static void  series( String nm ) {if (nm != null) series = nm; }
-	
 	// version numbers...
 	// private static final int lowest() {return 1
 	private static final int  LOWEST = 1;
-	
 	private static final int  DEFAULT_HIGHEST = -1; // 0, 1, ..., n => 1+n; -1 == detached
 	private static       int  highest = DEFAULT_HIGHEST; // 0, 1, ..., n => 1+n; -1 == detached
-	private static final void highest( int n ) {highest = n;}
 	
 	private static final void countOverlays() {
-		highest( DEFAULT_HIGHEST );
+		highest = DEFAULT_HIGHEST;
 		String[] files = new File( root ).list();
 		if (files != null)
 			for (String file : files)
 				try {	int tmp = Integer.parseInt( file );
-						if (tmp > highest) highest( tmp );
+						if (tmp > highest) highest = tmp;
 				} catch (Exception ex) {/*ignore*/}
 	}
 	
@@ -157,20 +153,18 @@ public class Overlay {
 	// -- - attach / detach
 	// ---
 	private static boolean attached = false;
-	public  static boolean attached() {return attached;}
-	private static void    attached(boolean b) {attached = b;}
 	
 	private static String  nth( int vn ) {return root + vn;}
 	
 	public  static Strings attach( String userId ) {
 		Strings rc = Felicity.okay();
-		if (!attached()) {
-			attached( true );
+		if (!attached) {
+			attached = true;
 			
 			root( userId );
 			set( get()); // set singleton
 			String cwd = System.getProperty( "user.dir" );
-			series( new File( cwd ).getName() );
+			series = new File( cwd ).getName();
 			
 			//audit.debug( "attaching to "+ new File( cwd ).getName() )
 			Link.fromString( root + series, cwd );
@@ -183,9 +177,9 @@ public class Overlay {
 		return rc;
 	}
 	public static  void    detach() {
-		if (attached()) {
-			series( DETACHED );
-			attached( false );
+		if (attached) {
+			series = DETACHED;
+			attached = false;
 	}	}
 
 	// ------------------------------------------------------------------------
@@ -211,7 +205,7 @@ public class Overlay {
 			highest--;
 	}	}
 	private static void consolidate() {
-		if (attached()) {
+		if (attached) {
 			int penultimate = highest-1;
 			while (penultimate > LOWEST)
 				combineWithLower( penultimate-- );
@@ -282,7 +276,7 @@ public class Overlay {
 			vfname = "i/" + vfname.substring( 3 );
 		//
 		//
-		if (attached() && overlay.isOverlaid( vfname ))
+		if (attached && overlay.isOverlaid( vfname ))
 			switch (modeChs) {
 				case MODE_READ   : return overlay.find( vfname ); 
 				case MODE_DELETE : return overlay.delCandidate( vfname, highest );
@@ -316,7 +310,7 @@ public class Overlay {
 	
 	// ------------------------------------------------------------------------
 	// ------------------------------------------------------------------------
-	// --- Transactions
+	// --- Transactions - regardless of attached() !!!
 	// ---
 	public  static void startTxn() {append();}
 	public  static void undoTxn()  {

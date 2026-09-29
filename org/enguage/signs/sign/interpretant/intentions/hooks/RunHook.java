@@ -10,20 +10,13 @@ import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.objectspace.Variable;
 
 public class RunHook {
-	private static Audit audit = new Audit( "Commands" );
+	private static Audit audit = new Audit( "RunHook" );
 	
 	private String   command = "";
-	public  RunHook command( String c ) {
-		command = Variable.deref( Strings.getStrings( c ))
-				.replace( new Strings( "SOFA" ), new Strings( java() ))
-				.contract( "/" ) // this gets undone!
-				.linuxSwitches()
-				.toString();
-		return this;
-	}
+	
+	private RunHook( String c ) {command=c;}
 	
 	private static String classpath = "";
 	public  static String classpath() { return classpath; }
@@ -57,10 +50,8 @@ public class RunHook {
 	}
 	
 	private RunHook injectRunParameter( String runningAns ) {
-		command = new Strings( command )
-				.replace( Strings.ELLIPSIS_STR, runningAns )
-				.replace( Config.placeholder(), runningAns )
-				.toString();
+		command = command.replace( Strings.ELLIPSIS, runningAns );
+		command = command.replace( Config.placeholder().toString(), runningAns );
 		return this;
 	}
 	
@@ -68,8 +59,6 @@ public class RunHook {
 		Reply r = new Reply();
 		Strings results = new Strings();
 
-		// somehow '/' seem to get separated!!! 
-		command = new Strings( command ).contract( "/" ).toString();	
 		// benign for non-Android...
 		if (Assets.context() != null && command.startsWith( "sbin/" ))
 			command = Assets.path() + command;
@@ -116,11 +105,10 @@ public class RunHook {
 	}
 	
 	public static Reply run( String cmd, String answer ) {
-		//audit.in( "run", "cmd="+ cmd +", answer="+ answer);
-		Reply r = new RunHook()
-				.command( cmd )
+		audit.in( "run", "cmd="+ cmd +", answer="+ answer);
+		Reply r = new RunHook( cmd )
 				.injectRunParameter( answer )
 				.run();
-		//audit.out( r );
+		audit.out( r );
 		return r;
 }	}

@@ -51,8 +51,10 @@ public class Enguage {
 	private Strings mediateSingle( String uid, Strings utterance ) {
 		audit.in("mediateSingle", "uid="+ uid +", utt="+ utterance );
 	
-		imagined( false );
 		Overlay.attach( uid );
+
+		// initialise speech
+		imagined( false );
 		Where.clearLocation();
 		Item.resetFormat();
 		Repertoires.signs().firstMatch( true );
@@ -71,7 +73,19 @@ public class Enguage {
 		Autoload.unloadAged();
 		Overlay.detach();
 		
-		completeTransaction( r.type() );
+		if (imagined()) {
+			Overlay.undoTxn();
+			if (r.type() == Felicity.Type.DNU)
+				Repertoires.signs().ignoreNone();
+			
+		} else {
+			// really lost track?
+			audit.debug( "utterance is not understood, forgetting to ignore: "
+			             +Repertoires.signs().ignore().toString() );
+			Repertoires.signs().ignoreNone();
+			shell.aloudIs( true ); // sets aloud for whole session if reading from fp
+		}
+
 		
 		// This is only ever constructed when finally replying...
 		// reply "ok, you need ..." ===> 'ok, you need a coffee'
@@ -115,30 +129,7 @@ public class Enguage {
 			return multiMediate( Overlay.DEFAULT_USERID, said );
 	}
 	
-	// helper methods...
-	private void completeTransaction( Felicity.Type sayThis ) { // 
-		//audit.in( "completeTransaction", "sayThis="+ sayThis);
-		if (imagined()) {
-			Overlay.undoTxn();
-			if (sayThis == Felicity.Type.DNU)
-				Repertoires.signs().ignoreNone();
-			
-		} else if (Utterance.isUnderstood()) {
-			Overlay.commitTxn();
-			if (sayThis == Felicity.Type.DNU)
-				Repertoires.signs().ignoreNone();
-			
-		} else {
-			// really lost track?
-			audit.debug( "utterance is not understood, forgetting to ignore: "
-			             +Repertoires.signs().ignore().toString() );
-			Repertoires.signs().ignoreNone();
-			shell.aloudIs( true ); // sets aloud for whole session if reading from fp
-		}
-		//audit.out();
-	}
-	
-	/*
+	/* ************************************************************************
 	 *  test code....
 	 */
 	public static void usage() {

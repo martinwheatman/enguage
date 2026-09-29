@@ -1,0 +1,9 @@
+On "is sap running":
+	run "curl -s http://localhost:8080/odata/v4/CatalogService/";
+	reply "return is ...".
+
+On "list the books in stock":
+	run "curl -s http://localhost:8080/odata/v4/CatalogService/Books".
+	
+#] is sap running.
+#] list the books in stock.
