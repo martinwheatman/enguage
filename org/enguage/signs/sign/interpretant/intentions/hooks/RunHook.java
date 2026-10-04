@@ -10,6 +10,7 @@ import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.objectspace.Variable;
 
 public class RunHook {
 	private static Audit audit = new Audit( "RunHook" );
@@ -50,8 +51,12 @@ public class RunHook {
 	}
 	
 	private RunHook injectRunParameter( String runningAns ) {
+		
+		command = Variable.replaceVariables( command );
+		
 		command = command.replace( Strings.ELLIPSIS, runningAns );
 		command = command.replace( Config.placeholder().toString(), runningAns );
+		
 		return this;
 	}
 	

@@ -204,6 +204,22 @@ public class Variable {
 		return out;
 	}
 	
+	// ========================================================================
+	// ...called from RunHook.java
+	public static String replaceVariables( String str ) {
+		Strings strs = new Strings( str );
+		for (String s : strs) {
+			// need to check if str is uppercase?
+			String val = new Variable( s ).get();
+			if (val == null) { // belt and braces?
+				str = str.replace( s, "" );
+			} else if (!val.equals( "" )) {
+				str = str.replace( s, val );
+		}	}
+		return str;
+	}
+	// ========================================================================
+	
 	public  static Strings perform( Strings args ) {
 		audit.in( "perform", args.toString() );
 		Strings  rc = Felicity.okay();

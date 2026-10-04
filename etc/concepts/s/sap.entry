@@ -1,9 +1,12 @@
 On "is sap running":
 	run "curl -s http://localhost:8080/odata/v4/CatalogService/";
-	reply "return is ...".
+	if so, reply "yes, it is";
+	reply "no, it is not".
 
 On "list the books in stock":
+	is sap running;
+	if not, reply "sorry, sap is not running";
 	run "curl -s http://localhost:8080/odata/v4/CatalogService/Books".
 	
-#] is sap running.
-#] list the books in stock.
+#] is sap running : yes, it is | no, it is not.
+#] list the books in stock : sorry, sap is not running | - .

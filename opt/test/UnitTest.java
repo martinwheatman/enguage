@@ -41,6 +41,7 @@ public class UnitTest {
 	private static final String   TEST_PROMPT = "\nuser>  ";
 	private static final String  REPLY_PROMPT = "reply> ";
 	private static final String IGNORE_PROMPT = "ignoring: ";
+	private static final String IGNORE_VALUE  = "-";
 	
 	public  static void test( String  cmd ) {test( cmd, null );}
 	public  static void test( String  cmd, String expected ) {test( cmd, expected, null );}
@@ -52,12 +53,12 @@ public class UnitTest {
 
 
 		// expected == null => don't check reply, expected == '-' => silent!
-		if (expected == null || !expected.equals( "-" ))
+		if (expected == null || !expected.equals( IGNORE_VALUE ))
 			Audit.log( TEST_PROMPT+ cmd +".");
 		
 		String reply = Enguage.get().mediateDefaultDebug( new Strings( cmd ));
 
-		if (expected == null || !expected.equals( "-" )) {
+		if (expected == null || !expected.equals( IGNORE_VALUE )) {
 		
 			if (expected == null)
 				Test.ignore( "("+ IGNORE_PROMPT+ reply +".)" );
@@ -68,17 +69,21 @@ public class UnitTest {
 			else if (unexpected == null)                 // no second chance
 				audit.FATAL(
 					"reply: '"+    reply    +"',\n              "+
-					"expected: '"+ expected +"' "
+					"expected: '"+ expected +"'"
 				);
 		
 			else if (new Strings(reply).equals( new Strings( unexpected )))
 				Test.pass( REPLY_PROMPT+ reply +".\n" ); // count 2nd opt
 			
-			else                                        // second chance failed too!
+            // second chance failed too!
+			else if (unexpected.equals( IGNORE_VALUE )) // skip alternate
+				Test.ignore( "("+ IGNORE_PROMPT+ reply +".)" );
+
+			else
 				//Repertoire.signs.show()
 				audit.FATAL(            "reply: '"+ reply      +"'\n"+
 				       "              expected: '"+ expected   +"'\n"+
-				       "           alternately: '"+ unexpected
+				       "           alternately: '"+ unexpected +"'"
 				);
 	}	}
 	
