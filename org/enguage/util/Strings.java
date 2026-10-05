@@ -224,10 +224,28 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		StringBuilder as = new StringBuilder();
 		int i = 0;
 		as.append( fore );
-		for (String s : this)
-			as.append((i++ == 0 ? "" : mid) + s);
+		for (String s : this) {
+			as.append(i++ == 0 ? "" : mid);
+			as.append( s );
+		}
 		as.append( aft );
 		return as.toString();
+	}
+	private String toString( String mid,  String midLast ){
+		StringBuilder rc = new StringBuilder();
+		ListIterator<String> li = listIterator();
+		if (li.hasNext()) {
+			rc.append( li.next() );
+			while (li.hasNext()) {
+				String tmp = li.next();
+				rc.append(li.hasNext() ? mid : midLast );
+				rc.append( tmp );
+		}  }
+		return rc.toString();
+	}
+	private String toString( String fore, String mid,  String midLast, String aft ){
+		return fore + toString( mid, midLast ) + aft;
+		
 	}
 	public String toString( int n ) {
 		switch (n) {
@@ -248,29 +266,21 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	public String toString( Strings seps ) {
 		if (size() == 0)
 			return "";
-		else if (null == seps)
+
+		else if (null == seps || seps.isEmpty())
 			return toString( SPACED );
+
 		else if (seps.size() == 1)
 			return toString( "", seps.get( 0 ), "" );
-		else if (seps.size() == 2) { // oxford comma: ", ", ", and "
-			StringBuilder rc = new StringBuilder();
-			ListIterator<String> li = listIterator();
-			if (li.hasNext()) {
-				rc.append( li.next() );
-				String first = seps.get( 0 ),
-				       last = seps.get( 1 );
-				while (li.hasNext()) {
-					String tmp = li.next();
-					rc.append((li.hasNext() ? first : last) + tmp);
-			}  }
-			return rc.toString();
-		} else if (seps.size() == 4) {
-			Strings tmp = new Strings();
-			tmp.add( seps.get( 1 ));
-			tmp.add( seps.get( 2 ));
-			return seps.get( 0 ) + toString( tmp ) + seps.get( 3 );
-		} else 
+
+		else if (seps.size() == 2)
+			return toString( seps.get( 0 ), seps.get( 1 ));
+
+		else if (seps.size() == 3)
 			return toString( seps.get( 0 ), seps.get( 1 ), seps.get( 2 ));
+
+		else // seps must be > 3
+			return toString( seps.get( 0 ), seps.get( 1 ), seps.get( 2 ), seps.get( 3 ));
 	} // don't use traceOutStrings here -- it calls Strings.toString()!
 	// --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- 
 	public static boolean isAlphabetic( String s ) {

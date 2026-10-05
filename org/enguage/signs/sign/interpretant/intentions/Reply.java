@@ -15,9 +15,9 @@ public class Reply {
 
 	public Reply() {}
 	public Reply( Felicity.Type t ) {type = t;}
-	public Reply( Strings ans ) {
-		this( Felicity.typeFromStrings( ans ));
-		answer = ans.toString();
+	public Reply( Strings a ) {
+		this( Felicity.typeFromStrings( a ));
+		answer( a.toString() );
 	}
 	
 	
@@ -65,11 +65,18 @@ public class Reply {
 	/* ------------------------------------------------------------------------
 	 * Answer - a simple string "42" or list "coffee and biscuits"?
 	 */
-	private String noAnswer = "";
-	private String answer = noAnswer;
-	public  Reply  answer( String ans ) {answer = ans; return this;}
-	public  String answer() {return answer;}
-	private String answerToString() {return answer.equals("") ? "" : "ANSWER: "+ answer +"; ";}
+	private static final String NO_ANSWER = "";
+	
+	// Multiple answers: on running commands, one line for each.
+	private Strings answers = new Strings();
+	public  void    answersAdd( String a ) {answers.add( a );} // will be called from RunHook!!!
+	private String  answers() {return answers.toString( Config.andListFormat() );}
+
+	// Backwards compatible: one answer in a single string, e.g. "a coffee and a biscuit"
+	public  Reply  answer( String a ) {answers = new Strings(); answers.add( a ); return this;}
+	public  String answer() {return answers();}
+	
+	private String answerToString() {return answer().equals("") ? "" : "ANSWER: "+ answer() +"; ";}
 	
 	/* ------------------------------------------------------------------------
 	 * Format - the shape of the reply "x y Z" intention, e.g. x y 24
@@ -115,7 +122,7 @@ public class Reply {
 	public void toIdk() {
 		format( Felicity.dnk());
 		type( Felicity.Type.DNK );
-		answer( noAnswer ); // reset
+		answer( NO_ANSWER ); // reset
 	}
 	
 	/* ------------------------------------------------------------------------
@@ -149,7 +156,7 @@ public class Reply {
 		audit.in( "toRef", "[(Reply)"+ this +"]");
 		
 		if (reply.isEmpty()) { // on: run hook
-			reply.append( answer );
+			reply.append( answer() );
 			
 		} else { 
 			if (Utterance.understoodIs( type() != Felicity.Type.DNU )) {
@@ -175,7 +182,7 @@ public class Reply {
 		 * new strings (below): with, as before, 
 		 *                      without breaks formatting of run output.
 		 */
-		reply = injectAnswer( reply,  answer, said );
+		reply = injectAnswer( reply,  answer(), said );
 		
 		reply = Utterance.externalise( reply, isVerbatim() );
 		

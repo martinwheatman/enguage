@@ -36,7 +36,7 @@ public class RunHook {
 		Reply r = new Reply();
 		
 		for (String result : results)
-	 		r.answer( result );
+	 		r.answersAdd( result );
 		/*
 	 	 * We have no control over what text the command sends back.
 	 	 * A zero result is success.

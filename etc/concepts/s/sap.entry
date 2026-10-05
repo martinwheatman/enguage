@@ -10,4 +10,5 @@ On "list the books in stock":
 	reply "the books in stock are ...".
 	
 #] is sap running          : no, it is not             | yes, it is.
-#] list the books in stock : sorry, sap is not running | the books in stock are Jane Eyre ( discounted ) .
+#] list the books in stock : sorry, sap is not running | the books in stock are Wuthering Heights , and Jane Eyre ( discounted ) .
+
