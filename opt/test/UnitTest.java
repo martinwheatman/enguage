@@ -24,7 +24,7 @@ public class UnitTest {
 	public  static final String   UT_LOCATION = "./selftest";
 	
 	private static final String COMMENT_START = "#";
-	private static final String    TEST_START = "]";
+	private static final String    TEST_START = "#]";
 	private static final String     LINE_TERM = ".";
 	private static final String     IN_UR_SEP = ":";
 	private static final String  IN_REPLY_SEP = "\\|"; // doesn't like '|'

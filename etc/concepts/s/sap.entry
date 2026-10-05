@@ -6,7 +6,8 @@ On "is sap running":
 On "list the books in stock":
 	is sap running;
 	if not, reply "sorry, sap is not running";
-	run "curl -s http://localhost:8080/odata/v4/CatalogService/Books".
+	run "curl -s http://localhost:8080/odata/v4/CatalogService/Books | jq -r '.value[].title'";
+	reply "the books in stock are ...".
 	
-#] is sap running : yes, it is | no, it is not.
-#] list the books in stock : sorry, sap is not running | - .
+#] is sap running          : no, it is not             | yes, it is.
+#] list the books in stock : sorry, sap is not running | the books in stock are Jane Eyre ( discounted ) .
