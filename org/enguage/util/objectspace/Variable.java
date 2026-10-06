@@ -205,17 +205,46 @@ public class Variable {
 	}
 	
 	// ========================================================================
-	// ...called from RunHook.java
+	// Replacing variable components within a String which we can convert to 
+	// Strings, as this will introduce spacing between tokens
+
+	private static final String CAP="CAP";
+	private static final String capitalise( String s ) { // [books|BOOKS] -> Books
+		return Character.toUpperCase(s.charAt(0)) + s.substring(1);
+	}
+	private static final String replaceVariable( String str, String s ) 
+	{
+		// check for CAP- option
+		boolean capitalise = false;
+		String[] strArr = s.split( "-" );
+		if (strArr.length > 0) {
+			capitalise = (strArr[0].equals( CAP ) && strArr.length > 1);
+			if (capitalise)
+				s = strArr[1];
+			else
+				capitalise = false;
+		}
+
+		// .. do the replacement
+		String val = new Variable( s ).get();
+		if (val == null) { // belt and braces?
+			str = str.replace( s, "" );
+		} else if (!val.equals( "" )) {
+			if (capitalise) {
+				val = capitalise( val );
+				s = CAP+"-"+s;
+			}
+			str = str.replace( s, val );
+		} // leave as is
+		return str;
+	}
+	// ------------------------------------------------------------------------
+	// Called from RunHook.java ...
 	public static String replaceVariables( String str ) {
 		Strings strs = new Strings( str );
-		for (String s : strs) {
-			// need to check if str is uppercase?
-			String val = new Variable( s ).get();
-			if (val == null) { // belt and braces?
-				str = str.replace( s, "" );
-			} else if (!val.equals( "" )) {
-				str = str.replace( s, val );
-		}	}
+		for (String s : strs) 
+			str = replaceVariable( str, s );
+		
 		return str;
 	}
 	// ========================================================================

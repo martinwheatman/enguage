@@ -210,7 +210,8 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		Strings ss = new Strings();
 		if (s != null && !s.equals( "" )) { // NB this doesn't tie up with parsing in Attributes.c!!!!
 			char[] buffer = s.toCharArray();
-			int  i = 0, sz = buffer.length;
+			int  i = 0; 
+			int sz = buffer.length;
 			while (i<sz) {
 				while (i < sz && Character.isWhitespace( buffer[ i ])) i++;
 				StringBuilder word = new StringBuilder( MAXWORD );
