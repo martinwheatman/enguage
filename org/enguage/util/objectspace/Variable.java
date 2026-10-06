@@ -208,21 +208,32 @@ public class Variable {
 	// Replacing variable components within a String which we can convert to 
 	// Strings, as this will introduce spacing between tokens
 
-	private static final String CAP="CAP";
-	private static final String capitalise( String s ) { // [books|BOOKS] -> Books
-		return Character.toUpperCase(s.charAt(0)) + s.substring(1);
+	private static final String UPPR="UC";
+	private static final String LOWR="LC";
+	private static final String CAML="CAMEL";
+	
+	private static final String toCamelcase( String string ) { // [catalogue service] -> CatalogueService
+		StringBuilder sb = new StringBuilder();
+		Strings strs = new Strings( string );
+		for (String s : strs) {
+			sb.append( Character.toUpperCase(s.charAt(0)));
+			sb.append( s.substring(1));
+		}
+		return sb.toString();
 	}
 	private static final String replaceVariable( String str, String s ) 
 	{
-		// check for CAP- option
-		boolean capitalise = false;
+		// check for CAML UPPR LOWR- option
+		boolean camelcased = false;
+		boolean touppercase = false;
+		boolean tolowercase = false;
 		String[] strArr = s.split( "-" );
 		if (strArr.length > 0) {
-			capitalise = (strArr[0].equals( CAP ) && strArr.length > 1);
-			if (capitalise)
+			camelcased  = (strArr[0].equals( CAML ) && strArr.length > 1);
+			touppercase = (strArr[0].equals( UPPR ) && strArr.length > 1);
+			tolowercase = (strArr[0].equals( UPPR ) && strArr.length > 1);
+			if (camelcased || touppercase || tolowercase)
 				s = strArr[1];
-			else
-				capitalise = false;
 		}
 
 		// .. do the replacement
@@ -230,9 +241,15 @@ public class Variable {
 		if (val == null) { // belt and braces?
 			str = str.replace( s, "" );
 		} else if (!val.equals( "" )) {
-			if (capitalise) {
-				val = capitalise( val );
-				s = CAP+"-"+s;
+			if (camelcased) {
+				val = toCamelcase( val );
+				s = CAML+"-"+s;
+			} else if (touppercase ) {
+				val = val.toUpperCase();
+				s = UPPR+"-"+s;
+			} else if (tolowercase ) {
+				val = val.toLowerCase();
+				s = LOWR+"-"+s;
 			}
 			str = str.replace( s, val );
 		} // leave as is
