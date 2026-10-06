@@ -1,15 +1,18 @@
 On "is sap running":
-	run "curl -s http://localhost:8080/odata/v4/CatalogService/";
+	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/";
 	if so, reply "yes, it is";
 	reply "no, it is not".
 
 On "list the ITEMS in stock":
 	is sap running;
 	if not, reply "sorry, sap is not running";
-	run "curl -s http://localhost:8080/odata/v4/CatalogService/CAMEL-ITEMS | jq -r '.value[].title'";
+	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/CAMEL-ITEMS | jq -r '.value[].title'";
 	if not, reply "the error is: ...";
 	reply "the ITEMS in stock are ...".
 	
+#] set server to localhost: ok , server is set to localhost.
+#] set port   to 8080     : ok , port is set to 8080.
+
 #] is sap running          : no, it is not | yes, it is.
 
 #] list the books in stock : sorry, sap is not running |
