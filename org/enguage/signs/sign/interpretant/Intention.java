@@ -280,7 +280,7 @@ public class Intention {
 	 */
 	public Reply reply( Reply r, Strings values ) {
 		
-		audit.in( "rely", "values="+ values +", said="+ Reply.previous() );
+		audit.in( "rely", "reply="+ r +", values="+ values );
 		if (values.equals( Config.propagateReplys() ))
 			r.doneIs( true ); // just pass out this reply
 			

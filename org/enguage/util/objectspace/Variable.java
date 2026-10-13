@@ -208,11 +208,13 @@ public class Variable {
 	// Replacing variable components within a String which we can convert to 
 	// Strings, as this will introduce spacing between tokens
 
+	private enum Case {UNKNOWN, UPPER, LOWER, MIXED} 
+	
 	private static final String UPPR="UC";
 	private static final String LOWR="LC";
-	private static final String CAML="CAMEL";
+	private static final String MIXD="MC";
 	
-	private static final String toCamelcase( String string ) { // [catalogue service] -> CatalogueService
+	private static final String toMixedCase( String string ) { // [catalogue service] -> CatalogueService
 		StringBuilder sb = new StringBuilder();
 		Strings strs = new Strings( string );
 		for (String s : strs) {
@@ -221,48 +223,57 @@ public class Variable {
 		}
 		return sb.toString();
 	}
-	private static final String replaceVariable( String str, String s ) 
-	{
-		// check for CAML UPPR LOWR- option
-		boolean camelcased = false;
-		boolean touppercase = false;
-		boolean tolowercase = false;
+	private static Case caseType( String[] strArr ) {
+		if (strArr.length <= 1) return Case.UNKNOWN;
+		Case rc = Case.UNKNOWN;
+		if (strArr[0].equals( MIXD )) rc = Case.MIXED;
+		if (strArr[0].equals( UPPR )) rc = Case.UPPER;
+		if (strArr[0].equals( LOWR )) rc = Case.LOWER;
+		return rc;
+	}
+	private static final String replaceVariable( String str, String s ) {
+		audit.in( "replaceVariable", "str="+ str +", s="+ s );
+		// "MC-CATALOG-SERVICE" => "CatalogService"
+		
 		String[] strArr = s.split( "-" );
+		// strArr = ["MC", "CATALOG", "SERVICE"]
 		if (strArr.length > 0) {
-			camelcased  = (strArr[0].equals( CAML ) && strArr.length > 1);
-			touppercase = (strArr[0].equals( UPPR ) && strArr.length > 1);
-			tolowercase = (strArr[0].equals( UPPR ) && strArr.length > 1);
-			if (camelcased || touppercase || tolowercase)
-				s = strArr[1];
+			int startIndex = 0;
+			Case c = caseType( strArr );
+			if (c != Case.UNKNOWN) // skip: ["MC, ...
+				startIndex = 1;
+		
+			// here if strArr > 2, then abut all with same casedness
+			// .. do the replacement
+			String val = new Variable( strArr[ startIndex ]).get();
+			
+			if (val == null) { // belt and braces?
+				str = str.replace( s, "" );
+				
+			} else if (!val.equals( "" )) {
+				
+				if (c == Case.MIXED)
+					val = toMixedCase( val );
+				else if (c == Case.UPPER )
+					val = val.toUpperCase();
+				else if (c == Case.LOWER )
+					val = val.toLowerCase();
+				
+				audit.debug( "Replacing:"+ s + ", with:"+ val );
+				str = str.replace( s, val );
+			} // leave as is
 		}
-
-		// .. do the replacement
-		String val = new Variable( s ).get();
-		if (val == null) { // belt and braces?
-			str = str.replace( s, "" );
-		} else if (!val.equals( "" )) {
-			if (camelcased) {
-				val = toCamelcase( val );
-				s = CAML+"-"+s;
-			} else if (touppercase ) {
-				val = val.toUpperCase();
-				s = UPPR+"-"+s;
-			} else if (tolowercase ) {
-				val = val.toLowerCase();
-				s = LOWR+"-"+s;
-			}
-			str = str.replace( s, val );
-		} // leave as is
-		return str;
+		return audit.out( str );
 	}
 	// ------------------------------------------------------------------------
 	// Called from RunHook.java ...
-	public static String replaceVariables( String str ) {
-		Strings strs = new Strings( str );
-		for (String s : strs) 
-			str = replaceVariable( str, s );
-		
-		return str;
+	public static String replaceVariables( String orig ) {
+		audit.in( "ReplacingVariables", "in: "+ orig );
+		Strings words = new Strings( orig );
+		for (String word : words)
+			if (Strings.isUCwHyphUs( word ))
+				orig = replaceVariable( orig, word );
+		return audit.out( orig );
 	}
 	// ========================================================================
 	
