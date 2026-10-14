@@ -13,7 +13,7 @@ import org.enguage.util.objectspace.Variable;
 import org.enguage.util.token.TokenStream;
 
 public class Attributes extends ArrayList<Attribute> {
-	static private Audit audit = new Audit( "Attributes" );
+	private static Audit audit = new Audit( "Attributes" );
 	static final long serialVersionUID = 0;
 	
 	public Attributes() { super(); }
@@ -24,7 +24,8 @@ public class Attributes extends ArrayList<Attribute> {
 		int i=0, sz=s.length();
 		while (i<sz && Character.isWhitespace( s.charAt( i ) )) i++; // read over spaces
 		while (i<sz && Character.isLetter( s.charAt( i ) )) {
-			String name = "", value = "";
+			String  name = "";
+			String value = "";
 			
 			while (i<sz && Character.isLetterOrDigit( s.charAt( i ) )) name += Character.toString( s.charAt( i++ ));
 			while (i<sz && Character.isWhitespace( s.charAt( i ) )) i++ ; // read over spaces
@@ -63,11 +64,13 @@ public class Attributes extends ArrayList<Attribute> {
 	}
 	public String toString( String sep ) {
 		if (null == sep) sep = "";
-		StringBuilder s = new StringBuilder();
+		StringBuilder sb = new StringBuilder();
 		Iterator<Attribute> ai = iterator();
-		while (ai.hasNext())
-			s.append( sep + ai.next().toString() );
-		return s.toString();
+		while (ai.hasNext()) {
+			sb.append( sep );
+			sb.append( ai.next().toString() );
+		}
+		return sb.toString();
 	}
 	@Override
 	public String toString() { return toString( " " ); }
@@ -244,7 +247,7 @@ public class Attributes extends ArrayList<Attribute> {
 					
 				} else if (rest) { // "martin or ruth" => "ruth"
 					String newValue = new Strings( value ).after(  "and" ).toString();
-					if (newValue.length() > 0)
+					if (!newValue.isEmpty())
 						value = newValue;
 					else
 						value = new Strings( value ).after( "or" ).toString();

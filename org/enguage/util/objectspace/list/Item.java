@@ -1,6 +1,5 @@
 package org.enguage.util.objectspace.list;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 import org.enguage.signs.sign.referent.Felicity;
@@ -21,6 +20,9 @@ public class Item {
 	private static      Audit audit = new Audit("Item" );
 	public static final String NAME = "item";
 	public static final int      ID = 171847; //Strings.hash( NAME );
+	
+	// standard names...
+	public static final String QUANTITY = "quantity";
 	
 	/* The format has a default value "QUANTITY,UNIT of,THIS,LOCATOR LOCATION"
 	 * The reasoning is from a Radio4 piece a year or two back, that there is a
@@ -43,47 +45,35 @@ public class Item {
 	public  String name() { return name; }
 	public  Item   name( String s ) { name=s; return this; }
 	
-	private Strings descr = new Strings();
-	public  Strings description() { return descr;}
-	public  Item    description( Strings s ) { descr=s; return this;}
+	private Strings description = new Strings();
+	public  Strings description() { return description;}
+	public  Item    description( Strings s ) { description=s; return this;}
 	
-	private static ArrayList<Strings> isStuff = new ArrayList<Strings>();
-	private static boolean isStuff( Strings s ) {return isStuff.contains( Plural.singular( s ));}
-	private static void    stuffIs( Strings s ) {
-		areThings.remove( Plural.plural( s ));
-		isStuff.add( Plural.singular( s ));
-	}
 	
-	private static ArrayList<Strings> areThings = new ArrayList<Strings>();
-	private static boolean areThings( Strings s ) {return areThings.contains( Plural.plural( s ));}
-	private static void    thingsAre( Strings s ) {
-		isStuff.remove( Plural.singular( s ));
-		areThings.add( Plural.plural( s ));
-	}
 	
 	private Attributes attrs = new Attributes();
 	public  Attributes attributes() { return attrs; }
-	public  Item       attributes( Attributes a ) { attrs=a; return this; }
+	public  Item       attributes( Attributes a ) { attrs=a==null?new Attributes():a; return this; }
 	public  String     attribute( String name ) { return attrs.value( name ); }
 	public  void       replace( String name, String val ) { attrs.replace( name, val );}
 	
-	public Item() {};
+	public Item() {}
 	public Item( Item item ) { // copy c'tor
 		name( item.name() );
 		description( new Strings( item.description() ));
 		attributes( new Attributes( item.attributes() ));
 	}
 	public Item( Strings ss ) { // [ "black", "coffee", "quantity='1'", "unit='cup'" ]
-		Attributes  a = new Attributes();
-		Strings descr = new Strings();
+		Attributes a = new Attributes();
+		Strings desc = new Strings();
 		
 		for (String s : ss)
 			if (Attribute.isAttribute( s ))
 				a.add( new Attribute( s ));
 			else if (!s.equals("-"))
-				descr.add( s );
+				desc.add( s );
 
-		description(  descr );
+		description( desc );
 		attributes( a );
 	}
 	public static Item next( ListIterator<String> si ) {
@@ -108,21 +98,22 @@ public class Item {
 		long it = -1;
 		try {
 			it = Long.valueOf( attribute( "WHEN" ));
-		} catch (Exception e){}
+		} catch (Exception e){/* fail silently */}
 		return it;
 	}
 	public int quantity() {
 		int quant = 1;
 		try {
-			quant = Integer.parseInt( attribute( "quantity" ));
-		} catch(Exception e) {} // fail silently
+			quant = Integer.parseInt( attribute( QUANTITY ));
+		} catch(Exception e) {/* fail silently */}
 		return quant;
 	}
 	public boolean equalsDescription( Item patt ) { // like Tag.equalsContent()
-		return Plural.singular( descr ).equals( Plural.singular( patt.description() ));
+		return Plural.singular( description ).equals( Plural.singular( patt.description() ));
 	}
 	public boolean matchesDescription( Item patt ){
-		return Plural.singular( descr ).contains( Plural.singular( patt.description() ));
+		audit.debug( "matchesDescription:"+ Plural.singular( description ) +"<=>"+ Plural.singular( patt.description() ));
+		return Plural.singular( description ).contains( Plural.singular( patt.description() ));
 	}
 	public boolean matchesAttributes( Item patt ){
 		return attributes().matches( patt.attributes());
@@ -144,43 +135,42 @@ public class Item {
 		// replace values with newValues, combining quantity
 		audit.in( "updateAttributes", newValues.toString() );
 		for (Attribute nval : newValues) {
-			String value = nval.value(),
-					name = nval.name();
-			if (name.equals( "quantity" )) {
-				Number n = new Number( value ),
-				       m = new Number( attribute( "quantity" ));
+			String value = nval.value();
+			String aname = nval.name();
+			if (aname.equals( QUANTITY )) {
+				Number n = new Number( value );
+				Number m = new Number( attribute( QUANTITY ));
 				value = m.combine( n ).toString();
 			}
-			replace( name, value );
+			replace( aname, value );
 		}
 		audit.out();
 	}
 	public Item removeQuantity( Number removed ) {
 		audit.in( "removeQuantity", removed.toString());
-		Number quantity = new Number( attribute( "quantity" ));
+		Number quantity = new Number( attribute( QUANTITY ));
 		removed.magnitude( -removed.magnitude()).isRelative( true );
-		replace( "quantity", quantity.combine( removed ).toString() );
+		replace( QUANTITY, quantity.combine( removed ).toString() );
 		return (Item) audit.out( this );
 	}
 	
 	// pluralise to the last number... e.g. n cups(s); NaN means no number found yet
 	private Float  prevNum = Float.NaN;
-	private boolean united = false;
 	private String counted( Float num, String val ) {
 		// N.B. val may be "wrong", e.g. num=1 and val="coffees"
 		if (val.equals("1")) return "a"; // English-ism!!!
 		return Plural.ise( num, val );
 	}
-	private final Strings unitary = new Strings( "1" );
-	private String counted( Float num, Strings val ) {
-		// N.B. val may be "wrong", e.g. num=1 and val="coffees"
-		if (val.equals( unitary )) return "a"; // English-ism!!!
-		return Plural.ise( num, val );
-	}
+//	private final Strings unitary = new Strings( "1" );
+//	private String counted( Float num, Strings val ) {
+//		// N.B. val may be "wrong", e.g. num=1 and val="coffees"
+//		if (val.equals( unitary )) return "a"; // English-ism!!!
+//		return Plural.ise( num, val );
+//	}
 	private Float getPrevNum( String val ) {
 		ListIterator<String> si = new Strings( val ).listIterator();
-		Float prevNum = new Number( si ).magnitude(); //Integer.valueOf( val );
-		return prevNum.isNaN() ? 1.0f : prevNum;
+		Float prevNm = new Number( si ).magnitude(); //Integer.valueOf( val )
+		return prevNm.isNaN() ? 1.0f : prevNm;
 	}
 	private Strings getFormatComponentValue( String composite ) { // e.g. "from LOCATION"
 		//audit.in( "getFormatComponentValue", "composite="+ composite )
@@ -210,7 +200,6 @@ public class Item {
 					} else if (cmp.equals("UNIT")) { // UNIT='cup(S)'
 						value.add( counted( prevNum, val ));
 						prevNum = Float.NaN;
-						united = true;
 					} else { // something else?
 						value.add( counted( prevNum, val ));
 						prevNum = Float.NaN;
@@ -220,29 +209,18 @@ public class Item {
 		//audit.out( value )
 		return value;
 	}
-	public String toXml() { return "<"+name+attrs+">"+descr+"</"+name+">";}
+	public String toXml() { return "<"+name+attrs+">"+description+"</"+name+">";}
 	public String toString() {
 		Strings rc = new Strings();
 		if (format.size() == 0)
-			rc.appendAll( descr.size()>0? descr : new Strings( attributes().first().value() ));
+			rc.appendAll( description.size()>0? description : new Strings( attributes().first().value() ));
 		else {
-			united = false;
 			/* Read through the format string: ",from LOCATION"
 			 * ADDING attributes: u.c. VARIABLES OR l.c. CONSTANTS),
 			 * OR the description if blank string.
 			 */
 			for (String f : format) // e.g. f="from LOCATION"
 				if (f.equals("")) { // main item: "black coffee", "crisps"
-					if (united)
-						if (isStuff( descr )) // coffee
-							rc.appendAll( Plural.singular( descr ));
-						else if ( areThings( descr )) // biscuits
-							rc.appendAll( Plural.plural( descr ));
-						else
-							rc.appendAll( descr ); // get it wrong and hope user says no, X is stuff
-						
-					else
-						rc.append( counted( prevNum, descr )); // 2 beers
 					prevNum = Float.NaN;
 				} else { // component, f, e.g. "UNIT of"
 					Strings subrc = getFormatComponentValue( f );
@@ -317,14 +295,6 @@ public class Item {
 				 && two.equals( "format" ))
 					format( Strings.stripQuotes( Attribute.getValue( thr )));
 					
-				else if (one.equals( "things" )
-				      && two.equals( "include" ))
-					thingsAre( new Strings( Strings.stripQuotes( thr )));
-					
-				else if (one.equals( "stuff" )
-				      && two.equals( "includes" ))
-					stuffIs( new Strings( Strings.stripQuotes( thr )));
-					
 				else
 					rc = Perform.unknownCommand( one, NAME );
 			} else
@@ -341,28 +311,35 @@ public class Item {
 		Item item = new Item( new Strings( descr ).contract( "=" ));
 		groups.add( item.group(), item.toString());
 	}
-	private static void test( String s ) { test( s, null );}
+	private static void test( String descr ) { test( "", descr, null );}
 	private static void test( String descr, String expected ) {
+		test( "", descr, null );
+	}
+	private static int n = 0;
+	private static void test( String title, String descr, String expected ) {
+		audit.IN( "test", "title="+ title +", descr="+ descr +", expected="+ expected );
+		Audit.title( ++n +" - "+title );
 		audit.debug( ">>>>>>>"+ descr +"<<<<" );
 		Item   item  = new Item( new Strings( descr ).contract( "=" ));
-		String group = item.group(),
-		       ans   = item.toString() + (group.equals("") ? "" : " "+ group);
+		String group = item.group();
+		String ans   = item.toString() + (group.equals("") ? "" : " "+ group);
 		if (expected != null && !expected.equals( ans ))
 			audit.FATAL( "the item: '" + ans +"'\n  is not the expected: '"+ expected +"'");
 		else if (expected == null)
 			Test.pass( " is ===> "+ ans );
 		else
 			Test.pass( " PASSED: "+ ans );
+		audit.OUT();
 	}
-	public  static void main( String args[] ) {
-		//Audit.on();
-		//Audit.traceAll( true );
+	public  static void xmain( String[] args ) {
+		Audit.on();
 		Item.format( "QUANTITY,UNIT of,,from FROM,WHEN,"+ Where.LOCTR +" "+ Where.LOCTN );
-		test( "black coffees quantity=1 unit='cup' from='Tesco' locator='in' location='London'",
-				"a cup of black coffees from Tesco in London" );
-		audit.debug( "adding b/c: "+ perform( new Strings( "stuff includes 'black coffee'" )));
-		test( "black coffees quantity=1 unit='cup' from='Tesco' locator='in' location='London'",
+		test(   "black coffee quantity=1 unit='cup' from='Tesco' locator='in' location='London'",
 				"a cup of black coffee from Tesco in London" );
+		
+		test(   "adding b/c: ",
+				"black coffees quantity=2 unit='cup' from='Tesco' locator='in' location='London'",
+				"2 cups of black coffees from Tesco in London" );
 		
 		test( "black coffee quantity='2' unit='cup'", "2 cups of black coffee" );
 		test( "black coffee quantity='1'", "a black coffee" );
@@ -372,15 +349,15 @@ public class Item {
 		Item.format( "QUANTITY,UNIT of,,from FROM,WHEN,"+ Where.LOCTR +" "+ Where.LOCTN );
 		test( "crisp quantity=2 unit='packet' from='Tesco' locator='in' location='London'",
 				"2 packets of crisp from Tesco in London" );
-		audit.debug( "adding crisps: "+ perform( new Strings( "things include crisps" )));
-		test( "crisp quantity=2 unit='packet' from='Tesco' locator='in' location='London'",
+		test( "adding crisps", 
+				"crisps quantity=2 unit='packet' from='Tesco' locator='in' location='London'",
 				"2 packets of crisps from Tesco in London" );
 		
 
 		Audit.title( "grouping" );
 		Item.groupOn( Where.LOCTN );
 		audit.debug("Using format:"+ Item.format.toString( Strings.CSV )
-		          + (Item.groupOn().size() == 0
+		          + (Item.groupOn().isEmpty()
 		        		  ? ", not grouped."
 		                  : ", grouping on:"+ Item.groupOn() +"." ));
 

@@ -1,9 +1,12 @@
 package org.enguage.signs.sign.interpretant.intentions;
 
+import java.util.ListIterator;
+
 import org.enguage.Config;
 import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
+import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 import org.enguage.util.attr.Context;
@@ -73,10 +76,11 @@ public class Reply {
 	private String  answers() {return answers.toString( Config.andListFormat() );}
 
 	// Backwards compatible: one answer in a single string, e.g. "a coffee and a biscuit"
-	public  Reply  answer( String a ) {answers = new Strings(); answers.add( a ); return this;}
-	public  String answer() {return answers();}
+	public  Reply   answer( String a ) {answers = new Strings(); answers.add( a ); return this;}
+	public  String  answer() {return answers();}
+	public  boolean answerPlural() {return !answers.isEmpty() && answers.size()!=1;}
 	
-	private String answerToString() {return answer().equals("") ? "" : "ANSWER: "+ answer() +"; ";}
+	private String  answerToString() {return answer().equals("") ? "" : "ANSWER: "+ answer() +"; ";}
 	
 	/* ------------------------------------------------------------------------
 	 * Format - the shape of the reply "x y Z" intention, e.g. x y 24
@@ -128,6 +132,21 @@ public class Reply {
 	/* ------------------------------------------------------------------------
 	 * To strings....
 	 */
+	private static final String PL_STR = "PL-";
+	private static final int     PL_SZ = PL_STR.length();
+	
+	private Strings pluralise( Strings format, boolean plural ) {
+		audit.in( "pluralise", "Fmt="+ format );
+		int n = plural ? 2:1;
+		ListIterator<String> li = format.listIterator();
+		while ( li.hasNext() ) {
+			String s = li.next();
+			if (s.length() > PL_SZ &&
+				s.substring(0, PL_SZ).equals(PL_STR)) // "PL-...." == "PL-" ?
+					li.set( Plural.ise( n, s.substring( PL_SZ ) ));
+		}
+		return audit.out( format );
+	}
 	private Strings injectAnswer(Strings format, String answer, Strings said) {
 		audit.in( "injectAnswer", "fmt="+ format +", ans="+ answer );
 		if (format.isEmpty()) {
@@ -138,6 +157,9 @@ public class Reply {
 				format.append( answer );
 			
 		} else {
+			
+			pluralise( format, answerPlural() );
+			
 			// if required put in answer (verbatim!)
 			if (format.contains( Strings.ELLIPSIS ))
 				format.replace( Strings.ELLIPSIS_STR, new Strings( answer ));

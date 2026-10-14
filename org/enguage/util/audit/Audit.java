@@ -33,10 +33,13 @@ public class Audit {
 	public  Audit   debugging( boolean on ) {debugging=on; return this;}
 
     // === indent
- 	private static  Indentation indent = new Indentation();
- 	public  static  void   incr() {indent.incr();}
- 	public  static  void   decr() {indent.decr();}
+	private static  Indentation indent = new Indentation();
+	private static  Indentation blank  = new Indentation("    ");
+ 	
+ 	public  static  void   incr() {indent.incr();blank.incr();}
+ 	public  static  void   decr() {indent.decr();blank.decr();}
  	public  static  String indent() {return indent.toString();}
+ 	public  static  String blank() {return blank.toString();}
  	
 	private static boolean showSignsOnFatal = false; // on fatal
 	private static void    showSignsOnFatal() {showSignsOnFatal=true;}
@@ -190,6 +193,9 @@ public class Audit {
 	}
 	
 	// === title/underline
+	private static void justPrint( String me ) {
+		System.out.println(  blank.toString() + me );
+	}
 	private static boolean firstTitle = true;
 	private static void bracket( String title, String chs ) {
 		if (!firstTitle) log( "\n" );
@@ -198,15 +204,13 @@ public class Audit {
 	}
 	public  static void underline( String title ) {underline( title, '-' );}
 	public  static void underline( String title, char ch ) {
-		log( title );
+		justPrint( title );
 		StringBuilder underline = new StringBuilder();
 		for (int i = 0; i < title.length(); i++) underline.append( ch );
-		log( underline.toString() );
+		justPrint( underline.toString() );
 	}
 	private static void title( String title, char ch ) {
-		if (!firstTitle) log( "\n" );
 		underline( title, ch );
-		firstTitle = false;
 	}
 	public  static void title( String title ) {title( title, '=' );}
 	public  static void subtl( String title ) {bracket( title, "**" );}

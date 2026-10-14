@@ -68,39 +68,47 @@ public class Items extends ArrayList<Item> {
 		return audit.out( g.toString());
 	}
 	// -------------------------------
-	
 	// --- List Processing Methods ---
-	private int index( Item item, boolean exact ) {
-		//audit.in( "find", "lookingFor="+ item.toXml() +" f/p="+ (exact ? "FULL":"partial"));
+	private boolean isEqual(Item li, Item item, boolean exact) {
+		audit.in( "isEqual", "checking:"+ li.toString());
 		
 		String ilocr = item.attribute( Where.LOCTR );
 		String ilocn = item.attribute( Where.LOCTN );
 		long   iwhen = item.when();
 		boolean desc = item.description().size() > 0;
 		
+		String tlocr = li.attribute( Where.LOCTR );
+		String tlocn = li.attribute( Where.LOCTN );
+		long   tt    = li.when();
+		audit.debug( "Comparing: "+ ilocr +" "+ ilocn +", when:"+ iwhen +", decsr? "+ desc );
+		audit.debug( "     with: "+ tlocr +" "+ tlocn +", when:"+ tt                       );
+		return audit.out ( 
+			(iwhen == -1 || iwhen == tt) // if tt == -1 && it != -i fail!
+			&& (!exact || (
+				   (ilocr.equals( "" ) || ilocr.equals( tlocr ))
+				&& (ilocn.equals( "" ) || ilocn.equals( tlocn )))
+			)
+			&&     (( exact && li.equals( item ))
+		         || (!exact && (desc ? li.matchesDescription( item ):li.firstEquals( item ))))
+		 );
+	}
+	private int index( Item item, boolean exact ) {
+		audit.in( "index", "lookingFor="+ item.toXml() +" f/p="+ (exact ? "FULL":"partial"));
 		int pos = -1;
 		for (Item li : this) {
 			pos++;
-			String tlocr = li.attribute( Where.LOCTR );
-			String tlocn = li.attribute( Where.LOCTN );
-			long   tt    = li.when();
-			if ( (iwhen == -1 || iwhen == tt) // if tt == -1 && it != -i fail!
-				&& (!exact || (
-					   (ilocr.equals( "" ) || ilocr.equals( tlocr ))
-					&& (ilocn.equals( "" ) || ilocn.equals( tlocn )))
-				)
-				&&     (( exact && li.equals( item ))
-			         || (!exact && (desc ? li.matchesDescription( item ):li.firstEquals( item ))))
-			 )
-				return pos; //audit.out( pos );
+			audit.debug( "comparing: "+ li.toXml() );
+			if (isEqual( li, item, exact ))
+				return audit.out( pos ); // pos; //
 		}
-		return -1; //audit.out( -1 );
+		return audit.out( -1 ); // -1;
 	}
 	private boolean exists(Item item, Strings params) {
-		String lastParam = params.get( params.size() - 1 );
-		return index( item,
-				!(  lastParam.equals( "quantity='some'" )
-				  ||lastParam.equals( "quantity='any'"  ))) != -1;
+		audit.in( "exists", "Item="+ item +", prarms="+ params );
+		boolean any = params.contains( "quantity='some'" ) ||
+				params.contains( "quantity='some'" );
+		audit.debug( "last param="+ any );
+		return audit.out( index( item, any ) >= 0 );
 	}
 	private int matches( Item item ) {
 		audit.in( "matches", "item="+ item.toXml());
@@ -478,21 +486,22 @@ public class Items extends ArrayList<Item> {
 		
 		Audit.title( "SHOPPING LIST TESTS..." );
 		Item.format( "QUANTITY,UNIT of,THIS,from FROM" );
-		test( 51, "delete martin needs", "TRUE" );
-		test( 52, "add martin needs object='coffee' quantity='1'", "a coffee" );
-		test( 53, "add martin needs object='coffee' quantity='another'", "another coffee" );
+		test( 51, "delete martin needs", "ok" );
+		test( 52, "add martin needs this='coffee' quantity='1'", "a coffee" );
+		test( 53, "add martin needs this='coffee' quantity='another'", "another coffee" );
 		test( 55, "get martin needs", "2 coffees" );
 
 		Audit.title( "SHOPPING LIST TESTS..." );
 		Item.format( "QUANTITY,UNIT of,,from FROM" );
-		test( 101, "delete martin needs", "TRUE" );
+		test( 101, "delete martin needs", "ok" );
 		test( 102, "add martin needs coffee quantity='1'", "a coffee" );
 		test( 103, "add martin needs coffee quantity='8 more'", "8 more coffees" );
 		test( 104, "add martin needs milk quantity='6' unit='pint'",   "6 pints of milk" );
 		test( 105, "get martin needs", "9 coffees, and 6 pints of milk" );
 
 		// remove more milk than we've got, and not all coffees
-		test( 106, "remove martin needs milk quantity='10' unit='pint'", "6 pints of milk" ); 
+		test( 106, "remove martin needs milk quantity='10' unit='pint'", "6 pints of milk" );
+		Audit.on();
 		test( 107, "remove martin needs coffees quantity='6'", "6 coffees" );
 		test( 108, "get martin needs", "3 coffees");
 

@@ -1,3 +1,6 @@
+## N.B. This file is at https://bitbucket.org/martinwheatman/enguage/src/develop
+## in etc/concepts/s/sap.entry
+
 On "is sap running":
 	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/";
 	if so, reply "yes, it is";
@@ -8,23 +11,24 @@ On "list the ITEMS in stock":
 	if not, reply "sorry, sap is not running";
 	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/MC-ITEMS | jq -r '.value[].title'";
 	if not, reply "the error is: ...";
-	reply "the ITEMS in stock are ...".
+	reply "the PL-ITEMS in stock PL-are ...".
 	
 On "show ITEMS titles with stock above NUMERIC-QUANT":
 	is sap running;
 	if not, reply "sorry, sap is not running";
 	run "curl -s 'http://localhost:8080/odata/v4/CatalogService/Books?$filter=stock%20gt%20100' | jq -r '.value[].title'";
 	if not, reply "the error is: ...";
-	reply "the ITEMS in stock are ...".
+	reply "the PL-ITEMS in stock PL-are ...".
 	
 	
-#] set server to localhost: ok , server is set to localhost.
-#] set port   to 8080     : ok , port is set to 8080.
+#] set server to localhost : ok , server is set to localhost.
+#] set port   to 8080      : ok , port is set to 8080.
 
 #] is sap running          : no, it is not | yes, it is.
 
 #] list the books in stock : sorry, sap is not running |
 #]                           the books in stock are Wuthering Heights, and Jane Eyre (discounted).
 
-#] show book titles with stock above 100 : sorry, sap is not running |
-#]                                         the book in stock are Jane Eyre (discounted).
+#] show book titles with stock above 100 :
+#]                           sorry, sap is not running |
+#]                           the book in stock is Jane Eyre (discounted).

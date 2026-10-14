@@ -98,20 +98,19 @@ On "they are":
 ### Elaboration of subsequent utterances
 ### and bananas and apples, and a biscuit
 #########################################
-On "and another":
-	is subject set to i;
-	if so, i need another THIS;
-	if not, SUBJECT needs another THIS.
+#On "and another":
+#	how many THIS do i need;
+#	SUBJECT needs ... + 1 THIS.
 
-On "and another THIS":
-	is subject set to i;
-	if so, i need another THIS;
-	if not, SUBJECT needs another THIS.
+#On "and another THIS":
+#	is subject set to i;
+#	if so, i need another THIS;
+#	if not, SUBJECT needs another THIS.
 
-On "and another UNITS of PHRASE-THIS":
-	is subject set to i;
-	if so,  i need another UNITS of THIS;
-	if not, SUBJECT needs another UNITS of THIS.
+#On "and another UNITS of PHRASE-THIS":
+#	is subject set to i;
+#	if so,  i need another UNITS of THIS;
+#	if not, SUBJECT needs another UNITS of THIS.
 
 On "and THING", we need THING.
 On "and AND-LIST-THINGS", we need THINGS.

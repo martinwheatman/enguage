@@ -10,26 +10,29 @@ import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 
 public class Plural {
-	static public  final String NAME = "plural";
-	static public  final int      ID = 195967030; //Strings.hash( NAME );
-	static private       Audit audit = new Audit( "Plural" );
+	
+	private Plural() {}
+	
+	public  static final String NAME = "plural";
+	public  static final int      ID = 195967030; //Strings.hash( NAME );
+	private static       Audit audit = new Audit( "Plural" );
 	
 	// these hold full exceptions, not endings e.g. "colloquial" -> "colloquia"
 	private static TreeMap<String,String> singularExceptions = new TreeMap<String,String>();
 	private static TreeMap<String,String>   pluralExceptions = new TreeMap<String,String>();
-	static public void addException( String s, String p ) {
+	public  static void addException( String s, String p ) {
 		singularExceptions.put( s, p );
 		pluralExceptions.put( p, s );
 	}
 	
 	private static ArrayList<String> singularEndings = new ArrayList<String>();
 	private static ArrayList<String> pluralEndings   = new ArrayList<String>();
-	static public void addRule( String s, String p ) {
+	public  static void addRule( String s, String p ) {
 		singularEndings.add( s );
 		pluralEndings.add( p );
 	}
 	
-	static private boolean isPlural( String p ) {
+	private static boolean isPlural( String p ) {
 		// first check exceptions
 		if (pluralExceptions.containsKey( p )) return true;
 		
@@ -44,63 +47,64 @@ public class Plural {
 		}
 		
 		// then plain old singular s -- should this be a rule?
-		if (  len>=1 && p.substring( len-1 ).equals(  "s" )
-		&&  !(len>=2 && p.substring( len-2 ).equals( "ss" ))) return true;
-		
-		// its not a plural
-		return false;
+		return (	  len>=1 && p.substring( len-1 ).equals(  "s" )
+				&&  !(len>=2 && p.substring( len-2 ).equals( "ss" )));
 	}
-	static public boolean isSingular( String p ) {
+	public static boolean isSingular( String p ) {
 		return singularExceptions.containsKey( p ) || !isPlural( p );
 	}
-	static public String singular( String p ) {
-		// check if already singular
-		if (!isPlural( p )) return p;
+	public static String singular( String p ) {
+		audit.in( "toSingular", "p="+ p);
 		
-		// check if it is an exception
+		// First, check if it is an exception, e.g. is/are
 		String tmp;
-		if (null != (tmp = pluralExceptions.get( p ))) return tmp;
+		if (null != (tmp = pluralExceptions.get( p )))
+			return audit.out( tmp );
 		
-		// check endings
-		int len = p.length();
-		Iterator<String> pi =   pluralEndings.iterator(),
-		                 si = singularEndings.iterator();
-		while (pi.hasNext()) { // pi and si are of equal length
-			String   pluralEnding = pi.next(),
-			       singularEnding = si.next();
-			int engingLen = pluralEnding.length();
-			if (len>=engingLen && p.substring( len-engingLen ).equals( pluralEnding )) 
-				return p.substring( 0, len-engingLen ) + singularEnding;
-		}
-		// single s as plural -- can this be a rule too?
-		if (  len>=1 && p.substring( len-1 ).equals(  "s" )
-		&&  !(len>=2 && p.substring( len-2 ).equals( "ss" )))
-			return p.substring( 0, len-1 );
-		
-		// doesn't get here
-		return p; // already singular
+		if (isPlural( p )) { // then, it needs changing
+			// check endings
+			int len = p.length();
+			Iterator<String> pi =   pluralEndings.iterator();
+			Iterator<String> si = singularEndings.iterator();
+			while (pi.hasNext()) { // pi and si are of equal length
+				String   pluralEnding = pi.next();
+				String singularEnding = si.next();
+				int engingLen = pluralEnding.length();
+				audit.debug("p="+p+", singular="+ singularEnding +", plural="+ pluralEnding );
+				if (len>=engingLen && p.substring( len-engingLen ).equals( pluralEnding )) {
+					return audit.out(p.substring( 0, len-engingLen ) + singularEnding);
+				}
+			}
+			// single s as plural -- can this be a rule too?
+			if (  len>=1 && p.substring( len-1 ).equals(  "s" )
+			&&  !(len>=2 && p.substring( len-2 ).equals( "ss" ))) {
+				return audit.out( p.substring( 0, len-1 ));
+		}	}
+		return audit.out( p ); // already singular
 	}
-	static public Strings singular( Strings s ) {
+	public static Strings singular( Strings s ) {
 		return new Strings( singular( s.toString()));
 	}
-	static public Strings plural( Strings s ) {
+	public static Strings plural( Strings s ) { // used in Item
 		return new Strings( plural( s.toString()));
 	}
-	static public String plural( String s ) {
+	public static String plural( String s ) {
+		// first, check if it is an exception
+		String excptn = singularExceptions.get( s );
+		if (null != excptn) {
+			return excptn;
+		}
+
 		// already plural
 		if (isPlural( s )) return s;
 		
-		// check if it is an exception
-		String tmp;
-		if (null != (tmp = singularExceptions.get( s ))) return tmp;
-		
 		// check endings
 		int len = s.length();
-		Iterator<String> pi =   pluralEndings.iterator(),
-		                 si = singularEndings.iterator();
+		Iterator<String> pi =   pluralEndings.iterator();
+		Iterator<String> si = singularEndings.iterator();
 		while (pi.hasNext()) {
-			String   pluralEnding = pi.next(),
-			       singularEnding = si.next();
+			String   pluralEnding = pi.next();
+			String singularEnding = si.next();
 			int engingLen = singularEnding.length();
 			if (len>=engingLen && s.substring( len-engingLen ).equals( singularEnding )) 
 				return s.substring( 0, len-engingLen ) + pluralEnding;
@@ -128,7 +132,7 @@ public class Plural {
 	public static String ise( Float f, Strings strs ) {
 		return ise( f, strs.toString() );
 	}
-	public static Strings ise( Strings s ) {
+	public static void ise( Strings s ) {
 		boolean pl = false;
 		int prev = 1;
 		ListIterator<String> si = s.listIterator();
@@ -140,7 +144,6 @@ public class Plural {
 				pl = true;
 			} catch (Exception e) {pl = false;} // fail silently
 		}
-		return s;
 	}
 	public static Strings perform( Strings a ) {
 		if (a.get( 0 ).equals("exception") && a.size() == 3)
@@ -155,20 +158,22 @@ public class Plural {
 	 */
 	}
 	public static void stest( String s ) {
-		System.out.println( "the singular of "+ s +" is "+ singular( s ));
+		Audit.log( "the singular of "+ s +" is "+ singular( s ));
 	}
 	public static void ptest( String s ) {
-		System.out.println( "the plural of "+ s +" is "+ plural( s ));
+		Audit.log( "the plural of "+ s +" is "+ plural( s ));
 	}
-	public static void main(String[] args) {
+	public static void xmain(String[] args) {
 		Audit.on();
 		Plural.addRule(  "y",  "ies" );
 		Plural.addRule( "ss", "sses" );
 		Plural.addException( "colloquial", "colloquia" ); // the plural of X is Y
 		Plural.addException( "james",      "jameses" );   // the plural of X is Y
 		Plural.addException( "this",       "these" );
+		Plural.addException( "is",         "are" );
+		
 
-		System.out.println( " ==== Plural tests:" );
+		Audit.title( "==== Plural tests:" );
 		ptest( "colloquial" );
 		ptest( "kings" );
 		ptest( "queeny" );
@@ -176,21 +181,23 @@ public class Plural {
 		ptest( "prince" );
 		ptest( "james" );
 		ptest( "these" );
+		ptest( "is" );
 		
-		System.out.println( " ==== Singular tests:" );
+		Audit.title( "==== Singular tests:" );
 		stest( "colloquia" );
-		stest( "king" );
+		stest( "kings" );
 		stest( "queenies" );
 		stest( "princesses" );
 		stest( "princes" );
 		stest( "james" );
-		stest( "this" );
+		stest( "these" );
+		stest( "are" );
 		
 		Strings s = new Strings("4 , you need 4 cup of black coffee" );
-		s = ise( s );
+		ise( s );
 		audit.debug( "s is "+ s.toString());
 
 		s = new Strings("you/need/2/yellow coffee", '/' );
-		s = ise( s );
+		ise( s );
 		audit.debug( "s is "+ s.toString());
 }	}

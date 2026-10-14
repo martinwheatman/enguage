@@ -1,12 +1,13 @@
 On "X is the plural of Y", perform "plural exception Y X".
 On "X is the plural ending of words ending in Y",  perform "plural rule Y X".
 
-these   is the plural of this.
+these     is the plural of this.
 colloquia is the plural of colloquial.
-Cookies is the plural of cookie.
-Pies    is the plural of pie.
-must    is the plural of must.
-jameses is the plural of james.
+Cookies   is the plural of cookie.
+Pies      is the plural of pie.
+must      is the plural of must.
+jameses   is the plural of james.
+are       is the plural of is.
 
 sses is the plural ending of words ending in ss.
 ia   is the plural ending of words ending in ium.
