@@ -90,13 +90,16 @@ public class Value {
 			
 			String       cmd = a.remove( 0 ); 
 			String    entity = a.remove( 0 );
-			String attribute = a.remove( 0 );
 			
+			StringBuilder sb = new StringBuilder();
+			sb.append( a.remove( 0 ));
 			// components? martin car / body / paint / colour red
 			while (a.size()>1 && a.get( 0 ).equals( "/" )) {
 				a.remove( 0 );
-				attribute += ( "/"+ a.remove( 0 ));
+				sb.append( "/" );
+				sb.append( a.remove( 0 ));
 			}
+			String attribute = sb.toString();
 			Value v = new Value( entity, attribute ); //attribute needs to be composite: dir dir dir file values
 			
 			if (!a.isEmpty()) {
@@ -153,17 +156,22 @@ public class Value {
 		audit.out( rc );
 		return new Strings( rc );
 	}
-	private static void test( String cmd, String expected ) {
+	
+	private static void test( int n, String cmd, String expected ) {
 		Strings answer = perform( new Strings( cmd ));
 		if (!answer.equals( new Strings( expected )))
-			audit.error( "expecting:"+ expected +", but got: "+ answer );
+			audit.error( "Test "+ n +": expecting:'"+ expected +"', but got: '"+ answer +"'" );
 		else
 			Test.pass();
 	}
  	public static void xmain( String[] args ) {
+ 		
+ 		if (args.length == 0)
+ 			Audit.log( "Unexpected args:"+ args );
+ 		
 		Overlay.set( Overlay.get());
 		Overlay.attach( NAME );
-		test( "set martin name martin j wheatman", "TRUE" );
-		test( "get martin name",      "martin j wheatman" );
+		test( 1, "set martin name martin j wheatman", "ok" );
+		test( 2, "get martin name",      "martin j wheatman" );
 		Test.passed();
 }	}

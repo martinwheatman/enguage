@@ -3,9 +3,9 @@ package org.enguage.util.audit;
 import java.util.GregorianCalendar;
 
 import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
-import org.enguage.util.objectspace.sofa.Perform;
 
 public class Audit {
 	private static final String NAME = "Audit";

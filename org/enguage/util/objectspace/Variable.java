@@ -7,13 +7,15 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
+import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.audit.Test;
 import org.enguage.util.objectspace.sofa.Overlay;
-import org.enguage.util.objectspace.sofa.Perform;
 import org.enguage.util.objectspace.sofa.Value;
 
 public class Variable {
@@ -22,9 +24,9 @@ public class Variable {
 	 * Because $ has special significance in the filesystem/shell
 	 * prefix variables with '_'
 	 */
-	public  static  final String NAME = "variable";
-	public  static  final int      ID = 262169728; //Strings.hash( NAME )
-	private static       Audit audit = new Audit( "Variable" );
+	public  static  final String CNAME = "variable";
+	public  static  final int       ID = 262169728; //Strings.hash( NAME )
+	private static        Audit  audit = new Audit( "Variable" );
 	
 	private static TreeMap<String,String> cache = encache();
 
@@ -34,9 +36,9 @@ public class Variable {
 	private static TreeMap<String,String> encache( Overlay o ) {
 		//audit.in( "encache", Ospace.location())
 		cache = new TreeMap<>();
-		for( String name : o.list( NAME ))
+		for( String name : o.list( CNAME ))
 			if (name.equals( name.toUpperCase( Locale.getDefault()) )) // if valid variable name
-				cache.put( name, new Value( NAME, name ).get());
+				cache.put( name, new Value( CNAME, name ).get());
 		//audit.out()
 		return cache;
 	}
@@ -57,12 +59,12 @@ public class Variable {
 	
 	public Variable( String nm ) {
 		name = nm.toUpperCase( Locale.getDefault());
-		value = new Value( NAME, name );
+		value = new Value( CNAME, name );
 		cache.put( name, value.get());
 	}
 	public Variable( String nm, String val ) {
 		name = nm.toUpperCase( Locale.getDefault());
-		value = new Value( NAME, name );
+		value = new Value( CNAME, name );
 		set( val );
 	}
 	public String     get() {return cache.get( name );}
@@ -209,12 +211,14 @@ public class Variable {
 	// Strings, as this will introduce spacing between tokens
 
 	private enum Case {UNKNOWN, UPPER, LOWER, MIXED} 
+	private enum Pluralise {AS_IS, FORCE_PLURAL, FORCE_SINGULAR} 
 	
 	private static final String UPPR="UC";
 	private static final String LOWR="LC";
 	private static final String MIXD="MC";
 	
-	private static final String toMixedCase( String string ) { // [catalogue service] -> CatalogueService
+	private static final String toMixedCase( String string ) {
+		// "catalogue service" -> CatalogueService
 		StringBuilder sb = new StringBuilder();
 		Strings strs = new Strings( string );
 		for (String s : strs) {
@@ -223,57 +227,12 @@ public class Variable {
 		}
 		return sb.toString();
 	}
-	private static Case caseType( String[] strArr ) {
-		if (strArr.length <= 1) return Case.UNKNOWN;
+	private static Case caseType( String strArr ) {
 		Case rc = Case.UNKNOWN;
-		if (strArr[0].equals( MIXD )) rc = Case.MIXED;
-		if (strArr[0].equals( UPPR )) rc = Case.UPPER;
-		if (strArr[0].equals( LOWR )) rc = Case.LOWER;
+		if (strArr.equals( MIXD )) rc = Case.MIXED;
+		if (strArr.equals( UPPR )) rc = Case.UPPER;
+		if (strArr.equals( LOWR )) rc = Case.LOWER;
 		return rc;
-	}
-	private static final String replaceVariable( String str, String s ) {
-		audit.in( "replaceVariable", "str="+ str +", s="+ s );
-		// "MC-CATALOG-SERVICE" => "CatalogService"
-		
-		String[] strArr = s.split( "-" );
-		// strArr = ["MC", "CATALOG", "SERVICE"]
-		if (strArr.length > 0) {
-			int startIndex = 0;
-			Case c = caseType( strArr );
-			if (c != Case.UNKNOWN) // skip: ["MC, ...
-				startIndex = 1;
-		
-			// here if strArr > 2, then abut all with same casedness
-			// .. do the replacement
-			String val = new Variable( strArr[ startIndex ]).get();
-			
-			if (val == null) { // belt and braces?
-				str = str.replace( s, "" );
-				
-			} else if (!val.equals( "" )) {
-				
-				if (c == Case.MIXED)
-					val = toMixedCase( val );
-				else if (c == Case.UPPER )
-					val = val.toUpperCase();
-				else if (c == Case.LOWER )
-					val = val.toLowerCase();
-				
-				audit.debug( "Replacing:"+ s + ", with:"+ val );
-				str = str.replace( s, val );
-			} // leave as is
-		}
-		return audit.out( str );
-	}
-	// ------------------------------------------------------------------------
-	// Called from RunHook.java ...
-	public static String replaceVariables( String orig ) {
-		audit.in( "ReplacingVariables", "in: "+ orig );
-		Strings words = new Strings( orig );
-		for (String word : words)
-			if (Strings.isUCwHyphUs( word ))
-				orig = replaceVariable( orig, word );
-		return audit.out( orig );
 	}
 	// ========================================================================
 	
@@ -301,7 +260,7 @@ public class Variable {
 					else
 						rc = Felicity.notOkay( "unknown direction "+ direction );
 				} else
-					rc = Perform.unknownCommand( cmd, NAME );
+					rc = Perform.unknownCommand( cmd, CNAME );
 				
 			} else { // sz == 1, name and no params
 				if (cmd.equals( "exists" ))
@@ -313,21 +272,130 @@ public class Variable {
 				else if (cmd.equals( "get" ))
 					rc = new Strings( get( name.toUpperCase( Locale.getDefault() )));
 				else
-					rc = Perform.unknownCommand( cmd, NAME );
+					rc = Perform.unknownCommand( cmd, CNAME );
 			}
 		} else if (cmd.equals( "show" )) {
 			audit.debug( "printing cache" );
 			printCache();
 			audit.debug( "printed" );
 		} else
-			rc = Perform.unknownCommand( cmd, NAME );
+			rc = Perform.unknownCommand( cmd, CNAME );
 		rc = rc==null?new Strings(""):rc;
 		audit.out( rc );
 		return rc;
 	}
 	
-	// --
-	public  static void test( String cmd, String expected ) {
+	// ------------------------------------------------------------------------
+	// Called from RunHook.java ...
+	private static final String replaceVariable( String str, String s ) {
+		// "MC-CATALOG-SERVICE" => "CatalogService"
+		audit.in( "replaceVariable", "str= ... , s="+ s );
+		
+		String[] strArr = s.split( "-" );
+		// strArr = ["MC", "CATALOG", "SERVICE"]
+		if (strArr.length > 0) {
+			
+			Pluralise pluralise = Pluralise.AS_IS;
+			Case c = Case.UNKNOWN;
+			String variable;
+			StringBuilder rep = new StringBuilder();
+			
+			for (int i=0; i<strArr.length; i++) {
+				
+				variable = strArr[ i ];
+				audit.debug( "processing "+ variable );
+				
+				Case tmp = caseType( variable );
+				if (tmp != Case.UNKNOWN) { // skip: ["MC", ...
+					c = tmp;
+				
+				} else if (variable.equals( "PL" )) {
+					audit.debug( "found PL" );
+					pluralise = Pluralise.FORCE_PLURAL;
+					
+				} else if (variable.equals( "SI" )) {
+					pluralise = Pluralise.FORCE_SINGULAR;
+					
+				} else if (variable.equals( "AI" )) {
+					pluralise = Pluralise.AS_IS;
+					
+				} else if (!variable.equals( "" )) {
+					
+					variable = new Variable( variable ).get();
+					
+					if (pluralise == Pluralise.FORCE_PLURAL) {
+						audit.debug( "force plural:"+ variable );
+						variable = Plural.plural( variable );
+						audit.debug( "          to:"+ variable );
+					}
+					
+					else if (pluralise == Pluralise.FORCE_SINGULAR)
+						variable = Plural.singular( variable );
+					
+					if (c == Case.MIXED)
+						variable = toMixedCase( variable );
+					else if (c == Case.UPPER )
+						variable = variable.toUpperCase();
+					else if (c == Case.LOWER )
+						variable = variable.toLowerCase();
+					
+					audit.debug( "Replacing:"+ s + ", with:"+ variable );
+					rep.append( variable );
+				} // leave as is
+			}	
+			str = str.replace( s, rep.toString() );
+		}
+		audit.out();
+		return str;
+	}
+	
+	private static Strings swaps = new Strings();
+	public  static String replaceVariables( String orig ) {
+		audit.in( "replacingVariables", "in: "+ orig );
+		Strings words = new Strings( orig );
+		for (String word : words) {
+			if (Strings.isQuoted( word ))
+				replaceVariables( Strings.stripQuotes( word ));
+			if (Strings.isUCwHyphUs( word ))
+				swaps.lengthwiseInsert( word );
+		}
+		audit.debug( "replacing: "+ swaps );
+		for( String w : swaps) {
+			orig = replaceVariable( orig, w );
+		}
+		return audit.out( orig );
+	}
+	public  static void main( String[] args ) {
+		
+		Audit.on();
+		Variable.set( "PROTOCOL", "http" );
+		Variable.set( "ITEMS",    "book" );
+		Variable.set( "SERVICE",  "catalog" );
+		Variable.set( "SERVER",   "localhost" );
+		Variable.set( "PORT",     "8080" );
+		Variable.set( "VALUE",    "100" );
+		Variable.set( "FIELD",    "stock" );
+		Variable.set( "OP",       "stock" );
+		Variable.set( "SERVICE_LIT", "service" );
+		
+		String wanted  = "curl -s 'http://localhost:8080/odata/v4/CatalogService/Books?$filter=stock%20gt%20100'";
+		// | jq -r '.value[].title'";
+		String pattern = "curl -s 'PROTOCOL://SERVER:PORT/odata/v4/MC-SERVICE-SERVICE_LIT/MC-PL-ITEMS?$filter=FIELD%20gt%20VALUE'";
+		
+		Audit.log( "replaceVariables( \""+ pattern +"\" )"  );
+		String got=replaceVariables( pattern );
+		
+		if (wanted.equals(got))
+			Test.pass();
+		else {
+			Audit.log("wanted="+ wanted );
+			Audit.log("   got="+ got );
+		}
+		Test.passed();
+	}
+	// ------------------------------------------------------------------------
+	// ------------------------------------------------------------------------
+	private static void test( String cmd, String expected ) {
 		Strings actual = perform( new Strings( cmd ));
 		if (actual.equals( new Strings( expected ))) {
 			if (actual.isEmpty())
@@ -337,8 +405,21 @@ public class Variable {
 		} else
 			audit.FATAL( "FAIL: "+ cmd +" = '"+ actual +"' (expected: "+ expected +")" );
 	}
+	private static void derefOrPopTest( ) {
+		Variable.unset( "LOCATOR" );
+		Variable.set( "LOCATION", "Sainsburys" );
+		Strings b = new Strings( "where [LOCATOR LOCATION] to LOCATION" );
+		
+		b = derefOrPop( b.listIterator() );
+
+		audit.debug( "b is now '"+ b +"' (should be 'where to Sainsburys')");
+	}
+
 	public  static void xmain( String[] args ) {
-		Overlay.attach( NAME );
+		
+		if (args.length > 0) audit.FATAL("Unexpected args found");
+		
+		Overlay.attach( CNAME );
 		Audit.on();
 		
 		printCache();
@@ -364,14 +445,7 @@ public class Variable {
 		audit.debug( "deref: HELLO hello there="+ deref( new Strings( "HELLO hello there" )));
 		test( "unset HELLO", Felicity.okay().toString() );
 		test( "get HELLO", "" );
-		{	// derefOrPop test...
-			Variable.unset( "LOCATOR" );
-			Variable.set( "LOCATION", "Sainsburys" );
-			Strings b = new Strings( "where [LOCATOR LOCATION] to LOCATION" );
-			
-			b = derefOrPop( b.listIterator() );
-
-			audit.debug( "b is now '"+ b +"' (should be 'where to Sainsburys')");
-		}
 		audit.debug( "PASSED" );
+		derefOrPopTest();
+		Test.passed();
 }	}

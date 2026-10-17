@@ -197,7 +197,7 @@ public class UnitTest {
 	public static void main( String[] args ) {
 		
 		Strings    cmds = new Strings( args );
-		String     fsys = Enguage.doArgs( cmds, UT_LOCATION );
+		String     fsys = Enguage.doArgsGetDir( cmds, UT_LOCATION );
 
 		// The overlay test shows that predefined signs are 
 		// loaded on startup: a sign is written into a blank

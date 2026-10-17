@@ -1,5 +1,6 @@
 package org.enguage.signs.sign.symbol.pronoun;
 
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
@@ -8,7 +9,6 @@ import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Test;
-import org.enguage.util.objectspace.sofa.Perform;
 
 public class Pronoun {
 	public  static final String NAME = "pronoun";

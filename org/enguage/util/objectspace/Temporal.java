@@ -1,12 +1,12 @@
 package org.enguage.util.objectspace;
 
 import org.enguage.Assets;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.when.Day;
 import org.enguage.signs.sign.symbol.when.When;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.objectspace.sofa.Perform;
 
 public class Temporal {
 	

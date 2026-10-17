@@ -16,7 +16,7 @@ On "list the ITEMS in stock":
 On "show ITEMS titles with stock above NUMERIC-QUANT":
 	is sap running;
 	if not, reply "sorry, sap is not running";
-	run "curl -s 'http://localhost:8080/odata/v4/CatalogService/Books?$filter=stock%20gt%20100' | jq -r '.value[].title'";
+	run "curl -s 'http://SERVER:PORT/odata/v4/CatalogService/MC-PL-ITEMS?$filter=stock%20gt%20QUANT' | jq -r '.value[].title'";
 	if not, reply "the error is: ...";
 	reply "the PL-ITEMS in stock PL-are ...".
 	

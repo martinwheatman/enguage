@@ -450,6 +450,16 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		}
 		return this;
 	}
+	public void lengthwiseInsert( String insert ) {
+		int posn = 0;
+		ListIterator<String> li = this.listIterator();
+		while (li.hasNext())
+			if (insert.length() > li.next().length())
+				break;
+			else
+				posn++;
+		add( posn, insert );
+	}
 	public Strings appendAll( Strings sa ) {
 		if (null != sa)
 			for( String s : sa )
@@ -1337,7 +1347,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		audit.debug( "Overlay:    "+ Strings.hash(   Overlay.NAME));
 		audit.debug( "Function:   "+ Strings.hash(  Function.NAME_));
 		audit.debug( "Temporal:   "+ Strings.hash(  Temporal.NAME));
-		audit.debug( "Variable:   "+ Strings.hash(  Variable.NAME));
+		audit.debug( "Variable:   "+ Strings.hash(  Variable.CNAME));
 		audit.debug( "Colloquial: "+ Strings.hash(Colloquial.NAME));
 		audit.debug( "Transitive: "+ Strings.hash(Transitive.NAME));
 		

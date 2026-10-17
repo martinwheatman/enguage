@@ -8,12 +8,12 @@ import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.signs.sign.Sign;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.sofa.Overlay;
-import org.enguage.util.objectspace.sofa.Perform;
 import org.enguage.util.objectspace.sofa.Value;
 
 public class Spoken {

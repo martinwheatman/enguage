@@ -1,5 +1,6 @@
 package org.enguage.signs.repertoires.concepts;
 
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.util.Strings;
@@ -7,7 +8,6 @@ import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
-import org.enguage.util.objectspace.sofa.Perform;
 
 public class Similarity {
 	public  static final String       NAME = "similarity";

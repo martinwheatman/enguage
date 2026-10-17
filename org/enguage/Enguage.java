@@ -150,9 +150,9 @@ public class Enguage {
 		Audit.log( "             terminate utterances." );
 	}
 	
-	public static String doArgs( Strings cmds, String location ) {
+	public static String doArgsGetDir( Strings cmds, String defalutLoc ) {
 		// traverse args and strip switches: -v -d -H -p -s
-		String fsys = location;
+		String location = defalutLoc;
 		String cmd;
 		int i = 0;
 		while (i < cmds.size()) {
@@ -169,20 +169,19 @@ public class Enguage {
 							
 			} else if (cmd.equals( "-d" ) || cmd.equals( "--data" )) {
 				cmds.remove( i );
-				fsys = cmds.isEmpty() ? fsys : cmds.remove( i );
+				location = cmds.isEmpty() ? location : cmds.remove( i );
 				
 			} else
 				i++;
 		}
-		return fsys;
+		return location;
 	}
 	
 	public static void main( String[] args ) {
 		
-		Strings    cmds = new Strings( args );
-		String     fsys = Enguage.doArgs( cmds, RW_SPACE );
-
-		enguage = new Enguage( fsys );
+		Strings cmds = new Strings( args );
+		
+		enguage = new Enguage( Enguage.doArgsGetDir( cmds, RW_SPACE ) );
 				
 		String cmd = cmds.isEmpty() ? "" : cmds.remove( 0 );
 		if (cmd.equals( "" )) {

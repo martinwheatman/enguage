@@ -2,10 +2,10 @@ package org.enguage.util.attr;
 
 import java.util.ArrayList;
 
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.objectspace.sofa.Perform;
 /** Context: a list of attributes, so a list of list of attribute
  *  [ [ one=>123, two=>456,  thr=>789  ],
  *    [ thr=>123, four=>456, five=>789 ]

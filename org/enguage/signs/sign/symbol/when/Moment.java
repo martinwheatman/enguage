@@ -9,19 +9,24 @@ import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 
 public class Moment {
+	
+	// A moment is a printable 14 char string representing a DateTime
+	
 	private        boolean CE = true; // current epoch (western?)
 	private static String NAME = "Moment";
 	private static Audit audit = new Audit( NAME );
 	
-	public Moment( long n ) { moment = n; }
 	public Moment() {}
+	public Moment( long n ) { moment = n; }
 	public Moment( Moment m ) { this( m.moment ); }
 	public Moment( String s ) { if (valid( s )) moment = Long.valueOf( s ); }
-	static public Moment getNow() {
+
+	public static Moment getNow() {
 		return new Moment(
 				Long.valueOf(
-						new SimpleDateFormat( "yyyyMMddHHmmss", locale ).format( new Date().getTime())
-					)	);
+						new SimpleDateFormat( "yyyyMMddHHmmss", locale )
+								.format( new Date().getTime())
+				)		);
 	}
 
 	public static boolean valid( String s ) {

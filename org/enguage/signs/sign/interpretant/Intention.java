@@ -5,6 +5,7 @@ import org.enguage.signs.sign.interpretant.intentions.Builtins;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.interpretant.intentions.Thought;
 import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.interpretant.intentions.hooks.RunHook;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
@@ -12,7 +13,6 @@ import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
-import org.enguage.util.objectspace.sofa.Perform;
 
 public class Intention {
 	

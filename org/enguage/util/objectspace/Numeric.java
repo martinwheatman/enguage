@@ -2,13 +2,13 @@ package org.enguage.util.objectspace;
 
 import java.util.ListIterator;
 
+import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.number.Number;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.sofa.Overlay;
-import org.enguage.util.objectspace.sofa.Perform;
 import org.enguage.util.objectspace.sofa.Value;
 import org.enguage.util.sys.Fs;
 

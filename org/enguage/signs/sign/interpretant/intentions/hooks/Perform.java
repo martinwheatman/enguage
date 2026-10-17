@@ -1,4 +1,4 @@
-package org.enguage.util.objectspace.sofa;
+package org.enguage.signs.sign.interpretant.intentions.hooks;
 
 import org.enguage.Assets;
 import org.enguage.signs.repertoires.Repertoires;
@@ -28,15 +28,19 @@ import org.enguage.util.objectspace.expr.Function;
 import org.enguage.util.objectspace.list.Item;
 import org.enguage.util.objectspace.list.Items;
 import org.enguage.util.objectspace.list.Transitive;
+import org.enguage.util.objectspace.sofa.Entity;
+import org.enguage.util.objectspace.sofa.Link;
+import org.enguage.util.objectspace.sofa.Overlay;
+import org.enguage.util.objectspace.sofa.Value;
 import org.enguage.util.wikipedia.Wikipedia;
 
 public class Perform {
 	
 	private Perform() {}
 	
-	private static final Audit      audit = new Audit( "Perform" );
-	public  static final String S_IGNORE  = "";
-	private static final String      ARGS = "args=";
+	private static final Audit     audit = new Audit( "Perform" );
+	public  static final String S_IGNORE = "";
+	private static final String     ARGS = "args=";
 	
 	public  static final Strings unknownCommand( String name, String ctx ) {
 		return Felicity.notOkay( name +" is an unknown "+ ctx +" command" );
@@ -108,21 +112,24 @@ public class Perform {
 			
 				r.toIdk();
 				
-			else {  // Tidy this - answer to reply
+			else {
 				// Methods should return "OK", "Sorry" etc.
 				// unless they return 5, 2 + 3 is 5
 				// or just characters...
 				// ...which just might be "a moment"
-				String answer = rawAnswer.toString();
-				if (Moment.valid( answer )) // 88888888198888 -> 7pm
-					answer = new When( answer ).rep( Felicity.dnk() ).toString();
-				Strings tmp = new Strings( answer );
 				
-				r.type( Felicity.typeFromStrings( tmp ));
+				// we need a Moment contrutor from Strings (rewAnswer)
+				if (!rawAnswer.isEmpty()) {
+					String moment = rawAnswer.get( 0 );
+					if (Moment.valid( moment )) { // 88888888198888 -> 7pm
+						rawAnswer = new Strings( new When( moment ).rep( Felicity.dnk() ).toString());
+				}	}
+				
+				r.type( Felicity.typeFromStrings( rawAnswer ));
 				// so we've set the felicity, so remove it from answer
-				r.format( new Strings( tmp ));
-				tmp = Felicity.strip( tmp );
-				r.answer( tmp.toString() );
+				r.format( new Strings( rawAnswer ));
+				rawAnswer = Felicity.strip( rawAnswer );
+				r.answer( rawAnswer.toString() );
 				// answer, format::- yes, it is | 5, two plus three is 5.
 		}	}
 		audit.out( r );
