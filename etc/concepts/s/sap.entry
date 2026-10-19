@@ -1,24 +1,29 @@
 ## N.B. This file is at https://bitbucket.org/martinwheatman/enguage/src/develop
 ## in etc/concepts/s/sap.entry
 
+## Output switches:
+## PL- = plural,    SI- = Singular,  AI- = As-is
+## UC- = UPPERCASE, LS- = lowercase, MC- = Mixed Case
+
 On "is sap running":
 	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/";
 	if so, reply "yes, it is";
 	reply "no, it is not".
 
-On "list the ITEMS in stock":
+On "list the ENTITY in stock":
 	is sap running;
 	if not, reply "sorry, sap is not running";
-	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/MC-ITEMS | jq -r '.value[].title'";
+	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/MC-ENTITY | jq -r '.value[].title'";
 	if not, reply "the error is: ...";
-	reply "the PL-ITEMS in stock PL-are ...".
+	reply "the PL-ENTITY in stock PL-are ...".
 	
-On "show ITEMS titles with stock above NUMERIC-QUANT":
+On "show ENTITY ATTR with stock above NUMERIC-QUANT":
 	is sap running;
 	if not, reply "sorry, sap is not running";
-	run "curl -s 'http://SERVER:PORT/odata/v4/CatalogService/MC-PL-ITEMS?$filter=stock%20gt%20QUANT' | jq -r '.value[].title'";
+	run "curl -s 'http://SERVER:PORT/odata/v4/CatalogService/MC-PL-ENTITY?$filter=stock%20gt%20QUANT' "
+		+ "| jq -r '.value[].SI-ATTR'";
 	if not, reply "the error is: ...";
-	reply "the PL-ITEMS in stock PL-are ...".
+	reply "the PL-ENTITY in stock PL-are ...".
 	
 	
 #] set server to localhost : ok , server is set to localhost.

@@ -54,8 +54,8 @@ public class Variable {
 		Audit.decr();
 	}
 
-	String name;
-	Value  value;
+	private String name;
+	private Value  value;
 	
 	public Variable( String nm ) {
 		name = nm.toUpperCase( Locale.getDefault());
@@ -80,7 +80,7 @@ public class Variable {
 		return this;
 	}
 	
-	// TODO: need to have lowercase variables too - so concept scripts can set them
+	// need to have lowercase variables too - so concept scripts can set them
 	// 		 Can't be UPPERCASE, unless TAGs passes through u/c unmatches vars.
 	// 		 May match - then difficult bugs to find!
 	// for backward compatibility, keeping these statics 
@@ -127,6 +127,11 @@ public class Variable {
 				 (value != null && val.equals( value ))   );
 	}
 
+	public  static Strings exists( String name ) {
+		return isSet( name, null ) ?
+				Felicity.okay( name +" exists" )
+				: Felicity.notOkay( name+" does not exist" );
+	}
 	public static String stringExpand( String args ) {
 		// "th/NAME td" + NAME="born" => "th/born td"
 		Strings tmp = Strings.splitUlCaseStrings( args );
@@ -165,6 +170,18 @@ public class Variable {
 	private static void exceptionRemove( Strings excepts ) {
 		for (String s : excepts ) exceptions.remove( s );
 	}
+	private static Strings exception(Strings args) {
+		Strings  rc = Felicity.okay();
+		String direction = args.remove( 0 );
+		if (direction.equals( "add" ))
+			exceptionAdd( args );
+		else if (direction.equals( "remove" ))
+			exceptionRemove( args );
+		else
+			rc = Felicity.notOkay( "unknown direction "+ direction );
+		return rc;
+	}
+
 	
 	private static Strings deref( String name ) {
 		// must return strings for case where variable value is 'hello world'
@@ -205,13 +222,57 @@ public class Variable {
 			out.appendAll( deref( it.next() )); // preserve name='value'
 		return out;
 	}
+	private static Strings equals( String name, Strings args ) {
+		return isSet( name, args.toString()) ? Felicity.okay("equal") : Felicity.notOkay( "not equal" );
+	}
+	private static Strings doGet( String name ) {
+		return new Strings( get( name.toUpperCase( Locale.getDefault() )));
+	}
+	private static Strings doSet( String name, Strings args ) {
+		return new Strings( set( name, args.toString() ));
+	}
 	
+	// ========================================================================
+	public  static Strings perform( Strings args ) {
+		audit.in( "perform", args.toString() );
+		String  cmd = args.remove( 0 );
+		Strings  rc = Perform.unknownCommand( cmd, CNAME );
+		int      sz = args.size();
+		if (sz > 0) {
+			String name = args.remove( 0 );
+			if (sz > 1) {
+				if (cmd.equals( "set" ))
+					rc = doSet( name, args );
+
+				else if (cmd.equals( "equals" ))
+					rc = equals( name, args );
+			
+				else if (cmd.equals( "exception" ))
+					rc = exception( args );
+				
+			} else { // sz == 1, name and no params
+				if (cmd.equals( "exists" ))
+					rc = exists( name );
+				
+				else if (cmd.equals( "unset" )) { 
+					unset( name );
+					rc = Felicity.okay();
+					
+				} else if (cmd.equals( "get" ))
+					rc = doGet( name );
+			}
+		} else if (cmd.equals( "show" ))
+			printCache();
+		
+		return audit.out( rc );
+	}
+
 	// ========================================================================
 	// Replacing variable components within a String which we can convert to 
 	// Strings, as this will introduce spacing between tokens
 
 	private enum Case {UNKNOWN, UPPER, LOWER, MIXED} 
-	private enum Pluralise {AS_IS, FORCE_PLURAL, FORCE_SINGULAR} 
+	private enum Pluralise {UNK, AS_IS, FORCE_PLURAL, FORCE_SINGULAR} 
 	
 	private static final String UPPR="UC";
 	private static final String LOWR="LC";
@@ -234,60 +295,45 @@ public class Variable {
 		if (strArr.equals( LOWR )) rc = Case.LOWER;
 		return rc;
 	}
-	// ========================================================================
-	
-	public  static Strings perform( Strings args ) {
-		audit.in( "perform", args.toString() );
-		Strings  rc = Felicity.okay();
-		String cmd = args.remove( 0 );
-		int sz = args.size();
-		if (sz > 0) {
-			String name = args.remove( 0 );
-			if (sz > 1) {
-				if (cmd.equals( "set" ))
-					rc = new Strings( set( name, args.toString() ));
+	private static Pluralise pluralise( String variable ) {
+		Pluralise pluralise = Pluralise.UNK;
 
-				else if (cmd.equals( "equals" ))
-					rc = isSet( name, args.toString()) ? Felicity.okay("equal") : Felicity.notOkay( "not equal" );
+		if (variable.equals( "PL" )) {
+			audit.debug( "found PL" );
+			pluralise = Pluralise.FORCE_PLURAL;
 			
-				else if (cmd.equals( "exception" )) {
-					
-					String direction = args.remove( 0 );
-					if (direction.equals( "add" ))
-						exceptionAdd( args );
-					else if (direction.equals( "remove" ))
-						exceptionRemove( args );
-					else
-						rc = Felicity.notOkay( "unknown direction "+ direction );
-				} else
-					rc = Perform.unknownCommand( cmd, CNAME );
-				
-			} else { // sz == 1, name and no params
-				if (cmd.equals( "exists" ))
-					rc = isSet( name, null ) ?
-							Felicity.okay( name +" exists" )
-							: Felicity.notOkay( name+" does not exist" );
-				else if (cmd.equals( "unset" ))
-					unset( name );
-				else if (cmd.equals( "get" ))
-					rc = new Strings( get( name.toUpperCase( Locale.getDefault() )));
-				else
-					rc = Perform.unknownCommand( cmd, CNAME );
-			}
-		} else if (cmd.equals( "show" )) {
-			audit.debug( "printing cache" );
-			printCache();
-			audit.debug( "printed" );
-		} else
-			rc = Perform.unknownCommand( cmd, CNAME );
-		rc = rc==null?new Strings(""):rc;
-		audit.out( rc );
-		return rc;
+		} else if (variable.equals( "SI" )) {
+			pluralise = Pluralise.FORCE_SINGULAR;
+			
+		} else if (variable.equals( "AI" )) {
+			pluralise = Pluralise.AS_IS;
+		}
+		return pluralise;
+	}
+	private static String gettAndTranslVar( String variable, Pluralise pluralise, Case c ) {
+		
+		audit.in( "gettAndTranslVar", "variable="+variable );
+		
+		String val = new Variable( variable ).get();
+		
+		if (pluralise == Pluralise.FORCE_PLURAL)
+			val = Plural.plural( val );	
+		else if (pluralise == Pluralise.FORCE_SINGULAR)
+			val = Plural.singular( val );
+		
+		if (c == Case.MIXED)
+			val = toMixedCase( val );
+		else if (c == Case.UPPER )
+			val = val.toUpperCase();
+		else if (c == Case.LOWER )
+			val = val.toLowerCase();
+		
+		return audit.out( val );
 	}
 	
 	// ------------------------------------------------------------------------
 	// Called from RunHook.java ...
-	private static final String replaceVariable( String str, String s ) {
+	private static final String replaceVarCluster( String str, String s ) {
 		// "MC-CATALOG-SERVICE" => "CatalogService"
 		audit.in( "replaceVariable", "str= ... , s="+ s );
 		
@@ -298,52 +344,27 @@ public class Variable {
 			Pluralise pluralise = Pluralise.AS_IS;
 			Case c = Case.UNKNOWN;
 			String variable;
-			StringBuilder rep = new StringBuilder();
+			StringBuilder sb = new StringBuilder();
 			
 			for (int i=0; i<strArr.length; i++) {
 				
 				variable = strArr[ i ];
-				audit.debug( "processing "+ variable );
 				
 				Case tmp = caseType( variable );
-				if (tmp != Case.UNKNOWN) { // skip: ["MC", ...
-					c = tmp;
+				Pluralise ptmp = pluralise( variable );
 				
-				} else if (variable.equals( "PL" )) {
-					audit.debug( "found PL" );
-					pluralise = Pluralise.FORCE_PLURAL;
+				if (tmp != Case.UNKNOWN) // skip: ["MC", ...
+					c = tmp;
 					
-				} else if (variable.equals( "SI" )) {
-					pluralise = Pluralise.FORCE_SINGULAR;
+				else if (ptmp != Pluralise.UNK)
+					pluralise = ptmp; 
 					
-				} else if (variable.equals( "AI" )) {
-					pluralise = Pluralise.AS_IS;
+				else if (!variable.equals( "" ))
+					sb.append( gettAndTranslVar( variable, pluralise, c ) );
 					
-				} else if (!variable.equals( "" )) {
-					
-					variable = new Variable( variable ).get();
-					
-					if (pluralise == Pluralise.FORCE_PLURAL) {
-						audit.debug( "force plural:"+ variable );
-						variable = Plural.plural( variable );
-						audit.debug( "          to:"+ variable );
-					}
-					
-					else if (pluralise == Pluralise.FORCE_SINGULAR)
-						variable = Plural.singular( variable );
-					
-					if (c == Case.MIXED)
-						variable = toMixedCase( variable );
-					else if (c == Case.UPPER )
-						variable = variable.toUpperCase();
-					else if (c == Case.LOWER )
-						variable = variable.toLowerCase();
-					
-					audit.debug( "Replacing:"+ s + ", with:"+ variable );
-					rep.append( variable );
-				} // leave as is
+				// else leave as is
 			}	
-			str = str.replace( s, rep.toString() );
+			str = str.replace( s, sb.toString() );
 		}
 		audit.out();
 		return str;
@@ -361,7 +382,7 @@ public class Variable {
 		}
 		audit.debug( "replacing: "+ swaps );
 		for( String w : swaps) {
-			orig = replaceVariable( orig, w );
+			orig = replaceVarCluster( orig, w ); // "MC-PL-CATALOG-SI-SERVICE"
 		}
 		return audit.out( orig );
 	}

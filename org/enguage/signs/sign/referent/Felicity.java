@@ -38,13 +38,6 @@ public class Felicity {
 	}	}
 	
 	public static final Type typeFromStrings( Strings uttr ) {
-//		     if (Type.YES.equals( uttr )) return Type.YES;
-//		else if (Type.OK .equals( uttr )) return Type.OK;
-//		else if (Type.SOZ.equals( uttr )) return Type.SOZ;
-//		else if (Type.DNU.equals( uttr )) return Type.DNU; // sorry, i don't think...
-//		else if (Type.UDU.equals( uttr )) return Type.UDU;
-//		else if (Type.NO .equals( uttr )) return Type.NO;
-//		else if (Type.DNK.equals( uttr )) return Type.DNK;
 		     if (uttr.begins(     yes() )) return Type.YES;
 		else if (uttr.begins(    okay() )) return Type.OK;
 		else if (uttr.begins( notOkay() )) return Type.SOZ;

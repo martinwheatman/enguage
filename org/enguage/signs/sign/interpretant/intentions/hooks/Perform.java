@@ -89,18 +89,22 @@ public class Perform {
 		return Felicity.notOkay( "no parameters provided to perform" );
 	}
 	
+	private static Strings expandAttr(Strings cmd) {
+		if (cmd.size()==1 &&
+				cmd.get(0).length() > ARGS.length() &&
+					cmd.get(0).substring(0,ARGS.length()).equals( ARGS ))
+		{
+			cmd = new Strings( new Attribute( cmd.get(0) ).value());
+		}		
+		return cmd;
+	}
 	public  static final void command( Reply r, Strings values) {command( r, values, false );}
 	public  static final void command( Reply r, Strings values, boolean ignore ) {
 		audit.in( "command", "cmd='"+ values +"', ignore="+ (ignore?"yes":"no"));
 		Strings cmd = Intention.format( values, r.answer(), true ); // DO expand, UNIT => unit='non-null value'
 		
 		// In the case of vocal perform, value="args='<commands>'" - expand!
-		if (cmd.size()==1 &&
-			cmd.get(0).length() > ARGS.length() &&
-				cmd.get(0).substring(0,ARGS.length()).equals( ARGS ))
-		{
-			cmd=new Strings( new Attribute( cmd.get(0) ).value());
-		}
+		cmd = expandAttr( cmd );
 		String method = cmd.get( 1 );
 		
 		Strings rawAnswer = Perform.interpret( cmd );

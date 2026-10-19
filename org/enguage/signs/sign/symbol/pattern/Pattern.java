@@ -333,7 +333,7 @@ public class Pattern extends ArrayList<Frag> {
 	private String term = "";
 	private String wd = "";
 	
-	public  String notMatched() {
+	private String notMatched() {
 		switch (notMatched) {
 			case  0: return "matched";
 			case  1: return "precheck 1";

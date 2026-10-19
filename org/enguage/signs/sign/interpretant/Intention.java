@@ -210,12 +210,18 @@ public class Intention {
 			String hook  = len>0?sa.get(0):"";
 			String param = len>1?sa.get(1):"";
 			
-			if (Strings.isQuoted( param )) {
+			if (Strings.isQuoted( param )) { // reply "..." [{+ "..."}]
 				// one should be "reply", "perform", etc.
 				rc = condTypeFromHookStr( hook, pos, neg, yes, no );
 				if (rc != UNDEFINED) {
 					sa.remove(0); // ["perform" | "run" | "reply" | "finally" ]
-					sa.set( 0, Strings.trim( sa.get(0), '"' ));
+					StringBuilder sb = new StringBuilder();
+					while (!sa.isEmpty()) {
+						sb.append( Strings.trim( sa.remove(0), '"' ));
+						if (!sa.isEmpty())
+							sa.remove(0); // '+'
+					}
+					sa.append( sb.toString() ); // <<<<<<<<<<<<<<< "" + ""
 		}	}	}
 		
 		if (rc == UNDEFINED)
@@ -416,7 +422,7 @@ public class Intention {
  				break;
 			
  			case N_THEN_RUN:
- 				if (previous.isFelicitous())
+				if (previous.isFelicitous())
 					previous = RunHook.run( value, previous.answer());
  				break;
  				

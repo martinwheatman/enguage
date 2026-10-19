@@ -49,6 +49,59 @@ public class RunHook {
 		audit.out( r );
 	 	return r;
 	}
+	private Reply runProcess( Process p ) {
+		Reply r = new Reply();
+		Strings results = new Strings();
+		
+		try (
+			BufferedReader reader =
+					new BufferedReader(
+						new InputStreamReader(
+								p.getInputStream()
+					)	);
+			BufferedReader  error =
+					new BufferedReader(
+							new InputStreamReader(
+									p.getErrorStream()
+					)		);
+		) {	String line;
+			while ((line = reader.readLine()) != null)
+				results.append( line );
+			
+			if (results.isEmpty())
+				while ((line = error.readLine()) != null)
+					results.append( line );
+			
+			r = runResult( p.waitFor(), results );
+			
+		} catch (Exception e) {
+			Strings errString = new Strings();
+			errString.add( "Command failed: "+ command );
+			r = runResult( 1, errString  );
+		}
+		return r;
+	}
+	
+	private Reply run() {
+		Reply r;
+		
+		// benign for non-Android...
+		if (Assets.context() != null && command.startsWith( "sbin/" ))
+			command = Assets.path() + command;
+				
+		audit.debug( "running: "+ command );
+		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command );
+		
+		try {	Process p = pb.start();
+				r = runProcess( p );
+			
+		} catch (IOException iox) {
+			Strings errString = new Strings();
+			errString.add( "I can't run: "+ command );
+			r = runResult( 1, errString );
+		}
+		return r;
+	}
 	
 	private RunHook injectRunParameter( String runningAns ) {
 		
@@ -59,56 +112,6 @@ public class RunHook {
 		
 		return this;
 	}
-	
-	private Reply run() {
-		Reply r = new Reply();
-		Strings results = new Strings();
-
-		// benign for non-Android...
-		if (Assets.context() != null && command.startsWith( "sbin/" ))
-			command = Assets.path() + command;
-				
-		audit.debug( "running: "+ command );
-		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command );
-		
-		try {
-			Process p = pb.start();
-			try (
-				BufferedReader reader =
-						new BufferedReader(
-							new InputStreamReader(
-									p.getInputStream()
-						)	);
-				BufferedReader  error =
-						new BufferedReader(
-								new InputStreamReader(
-										p.getErrorStream()
-						)		);
-			) {
-		
-				String line;
-				while ((line = reader.readLine()) != null)
-					results.append( line );
-				
-				if (results.isEmpty())
-					while ((line = error.readLine()) != null)
-						results.append( line );
-				
-				r = runResult( p.waitFor(), results );
-				
-			} catch (Exception e) {
-				Strings errString = new Strings();
-				errString.add( "Command failed: "+ command );
-				r = runResult( 1, errString  );
-			}
-		} catch (IOException iox) {
-			Strings errString = new Strings();
-			errString.add( "I can't run: "+ command );
-			r = runResult( 1, errString );
-		}
-		return r;
-	}
-	
 	public static Reply run( String cmd, String answer ) {
 		audit.in( "run", "cmd="+ cmd +", answer="+ answer);
 		Reply r = new RunHook( cmd )
