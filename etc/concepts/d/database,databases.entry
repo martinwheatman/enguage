@@ -1,0 +1,31 @@
+## This file assumes a ~/.my.cnf file exists with appropriate defaults:
+##		[client]
+##		user=username
+##		password=password
+##		host=127.0.0.1
+##		port=3306
+##		protocol=tcp
+##
+## If installed, mariadb can be started/stopped using:
+## 		sudo systemctl start mariadb
+## and enabled to run at boot-time:
+##		sudo systemctl --now enable mariadb
+## N.B. These require an edit to the sudoers file.
+
+On "show databases",
+	is the database up;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -e 'SHOW DATABASES;'".
+	
+On "is the database up":
+	run "ss -lntp | grep 3306";
+	if not, reply "no, it is not";
+	reply "yes, it is".
+
+#] is the database up :
+#]		no, it is not
+#]		| yes, it is.
+
+#] show databases : 
+#]		sorry, the database is not running
+#]		| Database , information schema , and test.

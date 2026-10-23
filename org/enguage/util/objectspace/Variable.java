@@ -315,6 +315,8 @@ public class Variable {
 		audit.in( "gettAndTranslVar", "variable="+variable );
 		
 		String val = new Variable( variable ).get();
+		if (val.equals("")) // then suspect it is simply uppercase!
+			val = variable;
 		
 		if (pluralise == Pluralise.FORCE_PLURAL)
 			val = Plural.plural( val );	
