@@ -39,13 +39,12 @@ public class Run {
 		audit.in( "toReply", "rc="+ rc +", result=["+ results +"]");
 		Reply r = new Reply();
 		
+		// We have no control over what text the command sends back.
 		for (String result : results.annunciateUnderscores())
 			r.answersAdd( result );
-		/*
-	 	 * We have no control over what text the command sends back.
-	 	 * A zero result is success.
-	 	 * Passing back a non-zero result is a failure.
-	 	 * No room for other response types
+		
+	 	/* A zero result is success, non-zero is a failure.
+	 	 * No other responses (e.g. errno)?
 	 	 */
 	 	r.type( rc == 0 ? Felicity.Type.OK : Felicity.Type.SOZ );
 	 	r.format( null ); // force reply to use answer verbatim

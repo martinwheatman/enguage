@@ -17,10 +17,15 @@ On "is the database up":
 	if not, reply "no, it is not";
 	reply "yes, it is".
 
-On "show databases",
+On "show databases":
 	is the database up;
 	if not, reply "sorry, the database is not running";
 	run "mariadb -e 'SHOW DATABASES;'".
+	
+On "what needs are there":
+	is the database up;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -e 'use test; select * from needs;'".
 	
 #] is the database up :
 #]		no, it is not
@@ -29,3 +34,8 @@ On "show databases",
 #] show databases : 
 #]		sorry, the database is not running
 #]		| Database , information underscore schema , and test.
+
+#] what needs are there: 
+#]		sorry, the database is not running
+#]		| quant unit item , a cup black coffee , and some NULL biscuits.
+
