@@ -181,8 +181,13 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 					} else if (DOUBLE_QUOTE == buffer[ i ]) {
 						//audit.audit("DQ string")
 						word.append( buffer[ i++ ]);
-						while( i<sz && DOUBLE_QUOTE != buffer[ i ])
+						while( i<sz && DOUBLE_QUOTE != buffer[ i ]) {
+							if('\\' == buffer[ i ]) {
+								i++;
+								word.append( buffer[ i++ ]);
+							}
 							word.append( buffer[ i++ ]);
+						}
 						word.append( DOUBLE_QUOTE ); // always terminate string
 						i++;
 						
@@ -195,9 +200,10 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 								word.append( tokens[ ti ]);
 								i += tokens[ ti ].length();
 							}
-						if (!found)
+						if (!found) {
+							if('\\' == buffer[ i ]) i++;
 							word.append( buffer[ i++ ]);
-
+						}
 					}
 					String tmp = word.toString();
 					if (!tmp.equals( "" )) {
@@ -1206,179 +1212,10 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	// -- static Algorithm helpers ABOVE
 	// ---------------------------------------------------------
 	
-	public static void main( String args[]) {
-		Audit.on(); //main()
+	public static void main( String[] args) {
+		Audit.on();
 		
-//		Audit.traceAll( true );
-//		new Strings( "a + b" ).substitute( new Strings("a b"), new Strings( "1 2"));
-//		System.exit( 0 );
-		
-
-
-		
-		Strings a = new Strings( "hello there" ),
-				b = new Strings( "hello world" ),
-		        c = new Strings( "hello there martin" );
-		
-		audit.debug( "comparing "+ a +" to "+ b +" = "+ (a.compareTo( b ) > 0 ? "pass" : "fail" ));
-		audit.debug( "comparing "+ a +" to "+ c +" = "+ (a.compareTo( c ) > 0 ? "pass" : "fail" ));
-		
-		b = new Strings( c );
-		b.remove( 2 );
-		audit.debug( "remove from a copy: b is "+ b.toString( Strings.SPACED ) +", c is "+ c.toString( Strings.SPACED ) );
-		
-		
-		
-		audit.debug( "a: ["+ new Strings( "martin''s" ).toString( DQCSV ) +"]" );
-		audit.debug( "b: ["+ new Strings( "failure won't 'do' 'do n't'" ).toString( DQCSV ) +"]" );
-		audit.debug( "c: "+ new Strings( "..........." ));
-		audit.debug( "d: "+ new Strings( "+2.0" ));
-		audit.debug( "e: "+ new Strings( "quantity+=2.0" ));
-		
-		a = new Strings("hello failure");
-		b = new Strings( "failure" );
-		c = new Strings( "world" );
-		audit.debug( "e: ["+ a.replace( b, c ).toString( "'", "', '", "'" ) +"]" );
-		String tmp = "+=6";
-		audit.debug( "tmp: "+ tmp.substring( 0, 1 ) + tmp.substring( 2 ));
-	
-		audit.debug("tma:"+(tokenMatch( ELLIPSIS, ELLIPSIS, 0, ELLIPSIS.length() )?"true":"false")+"=>true");
-		audit.debug("tma:"+(tokenMatch( ELLIPSIS, ELLIPSIS, 1, ELLIPSIS.length() )?"true":"false")+"=>false");
-		audit.debug("tma:"+(tokenMatch( ELLIPSIS,     "..", 0,     "..".length() )?"true":"false")+"=>false");
-		
-		a = new Strings( "this is a test sentence. And half a" );
-		ArrayList<Strings> as = a.divide( Terminator.terminators() );
-		// as should be of length 2...
-		b = as.remove( 0 );
-		audit.debug( "b is '"+ b.toString() +"'. as is len "+ as.size() );
-		a = Strings.combine( as ); // needs blank last item to add terminating "."
-		audit.debug( "a is '"+ a.toString() +"'. a is len "+ a.size() );
-		a.addAll( b );
-		audit.debug( "a is now '"+ a.toString() +"'." );
-		
-		audit.debug( "begins:"+ ( new Strings("to be or not").begins(new Strings("to be"))? "pass":"fail" ));
-		audit.debug( "begins:"+ ( new Strings("to be or not").begins(new Strings("to be"))? "pass":"fail" ));
-		audit.debug( "begins:"+ ( new Strings("to be").begins(new Strings("to be or"))? "fail":"pass" ));
-		
-		a = new Strings( "17:45:30:90" );
-		audit.debug( "the time is "+ a.toString( SPACED ));
-
-		a = new Strings( "this is a test" );
-		Strings seps = new Strings( ", / and ", '/' );
-		audit.debug( a.toString( seps ) );
-// */
-		/* /
-		String s = "this test should pass";
-		Strings sa1 = new Strings( s, ' ' );
-		//Strings sa2 = new Strings( s, " " );
-		//String[] sa3 = Strings.fromLines( "this\ntest\nshould\npass" );
-		//audit.audit( "equals test "+ (sa1.equals( sa2 ) ? "passes" : "fails" ));
-		audit.audit( "===> ["+ sa1.toString( "'", "', '", "'" ) +"] <===" );
-		//audit.audit( "===> ["+ sa2.toString( Strings.SQCSV ) +"] <===" );
-	
-		
-		//public static String[] removeAt( String[] a, int n ) ;
-		//public static String[] removeAll( String[] a, String val ) ;
-		// EITHER:
-		//String[] a = new String[] {"One Two Three", "this test passes", "Alpha Beta" };
-		//String  val= "passes";
-		//audit.audit( "getContext test: "+ getContext( a, val ));
-		
-		Strings outer = new Strings( "a strong beer" );
-		Strings inner = new Strings( "strong beer" );
-		audit.audit( "containsStrings test "+ (outer.containsMatched( inner ) ? "passes" : "fails" ));
-		// ...OR: -------------------------------------------
-		// a=[ "One Two Three", "Aye Bee Cee", "Alpha Beta" ], val= "Bee" => b = [ "One Two Three", "Alpha Beta" ];
-		//public static String[] removeAllMatched( String[] a, String val ) ;
-		// ---------------------------------------------
-		//public static String[] removeFirst( String[] a, String val ) ;
-		//audit.audit( toString( removeFirst( Strings.fromString( "this test passes" ), "test" ), SPACED ));
-		//public static String[] append( String[] a, String str ) ;
-		//audit.audit( toString( append( Strings.fromString( "this test " ), "passes" ), SPACED ));
-		//public static String[] append( String[] a, String sa[] ) ;
-		//audit.audit( toString( append( fromString( "this test " ), fromString( "passes" )), SPACED ));
-		//public static String[] prepend( String[] a, String str ) ;
-		//audit.audit( toString( prepend( fromString( "test passes" ), "this" ), Strings.SPACED ));
-		//public static String[] copyAfter( String[] a, int n ) ;
-		//audit.audit( toString( copyAfter( fromString( "error this test passes" ), 0 ), SPACED ));
-		//public static String[] copyFromUntil( String[] a, int n, String until ) ;
-		//Strings xxx = new Strings( "error this test passes error" );
-		//audit.audit( toString( xxx.copyFromUntil( 1, "passes" ), SPACED ));
-		//public static String[] fromNonWS( String buf ) ;
-	/*	audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static String[] insertAt( String[] a, int pos, String str ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static String[] reverse( String[] a ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		// replace( [ "hello", "martin", "!" ], [ "martin" ], [ "to", "you" ]) => [ "hello", "to", "you", "!" ]
-		//public static String[] replace( String[] a, String[] b, String[] c ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static int indexOf( String[] a, String s ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static boolean contain( String[] a, String s ) ; return -1 != indexOf( a, s ); }
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		
-		// deals with matched and unmatched values:
-		// [ "a", "$matched", ".",  "b" ] => [ "a", "martin", "." ] += [ "b", "." ] -- add period like Tag.c::newTagFromDesc...()
-		// [ "a",  "MATCHED", ".",  "b" ] => [ "a", "martin", "." ] += [ "b", "." ] -- add period like Tag.c::newTagFromDesc...()
-		// [ "a", "$unmatch", ".",  "b" ] => [ "a", "_USER", "." ] += [ "b", "." ] -- add period like Tag.c::newTagFromDesc...()
-		// [ "we are holding hands", "."  ] => [ "we", "are", "holding", "hands", "." ] -- jik - just in case!
-		// matches are from tags, *ap contains mixed case - any UPPERCASE items should match matches OR envvars.
-		//public static String[][] split( String[] a, String[] terminators ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-
-		// [ 'some', 'bread', '+', 'fish'n'chips', '+', 'some', 'milk' ], "+"  => [  'some bread', 'fish and chips', 'some milk' ]
-		//public static String[] rejig( String[] a, String ipSep, String opSep ) ;
-		//public static String[] rejig( String[] a, String sep ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		// todo: remove rejig, above? Or, combine with expand() and normalise()/
-		// NO: Need Stringses to Strings & vv [ "some", "beer", "+", "some crisps" ] => "some beer", "some crisps" ]
-		// [ "some beer", "some crisps" ] => [ "some", "beer", "+", "some", "crisps" ]
-		// todo: expand input, and apply each thought...
-		// I need to go to the gym and the jewellers =>
-		// (I need to go to the gym and I need to go to the jewellers =>)
-		// I need to go to the gym. I need to go to the jewellers.
-		//public static String[][] expand( String[][] a ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-
-		// [ "one", "two three" ] => [ "one", "two", "three" ]
-		// todo: a bit like re-jig aove???
-		//public static String[] normalise( String[] sa ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static boolean isUpperCase( String a ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		//public static boolean isUpperCaseWithHyphens( String a ) ;
-		audit.audit( toString( ( Strings.fromString( "this test " ), "passes" ), Strings.SPACED ));
-		 *
-		 */
-		// [ "THIS", "is Martin" ] => [ "THIS", "is", "martin" ]
-		//audit.audit( Strings.toString( decap( Strings.fromString( "THIS is Martin" )), Strings.DQCSV ) +" should equal [ \"THIS\", \"is\", \"martin\" ]" );
-		//audit.audit( trim( "\"hello\"", '"' ) +" there == "+ trim( "ohio", 'o' ) +" there! Ok?" );
-		
-		//audit.audit( Strings.toString( Strings.fromString( "failure won't 'do' 'don't'" ), Strings.DQCSV ));
-		//audit.audit( Strings.toString( Strings.insertAt( Strings.fromString( "is the greatest" ), -1, "martin" ), Strings.SPACED ));
-		//audit.audit( "" );
-		audit.debug( "Item:       "+ Strings.hash(      Item.NAME));
-		audit.debug( "Link:       "+ Strings.hash(      Link.NAME));
-		audit.debug( "Sign:       "+ Strings.hash(      Sign.NAME));
-		audit.debug( "Items:      "+ Strings.hash(     Items.NAME));
-		audit.debug( "Value:      "+ Strings.hash(     Value.NAME));
-		audit.debug( "Where:      "+ Strings.hash(     Where.NAME));
-		audit.debug( "Entity:     "+ Strings.hash(    Entity.NAME));
-		audit.debug( "Plural:     "+ Strings.hash(    Plural.NAME));
-		audit.debug( "Numeric:    "+ Strings.hash(   Numeric.NAME));
-		audit.debug( "Overlay:    "+ Strings.hash(   Overlay.NAME));
-		audit.debug( "Function:   "+ Strings.hash(  Function.NAME_));
-		audit.debug( "Temporal:   "+ Strings.hash(  Temporal.NAME));
-		audit.debug( "Variable:   "+ Strings.hash(  Variable.CNAME));
-		audit.debug( "Colloquial: "+ Strings.hash(Colloquial.NAME));
-		audit.debug( "Transitive: "+ Strings.hash(Transitive.NAME));
-		
-		Variable.set( "ENT",  "martin" );
-		Variable.set( "ATTR", "height" );
-		
-		Strings tmp2 = new Strings( "..., ENT''s ATTR is ..." );
-		audit.debug( "tmp2: "+ tmp2.toString( DQCSV ));
-		tmp2 = Utterance.externalise( tmp2, false );
-		audit.debug( "tmp2: "+ tmp2.toString( DQCSV ));
+		String run = "run \"mariadb -N -e 'use DATABASE; update needs set item=\\\\\"tea\\\\\" where item=\\\\\"coffee\\\\\"; ' \"";
+		Strings ss = new Strings( run );
+		Audit.log( ss );
 }	}

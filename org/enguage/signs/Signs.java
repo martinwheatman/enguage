@@ -148,7 +148,9 @@ public class Signs extends TreeMap<Integer,Sign> {
 	private void auditMatch( int key, Sign s, Attributes match ) {
 		if (Audit.allAreOn()) {
 			// here: match=[ x="a", y="b+c+d", z="e+f" ]
-			audit.debug( "matched: "+ key +"\n"+ s.toStringIndented( true ));
+			audit.debug( "matched: "+ key );
+			audit.debug( s.toString( true ));
+			audit.debug( "value: "+s.intentions() );
 			audit.debug( "Concept: "+s.concept() +"," );
 			if (!match.isEmpty())
 				audit.debug( "   with: "+ match.toString() +"," );

@@ -25,7 +25,18 @@ On "show databases":
 On "what needs are there":
 	is the database up;
 	if not, reply "sorry, the database is not running";
-	run "mariadb -e 'use test; select * from needs;'".
+	run "mariadb -N -e 'use DATABASE; select * from needs;' | tr '\\t' ','".
+	
+On "update FROM to TO":
+	is the database up;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -N -e 'use DATABASE; update needs set item=\"TO\" where item=\"FROM\";'";
+	if not, reply "sorry, i'm unable to update FROM to TO: ...";
+	reply "ok".
+	
+
+
+#] set database to test: ok , database is set to test.
 	
 #] is the database up :
 #]		no, it is not
@@ -37,5 +48,14 @@ On "what needs are there":
 
 #] what needs are there: 
 #]		sorry, the database is not running
-#]		| quant unit item , a cup black coffee , and some NULL biscuits.
+#]		| a, cup, coffee , and some, NULL, biscuits.
+
+#] update coffee to tea: ok.
+
+#] what needs are there: 
+#]		sorry, the database is not running
+#]		| a, cup, tea , and some, NULL, biscuits.
+
+#] update tea to coffee: ok.
+
 

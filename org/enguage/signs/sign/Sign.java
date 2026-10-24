@@ -121,9 +121,6 @@ public class Sign {
 				+ intentions.toXml() +">\n"
 				+ ind + ind + pattern().toString() + "</"+ NAME +">";
 	}
-	public String toStringIndented( boolean auditIndents ) {
-		return Audit.indent() + toString(auditIndents);
-	}
 	public String toString( boolean auditIndents ) {
 		return "On \""+ pattern().toString()+ "\""
 				+ intentions.toStringIndented( auditIndents ) +".";

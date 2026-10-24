@@ -13,7 +13,7 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
 
 public class Run {
-	private static Audit audit = new Audit( "RunHook" );
+	private static Audit audit = new Audit( "Run" );
 	
 	private String   command = "";
 	
@@ -80,7 +80,7 @@ public class Run {
 		} catch (Exception e) { // covers  multitude of sins!
 			Strings errString = new Strings();
 			errString.add( "Command failed: "+ command );
-			r = toReply( 1, errString  );
+			r = toReply( 1, errString );
 		}
 		return r;
 	}

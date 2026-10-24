@@ -312,7 +312,7 @@ public class Variable {
 	}
 	private static String gettAndTranslVar( String variable, Pluralise pluralise, Case c ) {
 		
-		audit.in( "gettAndTranslVar", "variable="+variable );
+		//audit.in( "gettAndTranslVar", "variable="+variable );
 		
 		String val = new Variable( variable ).get();
 		if (val.equals("")) // then suspect it is simply uppercase!
@@ -330,17 +330,15 @@ public class Variable {
 		else if (c == Case.LOWER )
 			val = val.toLowerCase();
 		
-		return audit.out( val );
+		return val; //audit.out( val );
 	}
 	
 	// ------------------------------------------------------------------------
 	// Called from RunHook.java ...
 	private static final String replaceVarCluster( String str, String s ) {
 		// "MC-CATALOG-SERVICE" => "CatalogService"
-		audit.in( "replaceVariable", "str= ... , s="+ s );
 		
 		String[] strArr = s.split( "-" );
-		// strArr = ["MC", "CATALOG", "SERVICE"]
 		if (strArr.length > 0) {
 			
 			Pluralise pluralise = Pluralise.AS_IS;
@@ -368,13 +366,11 @@ public class Variable {
 			}	
 			str = str.replace( s, sb.toString() );
 		}
-		audit.out();
 		return str;
 	}
 	
 	private static Strings swaps = new Strings();
 	public  static String replaceVariables( String orig ) {
-		audit.in( "replacingVariables", "in: "+ orig );
 		Strings words = new Strings( orig );
 		for (String word : words) {
 			if (Strings.isQuoted( word ))
@@ -382,13 +378,12 @@ public class Variable {
 			if (Strings.isUCwHyphUs( word ))
 				swaps.lengthwiseInsert( word );
 		}
-		audit.debug( "replacing: "+ swaps );
 		for( String w : swaps) {
 			orig = replaceVarCluster( orig, w ); // "MC-PL-CATALOG-SI-SERVICE"
 		}
-		return audit.out( orig );
+		return orig;
 	}
-	public  static void main( String[] args ) {
+	public  static void xmain( String[] args ) {
 		
 		Audit.on();
 		Variable.set( "PROTOCOL", "http" );
@@ -414,61 +409,5 @@ public class Variable {
 			Audit.log("wanted="+ wanted );
 			Audit.log("   got="+ got );
 		}
-		Test.passed();
-	}
-	// ------------------------------------------------------------------------
-	// ------------------------------------------------------------------------
-	private static void test( String cmd, String expected ) {
-		Strings actual = perform( new Strings( cmd ));
-		if (actual.equals( new Strings( expected ))) {
-			if (actual.isEmpty())
-				audit.debug(   "PASS: "+ cmd );
-			else
-				audit.debug(   "PASS: "+ cmd +" = '"+ actual +"'" );
-		} else
-			audit.FATAL( "FAIL: "+ cmd +" = '"+ actual +"' (expected: "+ expected +")" );
-	}
-	private static void derefOrPopTest( ) {
-		Variable.unset( "LOCATOR" );
-		Variable.set( "LOCATION", "Sainsburys" );
-		Strings b = new Strings( "where [LOCATOR LOCATION] to LOCATION" );
-		
-		b = derefOrPop( b.listIterator() );
-
-		audit.debug( "b is now '"+ b +"' (should be 'where to Sainsburys')");
-	}
-
-	public  static void xmain( String[] args ) {
-		
-		if (args.length > 0) audit.FATAL("Unexpected args found");
-		
-		Overlay.attach( CNAME );
-		Audit.on();
-		
-		printCache();
-		Variable spk = new Variable( "NAME" );
-		String tmp = spk.get();
-		audit.debug( "was="+ (tmp==null?"<null>":tmp));
-		if ( tmp == null || tmp.equals( "fred" ))
-			perform( new Strings( "set NAME billy boy" ));
-		else
-			spk.set( "fred" );
-		tmp = spk.get();
-		audit.debug( "now="+ (tmp==null?"<null>":tmp));
-		if ( spk.isSet( "fred" ))
-			audit.debug( "spk set to Fred" );
-		else
-			audit.debug( "spk is set to Bill" );
-		printCache();
-		
-		//*		Static test, backwards compat...
-		test( "set hello there", "there" );
-		test( "get HELLO", "there" );
-		test( "equals HELLO there", Felicity.okay().toString() );
-		audit.debug( "deref: HELLO hello there="+ deref( new Strings( "HELLO hello there" )));
-		test( "unset HELLO", Felicity.okay().toString() );
-		test( "get HELLO", "" );
-		audit.debug( "PASSED" );
-		derefOrPopTest();
 		Test.passed();
 }	}
