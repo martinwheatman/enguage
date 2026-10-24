@@ -12,12 +12,12 @@ import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
 
-public class RunHook {
+public class Run {
 	private static Audit audit = new Audit( "RunHook" );
 	
 	private String   command = "";
 	
-	private RunHook( String c ) {command=c;}
+	private Run( String c ) {command=c;}
 	
 	private static String classpath = "";
 	public  static String classpath() { return classpath; }
@@ -31,12 +31,16 @@ public class RunHook {
 	public  static void   shell( String sh ) { shell = sh; }
 	public  static String shell() { return shell; }
 	
-	private Reply runResult( int rc, Strings results ) {
-		audit.in( "runResult", "rc="+ rc +", result=["+ results +"]");
+	private static String sep = ";";
+	public  static void   sep( String s ) { sep = s; }
+	public  static String sep() { return sep; }
+	
+	private Reply toReply( int rc, Strings results ) {
+		audit.in( "toReply", "rc="+ rc +", result=["+ results +"]");
 		Reply r = new Reply();
 		
-		for (String result : results)
-	 		r.answersAdd( result );
+		for (String result : results.annunciateUnderscores())
+			r.answersAdd( result );
 		/*
 	 	 * We have no control over what text the command sends back.
 	 	 * A zero result is success.
@@ -72,12 +76,12 @@ public class RunHook {
 				while ((line = error.readLine()) != null)
 					results.append( line );
 			
-			r = runResult( p.waitFor(), results );
+			r = toReply( p.waitFor(), results );
 			
-		} catch (Exception e) {
+		} catch (Exception e) { // covers  multitude of sins!
 			Strings errString = new Strings();
 			errString.add( "Command failed: "+ command );
-			r = runResult( 1, errString  );
+			r = toReply( 1, errString  );
 		}
 		return r;
 	}
@@ -98,12 +102,12 @@ public class RunHook {
 		} catch (IOException iox) {
 			Strings errString = new Strings();
 			errString.add( "I can't run: "+ command );
-			r = runResult( 1, errString );
+			r = toReply( 1, errString );
 		}
 		return r;
 	}
 	
-	private RunHook injectRunParameter( String runningAns ) {
+	private Run injectRunParameter( String runningAns ) {
 		
 		command = Variable.replaceVariables( command );
 		
@@ -114,7 +118,7 @@ public class RunHook {
 	}
 	public static Reply run( String cmd, String answer ) {
 		audit.in( "run", "cmd="+ cmd +", answer="+ answer);
-		Reply r = new RunHook( cmd )
+		Reply r = new Run( cmd )
 				.injectRunParameter( answer )
 				.run();
 		audit.out( r );

@@ -91,11 +91,7 @@ public class Utterance {
 		// English-dependent processing...
 		reply = Englishisms.indefiniteArticleVowelSwap( reply );
 		
-		// TODO: to Strings, or move up into derefOrPop?
-		Strings tmp = new Strings();
-		for (String r : reply)
-			tmp.add( Strings.fromUnderscored( r ));
-		reply = tmp;
+		reply.fromUnderscores();
 		
 		trace.debug( reply );
 		

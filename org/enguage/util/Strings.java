@@ -1095,6 +1095,7 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 			lc.add( s.toLowerCase( Locale.getDefault()));
 		return lc;
 	}
+	// ========================================================================
 	public static String toUnderscored( String in ) {
 		return new Strings( in ).toString( Strings.UNDERSC );
 	}
@@ -1106,6 +1107,28 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	public static boolean isUnderscored( String in ) {
 		return in.contains( "_" );
 	}
+	public Strings annunciateUnderscores( ) { // not used?
+		ListIterator<String> li = this.listIterator();
+		while (li.hasNext()) {
+			String s = li.next();
+			if (s.contains("_")) {
+				li.set( s.replace( "_", " underscore " ));
+		}	}
+		normalise();
+		return this; 
+	}
+	public Strings fromUnderscores() {
+		ListIterator<String> li = this.listIterator();
+		while (li.hasNext()) {
+			String s = li.next();
+			if (s.contains("_"))
+				li.set( s.replace( "_", " " ));
+		}
+		normalise();
+		return this;
+	}
+	// ========================================================================
+
 	public Strings extract( ListIterator<String> ui ) {
 		ListIterator<String> loci = listIterator();
 		Strings rc = new Strings();

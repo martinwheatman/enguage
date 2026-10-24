@@ -8,7 +8,7 @@ import org.enguage.signs.repertoires.concepts.Autoload;
 import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
-import org.enguage.signs.sign.interpretant.intentions.hooks.RunHook;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Run;
 import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
@@ -60,11 +60,11 @@ public class Config {
 		else if (name.equals( "REPEATFORMAT" )) repeatFormat(  value );
 		else if (name.equals( "ATTRIBUTING" )) Attribution.attributing( value );
 		else if (name.equals( "REFERENCERS" )) referencers( new Strings( value ));
-		else if (name.equals( "CLASSPATH" )) RunHook.classpath( value );
+		else if (name.equals( "CLASSPATH" )) Run.classpath( value );
 		else if (name.equals(  "ANSWER" )) placeholder( new Strings( value ));
-		else if (name.equals(   "SHELL" )) RunHook.shell( value );
+		else if (name.equals(   "SHELL" )) Run.shell( value );
 		else if (name.equals(   "TERMS" )) Terminator.terminators( new Strings( value ));
-		else if (name.equals(    "SOFA" )) RunHook.java( value );
+		else if (name.equals(    "SOFA" )) Run.java( value );
 		else if (name.equals(     "TTL" )) Autoload.ttl( value );
 		else if (name.equals(     "URL" )) Http.url( value );
 		else if (!setFelicity( name, value ) &&

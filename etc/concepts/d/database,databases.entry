@@ -12,20 +12,20 @@
 ##		sudo systemctl --now enable mariadb
 ## N.B. These require an edit to the sudoers file.
 
-On "show databases",
-	is the database up;
-	if not, reply "sorry, the database is not running";
-	run "mariadb -e 'SHOW DATABASES;'".
-	
 On "is the database up":
 	run "ss -lntp | grep 3306";
 	if not, reply "no, it is not";
 	reply "yes, it is".
 
+On "show databases",
+	is the database up;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -e 'SHOW DATABASES;'".
+	
 #] is the database up :
 #]		no, it is not
 #]		| yes, it is.
 
 #] show databases : 
 #]		sorry, the database is not running
-#]		| Database , information schema , and test.
+#]		| Database , information underscore schema , and test.

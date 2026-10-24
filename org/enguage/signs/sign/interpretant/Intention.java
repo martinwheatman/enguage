@@ -6,7 +6,7 @@ import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.interpretant.intentions.Thought;
 import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
 import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
-import org.enguage.signs.sign.interpretant.intentions.hooks.RunHook;
+import org.enguage.signs.sign.interpretant.intentions.hooks.Run;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
@@ -325,7 +325,7 @@ public class Intention {
 	
 			case N_NADA_RUN:
 				if (previous.type() == Felicity.Type.NO)
-					previous = RunHook.run( value,	previous.answer());
+					previous = Run.run( value,	previous.answer());
 				break;
 	
 			case N_NADA_REPLY:
@@ -358,7 +358,7 @@ public class Intention {
 				
 			case N_ELSE_RUN:
 				if (!previous.isFelicitous())
-					previous = RunHook.run( value,	previous.answer());
+					previous = Run.run( value,	previous.answer());
 				break;
 				
 			case N_ELSE_REPLY:
@@ -390,7 +390,7 @@ public class Intention {
 		
 			case N_YEAH_RUN:
 				if (previous.type() == Felicity.Type.YES)
-					previous = RunHook.run( value,	previous.answer());
+					previous = Run.run( value,	previous.answer());
 				break;
 		
 			case N_YEAH_REPLY:
@@ -423,7 +423,7 @@ public class Intention {
 			
  			case N_THEN_RUN:
 				if (previous.isFelicitous())
-					previous = RunHook.run( value, previous.answer());
+					previous = Run.run( value, previous.answer());
  				break;
  				
  			case N_THEN_REPLY:
@@ -453,7 +453,7 @@ public class Intention {
  				break;
  				
  			case N_RUN:
-				previous = RunHook.run( value,	previous.answer());
+				previous = Run.run( value,	previous.answer());
  				break;
  				
  			case N_REPLY: previous = reply( previous, values );
