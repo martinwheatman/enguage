@@ -89,6 +89,10 @@ public class Frag {
 	public  Frag    quotedIs( boolean b ) {isQuoted = b; return this;}
 	public  Frag    quotedIs() {isQuoted = true; return this;}
 	
+	private boolean isDquoted = false;
+	public  boolean isDquoted() {return isDquoted;}
+	public  Frag    dquotedIs( boolean b ) {isDquoted = b; return this;}
+		
 	private boolean isPlural = false;
 	public  boolean isPlural() {return isPlural;}
 	public  Frag    pluralIs( boolean b ) {isPlural = b; return this;}
@@ -177,6 +181,7 @@ public class Frag {
 				+ (name.equals( "" ) ? "" :
 					opt( isNumeric(), Pattern.NUMERIC_PREFIX ) + // these are mutually exclusive
 					opt( isPhrased(), Pattern.PRHASE_PREFIX ) +
+					opt( isDquoted(), Pattern.DQUOTED_PREFIX ) +
 					opt( isQuoted(),  Pattern.QUOTED_PREFIX ) +
 					opt( isAndList(),
 							Config.andConjunction().toUpperCase( Locale.getDefault())

@@ -38,9 +38,11 @@ public class Pattern extends ArrayList<Frag> {
 	
 	private static final Locale  locale         = Locale.getDefault();
 	private static final String  VARIABLE       = "variable";
-	public  static final String  QUOTED         = "quoted";
 	public  static final String  LIST           = "list";
+	public  static final String  QUOTED         = "quoted";
 	public  static final String  QUOTED_PREFIX  = QUOTED.toUpperCase( locale ) + "-";
+	public  static final String  DQUOTED        = "dquoted";
+	public  static final String  DQUOTED_PREFIX = DQUOTED.toUpperCase( locale ) + "-";
 	public  static final String  GROUPED        = "grouped";
 	public  static final String  GROUPED_PREFIX = GROUPED.toUpperCase( locale ) + "-";
 	public  static final String  UNGROUPED      = "ungrouped";
@@ -77,6 +79,7 @@ public class Pattern extends ArrayList<Frag> {
 		while ((sw.equals( PHRASE  ) ||
 		        sw.equals( PLURAL  ) ||
 		        sw.equals( QUOTED  ) ||
+		        sw.equals( DQUOTED ) ||
 		        sw.equals( EXPR    ) ||
 		        sw.equals( SINSIGN ) ||
 		        sw.equals( NUMERIC )   )
@@ -109,6 +112,10 @@ public class Pattern extends ArrayList<Frag> {
 		} else if (sw.equals( QUOTED )) {
 			t.quotedIs();
 			sw = nextName( QUOTED, wi );
+			
+		} else if (sw.equals( DQUOTED )) {
+			t.dquotedIs( true );
+			sw = nextName( DQUOTED, wi );
 			
 		} else if (sw.equals( NUMERIC )) {
 			t.numericIs();
@@ -704,6 +711,18 @@ public class Pattern extends ArrayList<Frag> {
 				} else // quoted.
 					out.append( QUOTED );
 			
+			} else if (word.equals( DQUOTED )) {
+				if (wi.hasNext() && null != (word = wi.next())) {
+					if (word.equals( VARIABLE )) {
+						if (wi.hasNext() && null != (word = wi.next()) && !word.equals( VARIABLE ))
+							out.append( DQUOTED_PREFIX + word.toUpperCase( locale ));
+						else // quoted variable. OR phrase variable variable
+							out.append( DQUOTED ).append( word );
+					} else // quoted blah
+						out.append( DQUOTED ).append( word );
+				} else // quoted.
+					out.append( DQUOTED );
+			
 			} else if (word.equals( Config.andConjunction() )) {
 				if (wi.hasNext() && null != (word = wi.next()) && word.equals( "list" )) {
 					if (wi.hasNext() && null != (word = wi.next()) && word.equals( "variable" )) {
@@ -783,9 +802,14 @@ public class Pattern extends ArrayList<Frag> {
 		Iterator<Frag> ti = iterator();
 		while (ti.hasNext()) {
 			Frag t = ti.next();
-			str.append ( " "+t.prefix()+" <"+t.name() +" "
+			str.append ( " " );
+			str.append ( t.prefix() );
+			str.append ( " <" );
+			str.append ( t.name()  );
+			str.append ( " " );
 			//+ t.attributes().toString()
-					+"/> "+t.postfix());
+			str.append ( "/> " );
+			str.append ( t.postfix());
 		}
 		return str.toString();
 	}

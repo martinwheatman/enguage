@@ -43,9 +43,15 @@ public class UnitTest {
 	private static final String IGNORE_PROMPT = "ignoring: ";
 	private static final String IGNORE_VALUE  = "-";
 	
-	public  static void test( String  cmd ) {test( cmd, null );}
-	public  static void test( String  cmd, String expected ) {test( cmd, expected, null );}
-	private static void test( String  cmd, String expected, String unexpected ) {
+	private static class UnitTestException extends Exception {
+		static final long serialVersionUID = 1L;
+	}
+	
+	public  static void test( String  cmd ) throws UnitTestException {test( cmd, null );}
+	public  static void test( String  cmd, String expected ) throws UnitTestException {
+		test( cmd, expected, null );
+	}
+	private static void test( String  cmd, String expected, String unexpected ) throws UnitTestException {
 		// decapitalise the first letter in command...
 		char capital = cmd.charAt( 0 );
 		if (Character.isUpperCase( capital ))
@@ -55,6 +61,8 @@ public class UnitTest {
 		// expected == null => don't check reply, expected == '-' => silent!
 		if (expected == null || !expected.equals( IGNORE_VALUE ))
 			Audit.log( TEST_PROMPT+ cmd +".");
+		
+		if (cmd.equals( "exit" )) throw new UnitTestException();
 		
 		String reply = Enguage.get().mediateDefaultDebug( new Strings( cmd ));
 
@@ -87,7 +95,7 @@ public class UnitTest {
 				);
 	}	}
 	
-	private static void runTestLine( String line ) {
+	private static void runTestLine( String line )  throws UnitTestException {
 		line = line.substring( 0, line.length() - 1 ); // remove "."
 		String[] values = line.split( IN_UR_SEP );
 		if (1 == values.length)
@@ -128,6 +136,7 @@ public class UnitTest {
 			}	}	}
 			return true;
 		} catch (FileNotFoundException ignore) {/*ignore*/}
+		catch ( UnitTestException     ignoreme) { Audit.log("\n'Exit' called: goodbye!");}
 		return false;
 	}
 
@@ -231,6 +240,8 @@ public class UnitTest {
 			if (cmds.get( cmds.size()-1 ).equals( "." ))
 				cmds.remove( cmds.size()-1 );
 
-			test( cmds.toString(), null );
+//			try {
+//				test( cmds.toString(), null );
+//			} (catch UnitTestException ignore) {/* ignore */}
 	}	}
 }

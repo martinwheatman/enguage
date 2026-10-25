@@ -13,7 +13,9 @@ import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Variable;
 
 public class Run {
-	private static Audit audit = new Audit( "Run" );
+	public  static final int              ID = 12728; // "run"
+	private static       Audit         audit = new Audit( "Run" );
+	private static       boolean logCommands = false;
 	
 	private String   command = "";
 	
@@ -91,8 +93,10 @@ public class Run {
 		// benign for non-Android...
 		if (Assets.context() != null && command.startsWith( "sbin/" ))
 			command = Assets.path() + command;
-				
-		audit.debug( "running: "+ command );
+		
+		if (logCommands)
+			Audit.log( "running: "+ command );
+		
 		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command );
 		
 		try {	Process p = pb.start();
@@ -122,4 +126,16 @@ public class Run {
 				.run();
 		audit.out( r );
 		return r;
+	}
+	public static Strings perform( Strings cmds ) {
+		audit.in( "perform", "cmds="+ cmds );
+		String cmd = cmds.remove( 0 );
+		
+		if (cmd.equals( "resume" ))
+			logCommands = true;
+		
+		else if (cmd.equals( "suspend" ))
+			logCommands = false;
+		
+		return audit.out( Felicity.okay());
 }	}

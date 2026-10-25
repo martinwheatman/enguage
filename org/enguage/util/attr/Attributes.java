@@ -221,12 +221,13 @@ public class Attributes extends ArrayList<Attribute> {
 			String orig = name;
 			// if we have QUOTED-X, retrieve X and leave answer QUOTED
 			// [ x="martin" ].derefChs( "QUOTED-X" ) => '"martin"'
-			boolean first    = name.contains( Pattern.FIRST_PREFIX ),
-					rest     = name.contains( Pattern.REST_PREFIX  ),
-					quoted   = name.contains( Pattern.QUOTED_PREFIX ),
-					plural   = name.contains( Pattern.PLURAL_PREFIX ),
-					external = name.contains( Pattern.EXTERN_PREFIX ),
-					grouped  = name.contains( Pattern.GROUPED_PREFIX );
+			boolean first    = name.contains( Pattern.FIRST_PREFIX );
+			boolean rest     = name.contains( Pattern.REST_PREFIX  );
+			boolean quoted   = name.contains( Pattern.QUOTED_PREFIX );
+			boolean dquoted  = name.contains( Pattern.DQUOTED_PREFIX );
+			boolean plural   = name.contains( Pattern.PLURAL_PREFIX );
+			boolean external = name.contains( Pattern.EXTERN_PREFIX );
+			boolean grouped  = name.contains( Pattern.GROUPED_PREFIX );
 			
 			// remove all prefixes...
 			name = name.substring( name.lastIndexOf( "-" )+1 );
@@ -260,7 +261,11 @@ public class Attributes extends ArrayList<Attribute> {
 				if (grouped && !Strings.isUnderscored( value )) 
 					value = Strings.toUnderscored( value );
 				if (plural)   value = Plural.plural( value );
-				if (quoted)   value = Attribute.DEF_QUOTE_CH+ value +Attribute.DEF_QUOTE_CH;
+				if (dquoted)  
+					value = Attribute.ALT_QUOTE_CH+ value +Attribute.ALT_QUOTE_CH;
+				else {
+					if (quoted)   value = Attribute.DEF_QUOTE_CH+ value +Attribute.DEF_QUOTE_CH;
+				}
 				//audit.debug( "Attributes.deref( "+ name +"='"+ value +"' )" );
 				//I'd like to have:
 				//   I'm meeting whom="James" where="home"

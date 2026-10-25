@@ -12,50 +12,101 @@
 ##		sudo systemctl --now enable mariadb
 ## N.B. These require an edit to the sudoers file.
 
-On "is the database up":
+On "is the database service running":
 	run "ss -lntp | grep 3306";
 	if not, reply "no, it is not";
 	reply "yes, it is".
 
-On "show databases":
-	is the database up;
+On "run db command PHRASE-CMD":
+	is the database service running;
 	if not, reply "sorry, the database is not running";
-	run "mariadb -e 'SHOW DATABASES;'".
+	run "mariadb -N -e 'CMD;'";
+	if not, reply "sorry, CMD failed".
+
+On "run db command PHRASE-CMD using TEST":
+	is the database service running;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -N -e 'use TEST ; CMD;'";
+	if not, reply "sorry, CMD failed".
+
+On "show databases",
+	run db command SHOW DATABASES.
+	
+############## Database Create and Drop ###############	
+On "create a database called NAME":
+	run db command create database NAME;
+	if not, reply "sorry, i'm unable to create a NAME database";
+	reply "ok".
+	
+On "drop the database called NAME":
+	run db command drop database NAME;
+	if not, say so;
+	reply "ok".
+	
+############## Create and Drop Tables ###############	
+On "create a table called NAME":
+	is the database service running;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -N -e 'use test; create table NAME (quantity varchar(255), unit varchar(255), item varchar(255));'";
+	if not, say so;
+	reply "ok".
+	
+On "drop table NAME":
+	run db command drop table NAME;
+	if not, reply "sorry, i'm unable to drop a NAME database";
+	reply "ok".
+
+############## Database Updates ###############	
+
+On "add QUANTITY UNIT of PHRASE-ITEM" :
+	run db command insert into needs values (DQUOTED-QUANTITY,DQUOTED-UNIT,DQUOTED-ITEM) using test;
+	if not, say so;
+	reply "ok".
+	
+On "add PHRASE-ITEM" :
+	is the database service running;
+	if not, reply "sorry, the database is not running";
+	run "mariadb -N -e 'use test; insert into needs values (NULL,NULL,\"ITEM\");'";
+	if not, say so;
+	reply "ok".
 	
 On "what needs are there":
-	is the database up;
+	is the database service running;
 	if not, reply "sorry, the database is not running";
 	run "mariadb -N -e 'use DATABASE; select * from needs;' | tr '\\t' ','".
 	
 On "update FROM to TO":
-	is the database up;
+	is the database service running;
 	if not, reply "sorry, the database is not running";
 	run "mariadb -N -e 'use DATABASE; update needs set item=\"TO\" where item=\"FROM\";'";
 	if not, reply "sorry, i'm unable to update FROM to TO: ...";
 	reply "ok".
 	
+# ====================== Unit Tests =========================
 
-
+#] audit off : ok.
 #] set database to test: ok , database is set to test.
-	
-#] is the database up :
+
+#] is the database service running :
 #]		no, it is not
 #]		| yes, it is.
 
+#] drop the database called test: ok | sorry, drop database test failed.
+#] create a database called test : ok.
 #] show databases : 
 #]		sorry, the database is not running
-#]		| Database , information underscore schema , and test.
+#]		| information underscore schema , and test.
+	
 
-#] what needs are there: 
-#]		sorry, the database is not running
-#]		| a, cup, coffee , and some, NULL, biscuits.
+#] create a table called needs : ok.
+
+#] add a cup of coffee: ok.
+#] add biscuits       : ok.
+#] what needs are there: a , cup , coffee , and NULL , NULL , biscuits.
 
 #] update coffee to tea: ok.
-
-#] what needs are there: 
-#]		sorry, the database is not running
-#]		| a, cup, tea , and some, NULL, biscuits.
+#] what needs are there: a , cup ,    tea , and NULL , NULL , biscuits.
 
 #] update tea to coffee: ok.
-
+#] what needs are there: a , cup , coffee , and NULL , NULL , biscuits.
 

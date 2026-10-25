@@ -57,6 +57,7 @@ public class Perform {
 			 */
 			String  type = a.remove( 0 );
 			switch (Strings.hash( type )) {
+				case Run        .ID: return         Run.perform(                     a  );
 				case Item       .ID: return        Item.perform( Attribute.expand23( a ));
 				case Link       .ID: return        Link.perform(                     a  );
 				case Http       .ID: return        Http.perform(                     a  );

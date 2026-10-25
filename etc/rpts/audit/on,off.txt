@@ -7,4 +7,7 @@ On "detail  off", perform "audit detailed off".
 On "debug    on", perform "audit debug     on".
 On "debug   off", perform "audit debug    off".
 
+On "audit   off", perform "run suspend logging".
+On "audit    on", perform "run resume  logging".
+
 On "overlay debug ON", perform "overlay debug ON".
