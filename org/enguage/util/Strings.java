@@ -6,26 +6,11 @@ import java.util.ListIterator;
 import java.util.Locale;
 import java.util.SortedSet;
 
-import org.enguage.signs.sign.Sign;
-import org.enguage.signs.sign.symbol.Utterance;
-import org.enguage.signs.sign.symbol.config.Colloquial;
 import org.enguage.signs.sign.symbol.config.Englishisms;
-import org.enguage.signs.sign.symbol.config.Plural;
-import org.enguage.signs.sign.symbol.where.Where;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.objectspace.Numeric;
-import org.enguage.util.objectspace.Temporal;
 import org.enguage.util.objectspace.Variable;
-import org.enguage.util.objectspace.expr.Function;
-import org.enguage.util.objectspace.list.Item;
-import org.enguage.util.objectspace.list.Items;
-import org.enguage.util.objectspace.list.Transitive;
-import org.enguage.util.objectspace.sofa.Entity;
-import org.enguage.util.objectspace.sofa.Link;
-import org.enguage.util.objectspace.sofa.Overlay;
-import org.enguage.util.objectspace.sofa.Value;
 
 public class Strings extends ArrayList<String> implements Comparable<Strings> {
 	
@@ -685,8 +670,8 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		}
 		return values;
 	}
-	/*
-	 * normalise with a parameter uses that param as a user defined separator, rather than whitespace
+	/* Normalise with a parameter uses that param as a user defined separator, 
+	 * rather than whitespace
 	 * normalise([ "one", "two", "+", "three four" ], "+") => [ "one two", "three four" ]
 	 */
 	public Strings normalise( String sep ) { return normalise( sep, " " ); }
@@ -698,15 +683,8 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 				a.add( s2 );
 		return a;
 	}
-	// TODO: expand input, and apply each thought...
-	// I need to go to the gym and the jewellers =>
-	// (I need to go to the gym and I need to go to the jewellers =>)
-	// I need to go to the gym. I need to go to the jewellers.
-	/* [ [ "to", "go", "to", "the", "gym" ], [ "the", "jewellers" ] ] 
-	 * => [ [ "to", "go", "to", "the", "gym" ], [ "to", "go", "to", "the", "jewellers" ] ]
-	 */
-	// [ "THIS", "is", "Martin" ] => [ "THIS", "is", "martin" ]
 	public Strings decap() {
+		// [ "THIS", "is", "Martin" ] => [ "THIS", "is", "martin" ]
 		int i = -1;
 		//remove all capitalisation... we can re-capitalise on output.
 		while (size() > ++i) {

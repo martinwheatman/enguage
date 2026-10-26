@@ -44,7 +44,7 @@ public class Concept {
 	private static final String      DOT = ".";
 	private static final String      TXT = "txt";
 	private static final String      RPT = "rpt";
-	private static final String    ENTRY = "entry";
+	private static final String    ENTRY = TXT;
 	private static final String      DEL = "del";
 	
 	public  static final String  TEXT_EXT = DOT + TXT;
@@ -156,9 +156,10 @@ public class Concept {
 		return true;
 	}
 	
-	public static final char USECASE_CONNECTOR = ',';
-	public static final char HOTSPOT_PATTERN   = '#';
-	public static final char BOILERPLATE_SPACE = '_';
+	public  static final char USECASE_CONNECTOR = ',';
+	private static final char HOTSPOT_PATTERN   = '#';
+	private static final char BOILERPLATE_SPACE = '_';
+	private static final String VARIABLE_ENDING = "~";
 	
 	private static boolean matchSign( Strings utt, String sign ) {
 		Strings allBplate = new Strings( sign, HOTSPOT_PATTERN ); // ["to_the_phrase", "reply", ""]
@@ -169,8 +170,21 @@ public class Concept {
 	}	}
 	private static boolean matchConceptNames( Strings utterance, String cfname ) {
 		// matching: "to my name is martin reply hello martin" with "to-reply-"
-		for (String sign : new Strings( cfname, USECASE_CONNECTOR )) // e.g. c="to_the_phrase-reply-"
-			if (matchSign(utterance, sign))
+		Strings usecases = new Strings( cfname, USECASE_CONNECTOR );
+// Doesn't work for rpts/ - similarity crashes! *** Should be etc/rpts/need,needs.txt *** ?
+// ERROR: Similarity: NOT loaded (existing=need, syn=want, etc/concepts/need.txt)!
+		if (usecases.size() == 1) {
+			String uc = usecases.get(0); // uc = "database~"
+			if (uc.endsWith( VARIABLE_ENDING )) {
+				// need/needs ===> need~
+				String check = uc.substring( 0, uc.length()-1); // check = "database"
+				for (String s: utterance)
+					if (s.startsWith(check))
+						return true;
+		}	}
+			
+		for (String usec : usecases) // e.g. c="to_the_phrase-reply-"
+			if (matchSign(utterance, usec))
 				return true;
 		return false;
 	}

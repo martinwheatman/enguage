@@ -84,9 +84,9 @@ On "update FROM to TO":
 	
 # ====================== Unit Tests =========================
 
-#] audit off : ok.
 #] set database to test: ok , database is set to test.
 
+#] audit off : ok.
 #] is the database service running :
 #]		no, it is not
 #]		| yes, it is.
