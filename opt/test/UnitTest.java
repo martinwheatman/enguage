@@ -47,11 +47,11 @@ public class UnitTest {
 		static final long serialVersionUID = 1L;
 	}
 	
-	public  static void test( String  cmd ) throws UnitTestException {test( cmd, null );}
-	public  static void test( String  cmd, String expected ) throws UnitTestException {
-		test( cmd, expected, null );
+	public  static void utest( String  cmd ) throws UnitTestException {utest( cmd, null );}
+	public  static void utest( String  cmd, String expected ) throws UnitTestException {
+		utest( cmd, expected, null );
 	}
-	private static void test( String  cmd, String expected, String unexpected ) throws UnitTestException {
+	private static void utest( String  cmd, String expected, String unexpected ) throws UnitTestException {
 		// decapitalise the first letter in command...
 		char capital = cmd.charAt( 0 );
 		if (Character.isUpperCase( capital ))
@@ -99,14 +99,14 @@ public class UnitTest {
 		line = line.substring( 0, line.length() - 1 ); // remove "."
 		String[] values = line.split( IN_UR_SEP );
 		if (1 == values.length)
-			test( values[ 0 ].trim());
+			utest( values[ 0 ].trim());
 		else {	
 			String[] replies = values[ 1 ].split( IN_REPLY_SEP );
 			if (replies.length == 1)
-				test( values[0].trim(), replies[ 0 ].trim());
+				utest( values[0].trim(), replies[ 0 ].trim());
 			
 			else if (replies.length == 2)
-				test( values[0].trim(), replies[ 0 ].trim(), replies[ 1 ].trim());
+				utest( values[0].trim(), replies[ 0 ].trim(), replies[ 1 ].trim());
 			
 			else  if (replies.length == 0)
 				audit.FATAL( "Too few replies provided" );
@@ -203,7 +203,7 @@ public class UnitTest {
 		doTheseUnitTests( unitTests );
 	}
 		
-	public static void main( String[] args ) {
+	public static void main( String[] args ) throws UnitTestException {
 		
 		Strings    cmds = new Strings( args );
 		String     fsys = Enguage.doArgsGetDir( cmds, UT_LOCATION );
@@ -240,8 +240,6 @@ public class UnitTest {
 			if (cmds.get( cmds.size()-1 ).equals( "." ))
 				cmds.remove( cmds.size()-1 );
 
-//			try {
-//				test( cmds.toString(), null );
-//			} (catch UnitTestException ignore) {/* ignore */}
+			utest( cmds.toString() );
 	}	}
 }
