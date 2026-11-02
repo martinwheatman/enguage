@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd ~/Enguage
+
+if [ ! -f ~/Enguage/org/enguage/Enguage.class ]; then
+	javac org/enguage/Enguage.java >/dev/null 2>&1
+fi
+
+# this uses a default of the selftest data
+java org.enguage.Enguage -d selftest $*
