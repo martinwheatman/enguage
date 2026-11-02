@@ -14,5 +14,5 @@ On "SAID-SOCAUSE so SAID-SOWHAT", SOWHAT because SOCAUSE.
 #]	am i baking a cake:    yes, you're baking a cake.
 #]	why do i need 3 eggs:  because you're baking a cake.
 
-#]	ok.
+#]	ok: ok.
 

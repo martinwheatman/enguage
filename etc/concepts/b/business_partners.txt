@@ -1,0 +1,38 @@
+On "how many business partners are there":
+	run "curl -sG "
+		+"	'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' "
+		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
+		+"	-H 'Accept: application/json' "
+		+"	--data-urlencode '$top=5' "
+		+"	--compressed "
+		+"| jq "
+		+"| grep BusinessPartnerFullName "
+		+"| wc -l";
+	if not, reply "sorry, curl has failed: ...";
+	reply "..., there are ... business partners".
+
+On "list the business partners":
+	run "curl -sG "
+		+"	'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' "
+		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
+		+"	-H 'Accept: application/json' "
+		+"	--data-urlencode '$top=5' "
+		+"	--compressed "
+		+"| jq -r '.d.results[].BusinessPartnerFullName'";
+	if not, reply "sorry, curl has failed: ...";
+	reply "the business partners  are ...".
+	
+
+## ############################################################################
+## Unit Tests
+## ############################################################################
+
+#] how many business partners are there: 5 , there are 5 business partners.
+
+#] list the business partners:
+#]		the business partners are
+#]			Cust15 Cust15 ,
+#]			Nue tech inc ,
+#]			Expo technologies Plc ,
+#]			Bechtle AG Kriek street , and
+#]			Inlandskunde DE 80.
