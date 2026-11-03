@@ -695,6 +695,14 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		return this;
 	}
 
+	public static final String toMixedCase( Strings strs ) {
+		StringBuilder sb = new StringBuilder();
+		for (String s : strs) {
+			sb.append( Character.toUpperCase(s.charAt(0)));
+			sb.append( s.substring(1));
+		}
+		return sb.toString();
+	}
 	public Strings capitalise() {
 		int n=0;
 		for(String s : this)

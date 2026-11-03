@@ -2,7 +2,7 @@ package org.enguage.util.objectspace.list;
 
 import java.util.ListIterator;
 
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.signs.sign.symbol.number.Number;

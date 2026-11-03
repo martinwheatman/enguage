@@ -7,14 +7,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
-import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attributes;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.audit.Test;
 import org.enguage.util.objectspace.sofa.Overlay;
 import org.enguage.util.objectspace.sofa.Value;
 
@@ -266,148 +264,4 @@ public class Variable {
 		
 		return audit.out( rc );
 	}
-
-	// ========================================================================
-	// Replacing variable components within a String which we can convert to 
-	// Strings, as this will introduce spacing between tokens
-
-	private enum Case {UNKNOWN, UPPER, LOWER, MIXED} 
-	private enum Pluralise {UNK, AS_IS, FORCE_PLURAL, FORCE_SINGULAR} 
-	
-	private static final String UPPR="UC";
-	private static final String LOWR="LC";
-	private static final String MIXD="MC";
-	
-	private static final String toMixedCase( String string ) {
-		// "catalogue service" -> CatalogueService
-		StringBuilder sb = new StringBuilder();
-		Strings strs = new Strings( string );
-		for (String s : strs) {
-			sb.append( Character.toUpperCase(s.charAt(0)));
-			sb.append( s.substring(1));
-		}
-		return sb.toString();
-	}
-	private static Case caseType( String strArr ) {
-		Case rc = Case.UNKNOWN;
-		if (strArr.equals( MIXD )) rc = Case.MIXED;
-		if (strArr.equals( UPPR )) rc = Case.UPPER;
-		if (strArr.equals( LOWR )) rc = Case.LOWER;
-		return rc;
-	}
-	private static Pluralise pluralise( String variable ) {
-		Pluralise pluralise = Pluralise.UNK;
-
-		if (variable.equals( "PL" )) {
-			audit.debug( "found PL" );
-			pluralise = Pluralise.FORCE_PLURAL;
-			
-		} else if (variable.equals( "SI" )) {
-			pluralise = Pluralise.FORCE_SINGULAR;
-			
-		} else if (variable.equals( "AI" )) {
-			pluralise = Pluralise.AS_IS;
-		}
-		return pluralise;
-	}
-	private static String gettAndTranslVar( String variable, Pluralise pluralise, Case c ) {
-		
-		//audit.in( "gettAndTranslVar", "variable="+variable );
-		
-		String val = new Variable( variable ).get();
-		if (val.equals("")) // then suspect it is simply uppercase!
-			val = variable;
-		
-		if (pluralise == Pluralise.FORCE_PLURAL)
-			val = Plural.plural( val );	
-		else if (pluralise == Pluralise.FORCE_SINGULAR)
-			val = Plural.singular( val );
-		
-		if (c == Case.MIXED)
-			val = toMixedCase( val );
-		else if (c == Case.UPPER )
-			val = val.toUpperCase();
-		else if (c == Case.LOWER )
-			val = val.toLowerCase();
-		
-		return val; //audit.out( val );
-	}
-	
-	// ------------------------------------------------------------------------
-	// Called from RunHook.java ...
-	private static final String replaceVarCluster( String str, String s ) {
-		// "MC-CATALOG-SERVICE" => "CatalogService"
-		
-		String[] strArr = s.split( "-" );
-		if (strArr.length > 0) {
-			
-			Pluralise pluralise = Pluralise.AS_IS;
-			Case c = Case.UNKNOWN;
-			String variable;
-			StringBuilder sb = new StringBuilder();
-			
-			for (int i=0; i<strArr.length; i++) {
-				
-				variable = strArr[ i ];
-				
-				Case tmp = caseType( variable );
-				Pluralise ptmp = pluralise( variable );
-				
-				if (tmp != Case.UNKNOWN) // skip: ["MC", ...
-					c = tmp;
-					
-				else if (ptmp != Pluralise.UNK)
-					pluralise = ptmp; 
-					
-				else if (!variable.equals( "" ))
-					sb.append( gettAndTranslVar( variable, pluralise, c ) );
-					
-				// else leave as is
-			}	
-			str = str.replace( s, sb.toString() );
-		}
-		return str;
-	}
-	
-	private static Strings swaps = new Strings();
-	public  static String replaceVariables( String orig ) {
-		Strings words = new Strings( orig );
-		for (String word : words) {
-			if (Strings.isQuoted( word ))
-				replaceVariables( Strings.stripQuotes( word ));
-			if (Strings.isUCwHyphUs( word ))
-				swaps.lengthwiseInsert( word );
-		}
-		for( String w : swaps) {
-			orig = replaceVarCluster( orig, w ); // "MC-PL-CATALOG-SI-SERVICE"
-		}
-		return orig;
-	}
-	public  static void xmain( String[] args ) {
-		
-		Audit.on();
-		Variable.set( "PROTOCOL", "http" );
-		Variable.set( "ITEMS",    "book" );
-		Variable.set( "SERVICE",  "catalog" );
-		Variable.set( "SERVER",   "localhost" );
-		Variable.set( "PORT",     "8080" );
-		Variable.set( "VALUE",    "100" );
-		Variable.set( "FIELD",    "stock" );
-		Variable.set( "OP",       "stock" );
-		Variable.set( "SERVICE_LIT", "service" );
-		
-		String wanted  = "curl -s 'http://localhost:8080/odata/v4/CatalogService/Books?$filter=stock%20gt%20100'";
-		// | jq -r '.value[].title'";
-		String pattern = "curl -s 'PROTOCOL://SERVER:PORT/odata/v4/MC-SERVICE-SERVICE_LIT/MC-PL-ITEMS?$filter=FIELD%20gt%20VALUE'";
-		
-		Audit.log( "replaceVariables( \""+ pattern +"\" )"  );
-		String got=replaceVariables( pattern );
-		
-		if (wanted.equals(got))
-			Test.pass();
-		else {
-			Audit.log("wanted="+ wanted );
-			Audit.log("   got="+ got );
-		}
-		Test.passed();
-}	}
+}

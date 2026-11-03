@@ -17,7 +17,7 @@ import org.enguage.signs.repertoires.Repertoires;
 import org.enguage.signs.semiosis.Spoken;
 import org.enguage.signs.semiosis.Written;
 import org.enguage.signs.sign.Sign;
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
 import org.enguage.util.Strings;

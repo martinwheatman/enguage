@@ -1,4 +1,4 @@
-package org.enguage.signs.sign.interpretant.intentions.hooks;
+package org.enguage.signs.sign.interpretant.hooks;
 
 import org.enguage.Assets;
 import org.enguage.signs.repertoires.Repertoires;

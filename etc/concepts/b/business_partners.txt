@@ -1,3 +1,7 @@
+## Output switches:
+## PL- = plural,    SI- = Singular,  AI- = As-is
+## UC- = UPPERCASE, LS- = lowercase, MC- = Mixed Case
+
 On "how many business partners are there":
 	run "curl -sG "
 		+"	'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' "

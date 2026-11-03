@@ -1,9 +1,9 @@
 ## N.B. This file is at https://bitbucket.org/martinwheatman/enguage/src/develop
-## in etc/concepts/s/sap.entry
+## in etc/concepts/s/sap.txt
 
 ## Output switches:
-## PL- = plural,    SI- = Singular,  AI- = As-is
-## UC- = UPPERCASE, LS- = lowercase, MC- = Mixed Case
+## PL- = plural,    SL- = Singular
+## UC- = UPPERCASE, LC- = lowercase, MC- = Mixed Case
 
 On "is sap running":
 	run "curl -s http://SERVER:PORT/odata/v4/CatalogService/";
@@ -21,7 +21,7 @@ On "show ENTITY ATTR with stock above NUMERIC-QUANT":
 	is sap running;
 	if not, reply "sorry, sap is not running";
 	run "curl -s 'http://SERVER:PORT/odata/v4/CatalogService/MC-PL-ENTITY?$filter=stock%20gt%20QUANT' "
-		+ "| jq -r '.value[].SI-ATTR'";
+		+ "| jq -r '.value[].SL-ATTR'";
 	if not, reply "the error is: ...";
 	reply "the PL-ENTITY in stock PL-are ...".
 	

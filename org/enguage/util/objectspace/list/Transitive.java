@@ -1,6 +1,6 @@
 package org.enguage.util.objectspace.list;
 
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;

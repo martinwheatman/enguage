@@ -5,6 +5,7 @@ import java.util.ListIterator;
 import org.enguage.Config;
 import org.enguage.signs.sign.referent.Attribution;
 import org.enguage.signs.sign.referent.Felicity;
+import org.enguage.signs.sign.referent.Format;
 import org.enguage.signs.sign.symbol.Utterance;
 import org.enguage.signs.sign.symbol.config.Plural;
 import org.enguage.util.Strings;
@@ -22,7 +23,6 @@ public class Reply {
 		this( Felicity.typeFromStrings( a ));
 		answer( a.toString() );
 	}
-	
 	
 	/** a Reply is a 'formatted' 'answer', with possibly a 'say' prefix
 	 * [ prefix = "according to Douglas Adams"
@@ -85,18 +85,14 @@ public class Reply {
 	/* ------------------------------------------------------------------------
 	 * Format - the shape of the reply "x y Z" intention, e.g. x y 24
 	 */
-	private Strings format = new Strings();
-
-	public  Reply   format( Strings f ) {
-		if (null==f)
-			format = new Strings(); // Empty format!!
-		else
-			format = Context.deref( f );
+	private Format format = new Format();
+	public  Reply  format( Strings f ) {
+		format.format( Context.deref( f ));
 		return this;
 	}
-	private String formatToString() {return format.isEmpty()?"":"FORMAT: "+ format +"; ";}
+
 	// ------------------------------------------------------
-	public String toString() { return sayToString() + formatToString() + answerToString();}
+	public String toString() { return sayToString() + format + answerToString();}
 	
 	private static  boolean verbatim = false; // set to true in handleDNU()
 	private static  boolean isVerbatim() {return verbatim;}
@@ -173,7 +169,7 @@ public class Reply {
 	
 	public Strings toReferent( Strings said ) {
 
-		Strings reply = format; // don't alter format ;-)
+		Strings reply = format.format(); // don't alter format ;-)
 		
 		audit.in( "toRef", "[(Reply)"+ this +"]");
 		

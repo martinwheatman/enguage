@@ -1,12 +1,12 @@
 package org.enguage.signs.sign.interpretant;
 
 import org.enguage.Config;
+import org.enguage.signs.sign.interpretant.hooks.HookType;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Run;
 import org.enguage.signs.sign.interpretant.intentions.Builtins;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.interpretant.intentions.Thought;
-import org.enguage.signs.sign.interpretant.intentions.hooks.HookType;
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
-import org.enguage.signs.sign.interpretant.intentions.hooks.Run;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;

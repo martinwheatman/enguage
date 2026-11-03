@@ -1,7 +1,7 @@
 package org.enguage.util.objectspace;
 
 import org.enguage.Assets;
-import org.enguage.signs.sign.interpretant.intentions.hooks.Perform;
+import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.when.Day;
 import org.enguage.signs.sign.symbol.when.When;

@@ -1,4 +1,4 @@
-package org.enguage.signs.sign.interpretant.intentions.hooks;
+package org.enguage.signs.sign.interpretant.hooks;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,9 +8,9 @@ import org.enguage.Assets;
 import org.enguage.Config;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
+import org.enguage.signs.sign.referent.Format;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
-import org.enguage.util.objectspace.Variable;
 
 public class Run {
 	public  static final int              ID = 12728; // "run"
@@ -39,20 +39,17 @@ public class Run {
 	
 	private Reply toReply( int rc, Strings results ) {
 		audit.in( "toReply", "rc="+ rc +", result=["+ results +"]");
-		Reply r = new Reply();
 		
-		// We have no control over what text the command sends back.
-		for (String result : results.annunciateUnderscores())
-			r.answersAdd( result );
-		
-	 	/* A zero result is success, non-zero is a failure.
+		/* A reply from a shell command has a felicity(rc) and an answer(output);
+		 * We have no 'control' over what text is sent back (output or err)????;
+	 	 * A zero result is success, non-zero is a failure.
 	 	 * No other responses (e.g. errno)?
 	 	 */
-	 	r.type( rc == 0 ? Felicity.Type.OK : Felicity.Type.SOZ );
-	 	r.format( null ); // force reply to use answer verbatim
-		
-		audit.out( r );
-	 	return r;
+		Reply r = new Reply( rc == 0 ? Felicity.Type.OK : Felicity.Type.SOZ );
+		for (String result : results.annunciateUnderscores())
+			r.answersAdd( result );
+	 	
+		return (Reply)audit.out( r );
 	}
 	private Reply runProcess( Process p ) {
 		Reply r = new Reply();
@@ -112,7 +109,7 @@ public class Run {
 	
 	private Run injectRunParameter( String runningAns ) {
 		
-		command = Variable.replaceVariables( command );
+		command = Format.replaceVariables( command );
 		
 		command = command.replace( Strings.ELLIPSIS, runningAns );
 		command = command.replace( Config.placeholder().toString(), runningAns );
