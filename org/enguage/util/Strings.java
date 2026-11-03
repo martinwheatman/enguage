@@ -695,13 +695,14 @@ public class Strings extends ArrayList<String> implements Comparable<Strings> {
 		return this;
 	}
 
-	public static final String toMixedCase( Strings strs ) {
-		StringBuilder sb = new StringBuilder();
-		for (String s : strs) {
-			sb.append( Character.toUpperCase(s.charAt(0)));
-			sb.append( s.substring(1));
+	public static final String toMixedCase( Strings strs, int format ) { // eek! Strings -> String method
+		Strings strg = new Strings();
+		ListIterator<String> si = strs.listIterator();
+		while ( si.hasNext() ) {
+			String s = si.next();
+			strg.add( Character.toUpperCase(s.charAt(0)) + s.substring(1));
 		}
-		return sb.toString();
+		return strg.toString( format );
 	}
 	public Strings capitalise() {
 		int n=0;

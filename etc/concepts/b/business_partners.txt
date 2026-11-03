@@ -4,7 +4,7 @@
 
 On "how many business partners are there":
 	run "curl -sG "
-		+"	'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' "
+		+"	'https://SERVER/SERVICE/API_BUSINESS_PARTNER/A_BusinessPartner' "
 		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
 		+"	-H 'Accept: application/json' "
 		+"	--data-urlencode '$top=5' "
@@ -17,20 +17,36 @@ On "how many business partners are there":
 
 On "list the business partners":
 	run "curl -sG "
-		+"	'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' "
+		+"	'https://SERVER/SERVICE/API_BUSINESS_PARTNER/A_BusinessPartner' "
 		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
 		+"	-H 'Accept: application/json' "
 		+"	--data-urlencode '$top=5' "
 		+"	--compressed "
 		+"| jq -r '.d.results[].BusinessPartnerFullName'";
 	if not, reply "sorry, curl has failed: ...";
-	reply "the business partners  are ...".
+	reply "the business partners are ...".
+	
+On "obtain metadata":
+	run "curl -sG "
+		+"'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/$metadata' "
+		+"-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
+		+"-H 'Accept: application/json'   "
+		+"--data-urlencode '$top=5' --compressed "
+		+"| jq -r '.error.message.value'";
+	reply "...".
 	
 
 ## ############################################################################
 ## Unit Tests
 ## ############################################################################
 
+#] set server to sandbox.api.sap.com: 
+#]		ok , server is set to sandbox.api.sap.com.
+
+#] set service to 's4hanacloud/sap/opu/odata/sap': 
+#]		ok , service is set to 's4hanacloud/sap/opu/odata/sap'.
+
+## audit on : ok.
 #] how many business partners are there: 5 , there are 5 business partners.
 
 #] list the business partners:
@@ -40,3 +56,6 @@ On "list the business partners":
 #]			Expo technologies Plc ,
 #]			Bechtle AG Kriek street , and
 #]			Inlandskunde DE 80.
+
+#] obtain metadata: System query options '$expand,$filter,$format,$orderby,$skip,$top,$skiptoken,$inlinecount,$select' are not allowed in the requested URI.
+

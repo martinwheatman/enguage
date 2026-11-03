@@ -17,10 +17,6 @@ public class Run {
 	private static       Audit         audit = new Audit( "Run" );
 	private static       boolean logCommands = false;
 	
-	private String   command = "";
-	
-	private Run( String c ) {command=c;}
-	
 	private static String classpath = "";
 	public  static String classpath() { return classpath; }
 	public  static void   classpath(String cp) { classpath = cp; }
@@ -36,7 +32,16 @@ public class Run {
 	private static String sep = ";";
 	public  static void   sep( String s ) { sep = s; }
 	public  static String sep() { return sep; }
+
+	// ========================================================================
 	
+	private String command = "";
+	private String command() {return command;}
+	private Run    command( String c) {command = c; return this;}
+	
+	private Run( String c ) {command(c);}
+	
+
 	private Reply toReply( int rc, Strings results ) {
 		audit.in( "toReply", "rc="+ rc +", result=["+ results +"]");
 		
@@ -78,7 +83,7 @@ public class Run {
 			
 		} catch (Exception e) { // covers  multitude of sins!
 			Strings errString = new Strings();
-			errString.add( "Command failed: "+ command );
+			errString.add( "Command failed: "+ command() );
 			r = toReply( 1, errString );
 		}
 		return r;
@@ -88,20 +93,20 @@ public class Run {
 		Reply r;
 		
 		// benign for non-Android...
-		if (Assets.context() != null && command.startsWith( "sbin/" ))
-			command = Assets.path() + command;
+		if (Assets.context() != null && command().startsWith( "sbin/" ))
+			command( Assets.path() + command() );
 		
 		if (logCommands)
-			Audit.log( "running: "+ command );
+			Audit.log( "running: "+ command() );
 		
-		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command );
+		ProcessBuilder pb = new ProcessBuilder( shell, "-c", command() );
 		
 		try {	Process p = pb.start();
-				r = runProcess( p );
-			
+			r = runProcess( p );
+		
 		} catch (IOException iox) {
 			Strings errString = new Strings();
-			errString.add( "I can't run: "+ command );
+			errString.add( "I can't run: "+ command() );
 			r = toReply( 1, errString );
 		}
 		return r;
@@ -109,10 +114,10 @@ public class Run {
 	
 	private Run injectRunParameter( String runningAns ) {
 		
-		command = Format.replaceVariables( command );
+		command( Format.replaceVariablesString( command() ));
 		
-		command = command.replace( Strings.ELLIPSIS, runningAns );
-		command = command.replace( Config.placeholder().toString(), runningAns );
+		command( command().replace( Strings.ELLIPSIS, runningAns ));
+		command( command().replace( Config.placeholder().toString(), runningAns ));
 		
 		return this;
 	}

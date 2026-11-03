@@ -47,6 +47,24 @@ public class Format {
 	
 	// ------------------------------------------------------------------------
 
+	public enum Connector {UNK, US, HY}
+	
+	private static final String US="US"; // '_' Underscore
+	private static final String HY="HY"; // '-' Hyphen
+	
+	private static Connector connector( String variable ) {
+		Connector c = Connector.UNK;
+		if (variable.equals( US )) {
+			audit.debug( "found US" );
+			c = Connector.US;
+		} else if (variable.equals( HY )) {
+			audit.debug( "found HY" );
+			c = Connector.HY;
+		}
+		return c;
+	}
+	
+
 	// ========================================================================
 	// Format represents the double-quoted content of Run and Reply strings,
 	// and how this looks: reply "ok, i need ..."; run "curl -G 'SERVER...
@@ -55,11 +73,14 @@ public class Format {
 	// Replacing variable components within a String which we can convert to 
 	// Strings, as this will introduce spacing between tokens
 
-	private static final String toMixedCase( String string ) {
+	private static final String toMixedCase( String string, Connector cn ) {
 		// "catalogue service" -> CatalogueService
-		return Strings.toMixedCase( new Strings( string ));
+		return Strings.toMixedCase( 
+					new Strings( string ),
+					cn==Connector.US?Strings.UNDERSC:Strings.CONCAT
+			   );
 	}
-	private static String gettAndTranslVar( String variable, Pluralise pluralise, Case c ) {
+	private static String gettAndTranslVar( String variable, Pluralise p, Case cs, Connector cn ) {
 		
 		audit.in( "gettAndTranslVar", "variable="+variable );
 		
@@ -67,16 +88,16 @@ public class Format {
 		if (val.equals("")) // then suspect it is simply uppercase!
 			val = variable;
 		
-		if (pluralise == Pluralise.FORCE_PLURAL)
+		if (p == Pluralise.FORCE_PLURAL)
 			val = Plural.plural( val );	
-		else if (pluralise == Pluralise.FORCE_SINGULAR)
+		else if (p == Pluralise.FORCE_SINGULAR)
 			val = Plural.singular( val );
 		
-		if (c == Case.MIXED)
-			val = toMixedCase( val );
-		else if (c == Case.UPPER )
+		if (cs == Case.MIXED)
+			val = toMixedCase( val, cn );
+		else if (cs == Case.UPPER )
 			val = val.toUpperCase();
-		else if (c == Case.LOWER )
+		else if (cs == Case.LOWER )
 			val = val.toLowerCase();
 		
 		return audit.out( val ); // val; //
@@ -90,8 +111,9 @@ public class Format {
 		String[] strArr = s.split( "-" );
 		if (strArr.length > 0) {
 			
+			Case cs = Case.UNK;
+			Connector cn = Connector.UNK;
 			Pluralise pluralise = Pluralise.NONE;
-			Case c = Case.UNK;
 			String variable;
 			StringBuilder sb = new StringBuilder();
 			
@@ -99,17 +121,21 @@ public class Format {
 				
 				variable = strArr[ i ];
 				
-				Case tmp = caseType( variable );
+				Case ctmp = caseType( variable );
 				Pluralise ptmp = pluralise( variable );
+				Connector conn = connector( variable ); 
 				
-				if (tmp != Case.UNK) // skip: ["MC", ...
-					c = tmp;
+				if (ctmp != Case.UNK) // skip: ["MC", ...
+					cs = ctmp;
+					
+				else if (conn != Connector.UNK) // skip: ["MC", ...
+					cn = conn;
 					
 				else if (ptmp != Pluralise.NONE)
 					pluralise = ptmp; 
 					
 				else if (!variable.equals( "" ))
-					sb.append( gettAndTranslVar( variable, pluralise, c ) );
+					sb.append( gettAndTranslVar( variable, pluralise, cs, cn ) );
 					
 				// else leave as is
 			}	
@@ -119,11 +145,14 @@ public class Format {
 	}
 	
 	private static Strings swaps = new Strings();
-	public  static String replaceVariables( String orig ) {
+	public  static String replaceVariablesString( String orig ) {
+		// 'my NAME is "FIRST SECOND"' => 'my name is "martin wheatman"'
 		Strings words = new Strings( orig );
 		for (String word : words) {
+			
 			if (Strings.isQuoted( word ))
-				replaceVariables( Strings.stripQuotes( word ));
+				replaceVariablesString( Strings.stripQuotes( word ));
+			
 			if (Strings.isUCwHyphUs( word ))
 				swaps.lengthwiseInsert( word );
 		}
@@ -161,17 +190,18 @@ public class Format {
 		String pattern = "curl -s 'PROTOCOL://SERVER:PORT/odata/v4/MC-SERVICE-SERVICE_LIT/MC-PL-ITEMS?$filter=FIELD%20gt%20VALUE'";
 		
 		Audit.log( "replaceVariables( \""+ pattern +"\" )"  );
-		String got=replaceVariables( pattern );
+		String got=replaceVariablesString( pattern );
 		
-		if (wanted.equals(got))
+		if (wanted.equals(got)) {
+			Audit.log( "WE got:"+ got );
 			Test.pass();
-		else {
+		} else {
 			Audit.log("wanted="+ wanted );
 			Audit.log("   got="+ got );
 		}
 	}
 
-	public  static void main( String[] args ) {
+	public  static void xmain( String[] args ) {
 		Audit.on();
 		test();
 		Test.passed();

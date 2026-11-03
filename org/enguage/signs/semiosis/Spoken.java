@@ -7,6 +7,7 @@ import org.enguage.signs.repertoires.Repertoires;
 import org.enguage.signs.repertoires.concepts.Concept;
 import org.enguage.signs.sign.Sign;
 import org.enguage.signs.sign.interpretant.Intention;
+import org.enguage.signs.sign.interpretant.Intention.Modifier;
 import org.enguage.signs.sign.interpretant.hooks.HookType;
 import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;
@@ -131,7 +132,7 @@ public class Spoken {
 							voiced.pattern().names(), 
 							new Strings( i.value() )
 						);
-					i.values( intentions );
+					i.value( intentions.toString() );
 			}	}
 			
 			// splitting will change the pattern complexity
@@ -182,11 +183,7 @@ public class Spoken {
 		audit.out( output );
 		return output;
 	}
-	private static void doIntention(
-			int intent, Strings intents,
-			boolean isThen, boolean isElse,
-			boolean isYes,  boolean isNo)
-	{
+	private static void doIntention(int intent, Strings intents, Intention.Modifier type) {
 		if (voiced != null) {
 			voiced = rereadVoiceFromValue();
 			
@@ -204,15 +201,14 @@ public class Spoken {
 				
 			voiced.insert(
 					new Intention(
-							Intention.condType( intent, isThen, isElse, isYes, isNo ),
+							Intention.conditionalType( intent,  type ),
 							intentions
 			)		);
 			saveVoicedAsValue();
 	}	}
 	private static void doFinally(
 			Strings args,
-			boolean isThen, boolean isElse, 
-			boolean isYes,  boolean isNo)
+			Intention.Modifier type)
 	{
 		if (voiced != null) {
 			voiced = rereadVoiceFromValue();
@@ -227,7 +223,7 @@ public class Spoken {
 			
 			voiced.append( // all finals at the end :)
 					new Intention(
-							Intention.condType( base, isThen, isElse, isYes, isNo ),
+							Intention.conditionalType( base, type ),
 							Pattern.toPattern( new Strings( args.toString() ))
 					)
 			);
@@ -271,12 +267,19 @@ public class Spoken {
 		
 		Strings     rc = Felicity.okay();			
 		String     cmd = args.remove( 0 );
-		boolean isElse = isElse( cmd );
-		boolean isThen = isThen( cmd );
-		boolean isYes  = isYes(  cmd );
-		boolean isNo   = isNo(   cmd );
 		
-		if (isThen || isElse || isYes || isNo)
+		Modifier type = Modifier.MEH;
+		if (isElse( cmd )) type = Modifier.NEG ;		
+		if (isNo(   cmd )) type = Modifier.NAH ;
+		if (isThen( cmd )) type = Modifier.POS ;
+		if (isYes(  cmd )) type = Modifier.YEAH;
+
+		
+		if (type == Modifier.POS  ||
+			type == Modifier.NEG  ||
+			type == Modifier.YEAH ||
+			type == Modifier.NAH)
+			
 			cmd = args.remove( 0 );
 			
 		if (cmd.equals( "create" ))
@@ -295,28 +298,22 @@ public class Spoken {
 			rc = doList();
 			
 		else if (cmd.equals( "perform" ))
-			doIntention(  Intention.N_DO,   args, isThen, isElse, isYes, isNo );
+			doIntention(  Intention.N_DO,   args, type );
 			
 		else if (cmd.equals( "think" ))
-			doIntention( Intention.N_THINK, args, isThen, isElse, isYes, isNo );
+			doIntention( Intention.N_THINK, args, type );
 			
 		else if (cmd.equals( "imply" ))
-			doIntention( Intention.N_THINK, args, isThen, isElse, isYes, isNo );
+			doIntention( Intention.N_THINK, args, type );
 			
 		else if (cmd.equals( "run" ))
-			doIntention( Intention.N_RUN,   args, isThen, isElse, isYes, isNo );
+			doIntention( Intention.N_RUN,   args, type );
 			
 		else if (cmd.equals( "reply" ))
-			doIntention( Intention.N_REPLY, args, isThen, isElse, isYes, isNo );
-			
-//		         cmd.equals( "temporal" )
-//			voiced.temporalIs( true )
-//			
-//		         cmd.equals( "spatial")
-//			voiced.spatialIs( true )
+			doIntention( Intention.N_REPLY, args, type );
 			
 		else if (cmd.equals( "finally" ))
-			doFinally( args, isThen, isElse, isYes, isNo );
+			doFinally( args, type );
 			
 		else {
 			rc = Perform.unknownCommand( cmd, NAME );

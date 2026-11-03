@@ -135,6 +135,10 @@ public class Config {
 	public  static Strings propagateReplys() {return propagateReplys;}
 	public  static void    propagateReplys( Strings pr ) {propagateReplys = pr;}
 
+	private static Strings propagateErrors = new Strings( "say why not" );
+	public  static Strings propagateErrors() {return propagateErrors;}
+	public  static void    propagateErrors( Strings pr ) {propagateErrors = pr;}
+
 	// to interact with the 'say' list - as String or Strings
 	private static Strings accumulateCmds = new Strings( "say this now" );
 	public  static Strings accumulateCmds() {return accumulateCmds;}

@@ -5,6 +5,7 @@ import org.enguage.signs.sign.interpretant.Intentions;
 import org.enguage.signs.sign.symbol.pattern.Frag;
 import org.enguage.signs.sign.symbol.pattern.Pattern;
 import org.enguage.signs.sign.symbol.where.Where;
+import org.enguage.util.Strings;
 import org.enguage.util.attr.Attribute;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.objectspace.Temporal;
@@ -76,7 +77,7 @@ public class Sign {
 	public  Sign       intentions( Intentions is ) {intentions = is; return this;}
 	public  Sign       insert( Intention intent ) {intentions.insert( intent ); return this;}
 	public  Sign       append( Intention intent ) {intentions.add( intent ); return this;}
-	public  Sign       append( int type, String pattern ) {intentions.append( new Intention( type, pattern )); return this;}
+	public  Sign       append( int type, String pattern ) {intentions.append( new Intention( type, new Strings( pattern ))); return this;}
 	
 	/* ------------------------------------------------------------------------
 	 *  Member Concept - name of its repertoire

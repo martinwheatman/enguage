@@ -38,28 +38,41 @@ public class Written {
 	 * A SIMPLE semi-colon separated list interpreter:
 	 * (The emphasis is not on error detection.)
 	 */
-	private Strings insertNewIntetion( Sign sign, Strings sa ) {
-		int type = Intention.extractType( sa );
+	private void insertNewIntention( Sign sign, Strings sa ) {
+		String cond = Intention.extractConditional( sa );
+		int    type = Intention.extractThought( cond, sa );
 		sign.append( new Intention( type, sa ));
-		return new Strings(); // start new 'sa'
 	}
 	
-	private Sign doIntentions(Iterator<String> utti, Sign sign) {
+	private Sign doIntention(Iterator<String> utti, Sign sign) {
 		Strings sa = new Strings();
 		while (utti.hasNext()) {
 			String s = utti.next();
-			if (s.equals( INTENTION_SEPARATOR  ))
-				sa = insertNewIntetion( sign, sa );
-			else if (s.equals( INTENTION_TERMINATOR ))
+			if (s.equals( INTENTION_SEPARATOR  )) {
+				insertNewIntention( sign, sa );
+				sa = new Strings();
+				
+			} else if (s.equals( INTENTION_TERMINATOR ))
 				break;
+
 			else
 				sa.append( s );
 		}
 		
-		// backwards compatibility: where utti is not terminated
 		if (!sa.isEmpty()) 
-			insertNewIntetion( sign, sa );
+			insertNewIntention( sign, sa );
 		
+		return sign;
+	}
+	private Sign doIntentions( Iterator<String> si, Sign sign ) {
+		if (si.hasNext()) {
+			String string = si.next();			
+			if ((string.equals(PATTERN_COMMA_TERM) ||
+				 string.equals(PATTERN_COLON_TERM)   ) &&
+				si.hasNext() )
+			{
+				doIntention( si, sign );
+		}	}
 		return sign;
 	}
 	private Sign doPattern(Iterator<String> si) {
@@ -67,34 +80,25 @@ public class Written {
 		if (si.hasNext()) {
 			
 			String string = si.next();
-			
-			// a pattern should be a "quoted string"
-			if (string.charAt( 0 ) ==  '"' ) {
+			if (Strings.isQuoted( string )) {
 			
 				sign = new Sign()
 						.pattern( new Pattern( Strings.trim( string, '"' )))
 						.concept( Concept.current() ); // propagate current name
 				
-				if (si.hasNext()) {
-					string = si.next();
-					
-					if ((string.equals(PATTERN_COMMA_TERM) ||
-						 string.equals(PATTERN_COLON_TERM)   ) &&
-						si.hasNext() )
-					{
-						doIntentions( si, sign );
-					}
-		}	}	}
+				doIntentions( si, sign );
+		}	}
 		return sign;
 	}
 	public  Sign toSign() {
+		Sign s = null;
 		ListIterator<String> si = utterance.listIterator();
 		if (si.hasNext()) {
-			String s = si.next();
-			if (s.equals(SIGN_START_TOKEN))
-				return doPattern( si );
+			String str = si.next();
+			if (str.equals(SIGN_START_TOKEN))
+				s = doPattern( si );
 			else
 				si.previous();
 		}
-		return null;
+		return s;
 }	} // Written - a "SignBuilder" factory - builds a sign from 'On "xyz": ...; ... .'

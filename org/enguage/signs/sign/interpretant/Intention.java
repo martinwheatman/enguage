@@ -25,6 +25,14 @@ public class Intention {
 		public  static final String        RUN = "n";
 		public  static final String      REPLY = "r";
 	}
+	
+	// intention modifiers
+	public  static final int  N_MEH        = 0x00; // 0000 0000 = 0
+	public  static final int  N_THEN       = 0x10; // 0001 0000 = 16
+	public  static final int  N_ELSE       = 0x20; // 0010 0000 = 32
+	public  static final int  N_YEH        = 0x30; // 0011 0000 = 48
+	public  static final int  N_NAH        = 0x40; // 0100 0000 = 64
+	
 	private static final class Modifiers {
 		public  static final String        POS = "+"; // "ok,    ..." & "yes, ..."
 		public  static final String        NEG = "-"; // "sorry, ..." & "no,  ..."
@@ -32,6 +40,37 @@ public class Intention {
 		public  static final String        NAH = "n"; // "no,    ..."
 		public  static final String        MEH = "";
 	}
+	
+	public enum Modifier {
+		
+		MEH( Modifiers.MEH),  // default
+		POS( Modifiers.POS),  // "if so  ,"
+		NEG( Modifiers.NEG),  // "if not ,"
+		YEAH(Modifiers.YEAH), // "if yes ,"
+		NAH( Modifiers.NAH);  // "if no  ,"
+		
+		private String chr;
+		public  void   chr( String s ) {chr = s;}
+		public  String chr() {return chr;}
+		
+		private int    value;
+		public  void   value( int s ) {value = s;}
+		public  int    value() {return value;}
+		
+		private Modifier(String c) {chr = c;}
+	}
+	
+	private static Modifier modifier( String cond ) {
+		// 'if so, reply "ok".' => mod='+', cond='if so, reply "ok"'
+		Modifier m = Modifier.MEH;
+		if (     cond.equals( Modifiers.NEG  )) m = Modifier.NEG;
+		else if (cond.equals( Modifiers.POS  )) m = Modifier.POS;
+		else if (cond.equals( Modifiers.YEAH )) m = Modifier.YEAH; 
+		else if (cond.equals( Modifiers.NAH  )) m = Modifier.NAH;
+		return m;
+	}
+	
+	
 	
 	public  static final String THEN_THINK = Types.THINK + Modifiers.POS; // t+="do i need a coffee"
 	public  static final String ELSE_THINK = Types.THINK + Modifiers.NEG;
@@ -65,13 +104,6 @@ public class Intention {
 	public  static final int N_ALLOP       = 0x04; // 0000 0100 = 4
 	private static final int N_AUTOP       = 0x05; // 0000 0101 = 5
 	
-	// intention modifiers
-	public  static final int  N_MEH        = 0x00; // 0000 0000 = 0
-	public  static final int  N_THEN       = 0x10; // 0001 0000 = 16
-	public  static final int  N_ELSE       = 0x20; // 0010 0000 = 32
-	public  static final int  N_YEH        = 0x30; // 0011 0000 = 48
-	public  static final int  N_NAH        = 0x40; // 0100 0000 = 64
-	
 	public  static final int N_THEN_THINK  = N_THEN | N_THINK; // = 16
 	public  static final int N_ELSE_THINK  = N_ELSE | N_THINK; // = 32
 	public  static final int N_YEAH_THINK  = N_YEH  | N_THINK; // = 48
@@ -96,11 +128,6 @@ public class Intention {
 	public  static final int N_ELSE_ALLOP  = N_ELSE | N_ALLOP; // = 36
 	public  static final int N_YEAH_ALLOP  = N_YEH  | N_ALLOP; // = 52
 	public  static final int N_NADA_ALLOP  = N_NAH  | N_ALLOP; // = 68
-//	
-//	public  static final int N_THEN_AUTOP  = N_THEN | N_AUTOP; // = 21
-//	public  static final int N_ELSE_AUTOP  = N_ELSE | N_AUTOP; // = 
-//	public  static final int N_YEAH_AUTOP  = N_YEH  | N_AUTOP; // = 
-//	public  static final int N_NADA_AUTOP  = N_NAH  | N_AUTOP; // = 
 	
 	public  static final int N_FINALLY     = 0xfe;             // = 254
 	
@@ -142,90 +169,129 @@ public class Intention {
 	private static Strings noPrefix() {return conditionalFormat( noPrefix );}
 	public  static void    noPrefix( String s ) {noPrefix = s;}
 	
-	public static final int condType( int base,
-			boolean isThen, boolean isElse,
-			boolean isYes,  boolean isNah )
-	{
-		if (isThen) return base | N_THEN;
-		if (isElse) return base | N_ELSE;
-		if (isYes)  return base | N_YEH;
-		if (isNah)  return base | N_NAH;
-		return base;
+	public static final int conditionalType( int base, Modifier m) {
+		if (Modifier.POS ==m) return base | N_THEN;
+		if (Modifier.NEG ==m) return base | N_ELSE;
+		if (Modifier.YEAH==m) return base | N_YEH;
+		if (Modifier.NAH ==m) return base | N_NAH;
+		return base; // MEH
 	}
-	private static int condTypeFromHookStr(
-			String hook, boolean pos, boolean neg, boolean yeh, boolean nah )
-	{
+	private static int condTypeFromHookStr(	String hook, Modifier m ) {
 		if (     hook.equals( HookType.DO_HOOK))
-			return condType( N_DO,    pos, neg, yeh, nah );
+			return conditionalType( N_DO,    m );
 		
 		else if (hook.equals( HookType.RUN_HOOK ))
-			return condType( N_RUN,   pos, neg, yeh, nah );
+			return conditionalType( N_RUN,   m );
 		
 		else if (hook.equals( HookType.REPLY_HOOK ))
-			return condType( N_REPLY, pos, neg, yeh, nah );
+			return conditionalType( N_REPLY, m );
 			
 		else if (hook.equals( HookType.FNLLY_HOOK ))
 			return N_FINALLY;
 		
 		return UNDEFINED;
 	}
-	private static String getCond( Strings sa ) {
-		if (sa.begins( soPrefix() )) {
-			sa.remove( 0, soPrefix().size()); // e.g. 'if', 'so', ','
-			return Modifiers.POS;
-		} else if (sa.begins( negPrefix() )) {
-			sa.remove( 0, negPrefix().size()); // e.g.'if', 'so', ','
-			return Modifiers.NEG;
-		} else if (sa.begins( yesPrefix() )) {
-			sa.remove( 0, yesPrefix().size()); // e.g.'if', 'so', ','
-			return Modifiers.YEAH;
-		} else if (sa.begins( noPrefix() )) {
-			sa.remove( 0, noPrefix().size()); // e.g.'if', 'so', ','
-			return Modifiers.NAH;
-		}
-		return Modifiers.MEH;
-	}
-	public static int extractType(Strings sa) {
+	public static String extractConditional( Strings sa ) {
 		// Removes strings from sa!!!  E.g.:
 		// [ "if", "so", ",", "think", "something" ] => 
 		//   N_THEN_THINK + [ "think", "something" ]
 		// [ "if", "not", ",", "say", "so" ] =>
 		//   N_ELSE_REPLY + []
+		if (sa.begins( soPrefix() )) {
+			sa.remove( 0, soPrefix().size()); // e.g. 'if', 'so', ','
+			return Modifiers.POS; // "+"
+			
+		} else if (sa.begins( negPrefix() )) {
+			sa.remove( 0, negPrefix().size()); // e.g.'if', 'not', ','
+			return Modifiers.NEG;
+			
+		} else if (sa.begins( yesPrefix() )) {
+			sa.remove( 0, yesPrefix().size()); // e.g.'if', 'yes', ','
+			return Modifiers.YEAH;
+			
+		} else if (sa.begins( noPrefix() )) {
+			sa.remove( 0, noPrefix().size()); // e.g.'if', 'no', ','
+			return Modifiers.NAH;
+		}
+		return Modifiers.MEH;
+	}
+	private static void preprocessHook(boolean isRun, Strings sa) {
+		Strings rc = new Strings();
+		audit.in( "preprocessHook", "sa=["+ sa.toString( Strings.SQCSV) +"]");
+		sa.remove(0); // ["perform" | "run" | "reply" | "finally" ]
+		StringBuilder sb = new StringBuilder();
+		while (!sa.isEmpty()) { //combine strings reply="hello " + " world";
+			
+			String component = sa.remove( 0 );
+			
+			// compile literals...
+			if (Strings.isQuoted( component ))
+				sb.append( Strings.trim( component, '"' ));
+			
+			// save variables in isolation...
+			else if (Strings.isUCwHyphUs( component )) {
+				rc.append( sb.toString());
+				rc.append( component );
+				sb = new StringBuilder();
+			}	
+			
+			if (!sa.isEmpty()) { // do '+'				
+				String tmp = sa.remove(0);
+				if (!tmp.equals( "+" ))
+					audit.FATAL("not found plus, found:"+ tmp);
+		
+			} else { // finished!
+				String tmp = sb.toString();
+				if (!tmp.isEmpty())
+					rc.append( tmp );
+		}	}
+
+		/*/ long standing bug: NL has no structure tokens:
+		///		think=["hello", "world"], 
+		/// but run needs to keep switches intact:
+		/// 		run="curl -sG http://", ... ]
+		///  
+		/*/
+		if (!isRun) rc = rc.normalise();
+
+		// sa is now empty...
+		for (String s : rc)
+			sa.append( s );
+							// there's only 1 append of full run command.
+		audit.out( "["+ sa.toString( Strings.DQCSV ) +"]" );
+	}
+	private static int tryHook(Strings sa, Modifier mod) {
 		int rc = UNDEFINED;
-		String cond = getCond( sa );
-		boolean neg = cond.equals( Modifiers.NEG );
-		boolean pos = cond.equals( Modifiers.POS );
-		boolean yes = cond.equals( Modifiers.YEAH );
-		boolean  no = cond.equals( Modifiers.NAH );
+		int len = sa.size();
+		String hook  = len>0?sa.get(0):"";
+		String param = len>1?sa.get(1):"";
 		
+		if (Strings.isQuoted( param )) { // reply "..." [{+ "..."}] ,,, not necessarily true...
+			// one should be "reply", "perform", etc.
+			rc = condTypeFromHookStr( hook, mod );
+			if (rc != UNDEFINED)
+				preprocessHook( hook.equals("run"), sa ); // should match Run.run()
+		}
+		return rc;
+	}
+
+	public  static int extractThought(String conditional, Strings sa) {
 		
+		int rc;
+		Modifier modifier = modifier( conditional ); // if not, ...
+
 		if (sa.equals( Config.propagateReplys()) ||
-			sa.equals( Config.accumulateCmds()) )
-		{
+			sa.equals( Config.accumulateCmds())  ||
+			sa.equals( Config.propagateErrors())   )
+		
 			// don't remove these 'specials', pass on & define in config.xml
-			rc = condType( N_REPLY, pos, neg, yes, no );
+			rc = conditionalType( N_REPLY, modifier );
 			
-		} else { // reply "xyz"
-			int len = sa.size();
-			String hook  = len>0?sa.get(0):"";
-			String param = len>1?sa.get(1):"";
-			
-			if (Strings.isQuoted( param )) { // reply "..." [{+ "..."}]
-				// one should be "reply", "perform", etc.
-				rc = condTypeFromHookStr( hook, pos, neg, yes, no );
-				if (rc != UNDEFINED) {
-					sa.remove(0); // ["perform" | "run" | "reply" | "finally" ]
-					StringBuilder sb = new StringBuilder();
-					while (!sa.isEmpty()) {
-						sb.append( Strings.trim( sa.remove(0), '"' ));
-						if (!sa.isEmpty())
-							sa.remove(0); // '+'
-					}
-					sa.append( sb.toString() ); // <<<<<<<<<<<<<<< "" + ""
-		}	}	}
+		else // reply "xyz"
+			rc = tryHook( sa, modifier );
 		
 		if (rc == UNDEFINED)
-			rc = condType( N_THINK, pos, neg, yes, no );
+			rc = conditionalType( N_THINK, modifier );
 		
 		return rc;
 	}
@@ -234,33 +300,35 @@ public class Intention {
 	/////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////
 
-	public Intention( int t, Strings vals ) {this( t, vals.toString());}
-	public Intention( int t, String v ) {type=t; value=v; values=new Strings(v);}
-	public Intention( Intention in, boolean temp, boolean spatial ) {
-		this( in.type(), in.value() );
-		temporalIs( temp );
-		spatialIs( spatial );
+	// In; Written+ Spoken
+	public Intention( int t, Strings vals ) {
+		type = t;
+		values = vals;
+		//Audit.log( "c'ing:"+ vals.toString( Strings.DQCSV ) );
+		//Audit.log( "c'ted:'"+ value +"'" );
 	}
+	// In: Sign + Intention
+//	public Intention( int t, String v ) {
+//		type=t; value=v; values=new Strings(v);
+//		//Audit.log( "c'ted:"+ values.toString( Strings.DQCSV ));
+//	}
 	
 	private final int    type;
 	public  final int    type() {return type;}
 	
 	// ***********************************************
 	// ***********************************************
-	private       String    value;
 	private       Strings   values;
-	public        String    value() {return value;}
+	public        String    value() {return values.toString();}
 	public        Intention value(String v) {
-		value  = v;
 		values = new Strings( v );
 		return this;
 	}
-	public        Intention values(Strings vs) {
-		values = vs;
-		value  = vs.toString();
-		return this;
-	}
 	// ***********************************************
+	private Strings   runCommands = new Strings();
+	public  Strings   runCommands() {return runCommands;}
+	public  Intention runCommands( Strings rc ) {runCommands = rc; return this;}
+	public  Intention addCommand( String cmd ) {runCommands.append( cmd ); return this;}
 	// ***********************************************
 
 	private boolean   temporal = false;
@@ -285,7 +353,6 @@ public class Intention {
 	 *  Intention
 	 */
 	public Reply reply( Reply r, Strings values ) {
-		
 		audit.in( "rely", "reply="+ r +", values="+ values );
 		if (values.equals( Config.propagateReplys() ))
 			r.doneIs( true ); // just pass out this reply
@@ -298,7 +365,7 @@ public class Intention {
 		}
 		audit.out( r );
 		return r;
-}
+	}
 	
 	/*
 	 * Perform works at the code level to obtain/set an answer.
@@ -325,7 +392,7 @@ public class Intention {
 	
 			case N_NADA_RUN:
 				if (previous.type() == Felicity.Type.NO)
-					previous = Run.run( value,	previous.answer());
+					previous = Run.run( value(),	previous.answer());
 				break;
 	
 			case N_NADA_REPLY:
@@ -358,7 +425,7 @@ public class Intention {
 				
 			case N_ELSE_RUN:
 				if (!previous.isFelicitous())
-					previous = Run.run( value,	previous.answer());
+					previous = Run.run( value(),	previous.answer());
 				break;
 				
 			case N_ELSE_REPLY:
@@ -390,7 +457,7 @@ public class Intention {
 		
 			case N_YEAH_RUN:
 				if (previous.type() == Felicity.Type.YES)
-					previous = Run.run( value,	previous.answer());
+					previous = Run.run( value(),	previous.answer());
 				break;
 		
 			case N_YEAH_REPLY:
@@ -423,7 +490,7 @@ public class Intention {
 			
  			case N_THEN_RUN:
 				if (previous.isFelicitous())
-					previous = Run.run( value, previous.answer());
+					previous = Run.run( value(), previous.answer());
  				break;
  				
  			case N_THEN_REPLY:
@@ -442,7 +509,7 @@ public class Intention {
 		return previous;
 	}
 	public Reply mediate( Reply previous ) {
-		audit.in( "mediate", typeToString( type ) +"='"+ value +"' on "+previous.type()+" "+(skip( previous )?" >skipping<":"" ));
+		audit.in( "mediate", typeToString( type ) +"='"+ value() +"' on "+previous.type()+" "+(skip( previous )?" >skipping<":"" ));
 		switch (type) { // run whatever...
  			case N_THINK:
  				previous = Thought.think( values,  previous.answer() );
@@ -453,7 +520,7 @@ public class Intention {
  				break;
  				
  			case N_RUN:
-				previous = Run.run( value,	previous.answer());
+				previous = Run.run( value(),	previous.answer());
  				break;
  				
  			case N_REPLY: previous = reply( previous, values );
@@ -503,27 +570,27 @@ public class Intention {
 	}	}
 	public String toString() {
 		switch (type) {
-			case N_THINK      : return value;
-			case N_DO         : return "perform \""+ value +"\"";
-			case N_RUN        : return "run \""+ value +"\"";
-			case N_REPLY      : return "reply \""+ value +"\"";
-			case N_THEN_THINK : return "if so, "+  value;
-			case N_THEN_DO    : return "if so, perform \""+ value +"\"";
-			case N_THEN_RUN   : return "if so, run \""+ value +"\"";
-			case N_THEN_REPLY : return "if so, reply \""+ value +"\"";
-			case N_YEAH_THINK : return "if yes, "+  value;
-			case N_YEAH_DO    : return "if yes, perform \""+ value +"\"";
-			case N_YEAH_RUN   : return "if yes, run \""+ value +"\"";
-			case N_YEAH_REPLY : return "if yes, reply \""+ value +"\"";
-			case N_ELSE_THINK : return "if not, "+ value;
-			case N_ELSE_DO    : return "if not, perform \""+ value +"\"";
-			case N_ELSE_RUN   : return "if not, run \""+ value +"\"";
-			case N_ELSE_REPLY : return "if not, reply \""+ value +"\"";
-			case N_NADA_THINK : return "if no, "+ value;
-			case N_NADA_DO    : return "if no, perform \""+ value +"\"";
-			case N_NADA_RUN   : return "if no, run \""+ value +"\"";
-			case N_NADA_REPLY : return "if no, reply \""+ value +"\"";
-			case N_FINALLY    : return "finally \""+ value +"\"";
+			case N_THINK      : return value();
+			case N_DO         : return "perform \""+ value() +"\"";
+			case N_RUN        : return "run \""+ value() +"\"";
+			case N_REPLY      : return "reply \""+ value() +"\"";
+			case N_THEN_THINK : return "if so, "+  value();
+			case N_THEN_DO    : return "if so, perform \""+ value() +"\"";
+			case N_THEN_RUN   : return "if so, run \""+ value() +"\"";
+			case N_THEN_REPLY : return "if so, reply \""+ value() +"\"";
+			case N_YEAH_THINK : return "if yes, "+  value();
+			case N_YEAH_DO    : return "if yes, perform \""+ value() +"\"";
+			case N_YEAH_RUN   : return "if yes, run \""+ value() +"\"";
+			case N_YEAH_REPLY : return "if yes, reply \""+ value() +"\"";
+			case N_ELSE_THINK : return "if not, "+ value();
+			case N_ELSE_DO    : return "if not, perform \""+ value() +"\"";
+			case N_ELSE_RUN   : return "if not, run \""+ value() +"\"";
+			case N_ELSE_REPLY : return "if not, reply \""+ value() +"\"";
+			case N_NADA_THINK : return "if no, "+ value();
+			case N_NADA_DO    : return "if no, perform \""+ value() +"\"";
+			case N_NADA_RUN   : return "if no, run \""+ value() +"\"";
+			case N_NADA_REPLY : return "if no, reply \""+ value() +"\"";
+			case N_FINALLY    : return "finally \""+ value() +"\"";
 			default : return Attribute.asString( typeToString( type ), value() );
 	}	}
 	
