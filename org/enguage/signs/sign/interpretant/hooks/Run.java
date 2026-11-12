@@ -113,16 +113,14 @@ public class Run {
 	}
 	
 	private Run injectRunParameter( String runningAns ) {
-		
-		command( Format.replaceVariablesString( command() ));
-		
 		command( command().replace( Strings.ELLIPSIS, runningAns ));
 		command( command().replace( Config.placeholder().toString(), runningAns ));
-		
 		return this;
 	}
-	public static Reply run( String cmd, String answer ) {
-		audit.in( "run", "cmd="+ cmd +", answer="+ answer);
+	
+	public static Reply run( Strings cmdFrags, String answer ) {
+		audit.in( "run", "cmd=["+ cmdFrags.toString( Strings.DQCSV ) +"], answer="+ answer);
+		String cmd = Format.replaceVariablesString( cmdFrags );
 		Reply r = new Run( cmd )
 				.injectRunParameter( answer )
 				.run();

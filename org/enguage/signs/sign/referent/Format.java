@@ -47,10 +47,11 @@ public class Format {
 	
 	// ------------------------------------------------------------------------
 
-	public enum Connector {UNK, US, HY}
+	public enum Connector {UNK, US, HY, AB}
 	
 	private static final String US="US"; // '_' Underscore
 	private static final String HY="HY"; // '-' Hyphen
+	private static final String AB="AB"; // ''  Abuttment
 	
 	private static Connector connector( String variable ) {
 		Connector c = Connector.UNK;
@@ -59,6 +60,9 @@ public class Format {
 			c = Connector.US;
 		} else if (variable.equals( HY )) {
 			audit.debug( "found HY" );
+			c = Connector.HY;
+		} else if (variable.equals( AB )) {
+			audit.debug( "found AB" );
 			c = Connector.HY;
 		}
 		return c;
@@ -100,17 +104,25 @@ public class Format {
 		else if (cs == Case.LOWER )
 			val = val.toLowerCase();
 		
+		if (cn==Connector.US)
+			val = val.replace( " ", "_" );
+		else if (cn==Connector.HY)
+			val = val.replace( " ", "-" );
+		else if (cn==Connector.AB)
+			val = val.replace( " ", "" );
+		
 		return audit.out( val ); // val; //
 	}
 	
 	// ------------------------------------------------------------------------
 	// Called from RunHook.java ...
 	private static final String replaceVarCluster( String str, String s ) {
+		audit.in( "replaceVarCluster", "str="+ str +", s="+ s );
 		// "MC-CATALOG-SERVICE" => "CatalogService"
 		
 		String[] strArr = s.split( "-" );
 		if (strArr.length > 0) {
-			
+			audit.debug( "processing:"+ new Strings( strArr ).toString( Strings.DQCSV ));
 			Case cs = Case.UNK;
 			Connector cn = Connector.UNK;
 			Pluralise pluralise = Pluralise.NONE;
@@ -141,11 +153,12 @@ public class Format {
 			}	
 			str = str.replace( s, sb.toString() );
 		}
-		return str;
+		return audit.out( str );
 	}
 	
 	private static Strings swaps = new Strings();
 	public  static String replaceVariablesString( String orig ) {
+		audit.in( "replaceVariablesString", "orig="+ orig );
 		// 'my NAME is "FIRST SECOND"' => 'my name is "martin wheatman"'
 		Strings words = new Strings( orig );
 		for (String word : words) {
@@ -159,7 +172,15 @@ public class Format {
 		for( String w : swaps)
 			orig = replaceVarCluster( orig, w ); // "MC-PL-CATALOG-SI-SERVICE"
 		
-		return orig;
+		return audit.out( orig );
+	}
+
+	public  static String replaceVariablesString( Strings frags ) {
+		audit.in("replaceVariablesString", "frags="+ frags.toString( Strings.LINES ));
+		StringBuilder sb = new StringBuilder();
+		for (String frag : frags)
+			sb.append( replaceVariablesString( frag ));
+		return audit.out( sb.toString() );
 	}
 	
 	// ========================================================================
@@ -187,7 +208,7 @@ public class Format {
 		
 		String wanted  = "curl -s 'http://localhost:8080/odata/v4/CatalogService/Books?$filter=stock%20gt%20100'";
 		// | jq -r '.value[].title'";
-		String pattern = "curl -s 'PROTOCOL://SERVER:PORT/odata/v4/MC-SERVICE-SERVICE_LIT/MC-PL-ITEMS?$filter=FIELD%20gt%20VALUE'";
+		String pattern = "curl -s 'PROTOCOL://SERVER:PORT/odata/v4/" +"MC-SERVICE-SERVICE" +"_LIT/MC-PL-ITEMS?$filter=FIELD%20gt%20VALUE'";
 		
 		Audit.log( "replaceVariables( \""+ pattern +"\" )"  );
 		String got=replaceVariablesString( pattern );

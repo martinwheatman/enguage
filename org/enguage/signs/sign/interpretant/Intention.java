@@ -392,7 +392,7 @@ public class Intention {
 	
 			case N_NADA_RUN:
 				if (previous.type() == Felicity.Type.NO)
-					previous = Run.run( value(),	previous.answer());
+					previous = Run.run( values,	previous.answer());
 				break;
 	
 			case N_NADA_REPLY:
@@ -425,7 +425,7 @@ public class Intention {
 				
 			case N_ELSE_RUN:
 				if (!previous.isFelicitous())
-					previous = Run.run( value(),	previous.answer());
+					previous = Run.run( values,	previous.answer());
 				break;
 				
 			case N_ELSE_REPLY:
@@ -457,7 +457,7 @@ public class Intention {
 		
 			case N_YEAH_RUN:
 				if (previous.type() == Felicity.Type.YES)
-					previous = Run.run( value(),	previous.answer());
+					previous = Run.run( values,	previous.answer());
 				break;
 		
 			case N_YEAH_REPLY:
@@ -490,7 +490,7 @@ public class Intention {
 			
  			case N_THEN_RUN:
 				if (previous.isFelicitous())
-					previous = Run.run( value(), previous.answer());
+					previous = Run.run( values, previous.answer());
  				break;
  				
  			case N_THEN_REPLY:
@@ -520,7 +520,7 @@ public class Intention {
  				break;
  				
  			case N_RUN:
-				previous = Run.run( value(),	previous.answer());
+				previous = Run.run( values,	previous.answer());
  				break;
  				
  			case N_REPLY: previous = reply( previous, values );

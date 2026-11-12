@@ -2,16 +2,22 @@
 ## PL- = plural,    SI- = Singular,  AI- = As-is
 ## UC- = UPPERCASE, LS- = lowercase, MC- = Mixed Case
 
-On "how many business partners are there":
+On "how many PHRASE-ENTITIES are there":
 	run "curl -sG "
-		+"	'https://SERVER/SERVICE/API_BUSINESS_PARTNER/A_BusinessPartner' "
-		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
-		+"	-H 'Accept: application/json' "
-		+"	--data-urlencode '$top=5' "
-		+"	--compressed "
-		+"| jq "
-		+"| grep BusinessPartnerFullName "
-		+"| wc -l";
+		+ "	'https://SERVER/SERVICE/API_"
+		+ SL-UC-US-ENTITIES
+		+ "/A_"
+		+ SL-MC-AB-ENTITIES
+		+ "' "
+		+ "	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
+		+ "	-H 'Accept: application/json' "
+		+ "	--data-urlencode '$top=5' "
+		+ "	--compressed "
+		+ "| jq "
+		+ "| grep "
+		+ SL-MC-AB-ENTITIES
+		+ "FullName "
+		+ "| wc -l";
 	if not, reply "sorry, curl has failed: ...";
 	reply "..., there are ... business partners".
 
