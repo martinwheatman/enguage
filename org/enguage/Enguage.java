@@ -2,10 +2,10 @@ package org.enguage;
 
 import java.io.File;
 
-import org.enguage.signs.repertoires.Repertoires;
-import org.enguage.signs.repertoires.concepts.Autoload;
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.signs.semiosis.Spoken;
+import org.enguage.signs.semiosis.concepts.Autoload;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.signs.sign.interpretant.intentions.Reply;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;

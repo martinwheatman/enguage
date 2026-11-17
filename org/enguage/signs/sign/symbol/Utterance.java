@@ -3,7 +3,7 @@ package org.enguage.signs.sign.symbol;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.signs.sign.Sign;
 import org.enguage.signs.sign.symbol.config.Colloquial;
 import org.enguage.signs.sign.symbol.config.Englishisms;
@@ -29,13 +29,13 @@ public class Utterance {
 	public  static boolean isUnderstood() {return understood;}
 
 	// versions
-	private Strings representamen;
-	public  Strings representamen() { return representamen; }
-	private Strings temporal;
-	private Strings expanded;
-	public  Strings expanded() { return expanded; }
-	private When    when;
-	private Attributes whenAttrs;
+	private final Strings representamen;
+	public  final Strings representamen() { return representamen; }
+	private final Strings temporal;
+	private final Strings expanded;
+	public  final Strings expanded() { return expanded; }
+	private final When    when;
+	private final Attributes whenAttrs;
 	// ... extensible?
 
 	/* Utterance stores all the versions of what has been said, recognising snippets:

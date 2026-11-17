@@ -1,4 +1,4 @@
-package org.enguage.signs.repertoires.concepts;
+package org.enguage.signs.semiosis.concepts;
 
 import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.referent.Felicity;

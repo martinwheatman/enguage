@@ -1,9 +1,9 @@
-package org.enguage.signs.repertoires;
+package org.enguage.signs.semiosis;
 
 import org.enguage.Config;
 import org.enguage.signs.Signs;
-import org.enguage.signs.repertoires.concepts.Autoload;
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Autoload;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.signs.sign.interpretant.hooks.Perform;
 import org.enguage.signs.sign.interpretant.intentions.Builtins;
 import org.enguage.signs.sign.interpretant.intentions.Reply;

@@ -1,6 +1,62 @@
 ## Output switches:
+
+## Obtain a write token... (not currently used!)
+On "get the csrf token":
+	run "curl -sS "
+	  +" -D headers.txt "
+	  +" -o /dev/null "
+	  +" -c cookies.txt "
+	  +" https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner "
+	  +" -H 'APIKey: $SAP_API_KEY'"
+	  +" -H 'Accept: application/json'"
+	  +" -H 'X-CSRF-Token: Fetch' "
+	  +" grep -i '^x-csrf-token:' headers.txt | head -1 | sed 's/^[^:]*: *//' | tr -d '\r'";
+	set csrftoken to ... ;
+	reply "ok, the c r s f token is ...". 
+
+################################################################################
+## Post/Create/Write:
+## Create a business partner called NAME
+#curl -sS \
+#  -X POST \
+#  'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner' \
+#  -b cookies.txt \
+#  -H "APIKey: $SAP_API_KEY" \
+#  -H "X-CSRF-Token: $TOKEN" \
+#  -H "Content-Type: application/json" \
+#  -H "Accept: application/json" \
+#  --data '{
+#    "BusinessPartnerCategory": "2",
+#    "OrganizationBPName1": "NAME",
+#    "to_BusinessPartnerAddress": [
+#      {
+#        "Country": "GB",
+#        "StreetName": "10 Downing Street",
+#        "PostalCode": "SW1A 1AA",
+#        "CityName": "London"
+#      }
+#    ]
+#  }' \
+#  --compressed
+################################################################################
+
+
 ## PL- = plural,    SI- = Singular,  AI- = As-is
 ## UC- = UPPERCASE, LS- = lowercase, MC- = Mixed Case
+
+## N.B This is separate because there is a _SRV suffix.
+On "how many sales orders are there":
+	run "curl -sG "
+		+ "	'https://SERVER/SERVICE/API_SALES_ORDER_SRV/A_SalesOrder"
+		+ "'  -H 'APIKey:APIKEY' "
+		+ "   -H 'Accept: application/json' "
+		+ "   --data-urlencode '$top=5' "
+		+ "   --compressed "
+		+ "| jq "
+		+ "| grep SalesOrderType "
+		+ "| wc -l";
+	if not, reply "sorry, curl has failed: ...";
+	reply "..., there are ... sales orders".
 
 On "how many PHRASE-ENTITIES are there":
 	run "curl -sG "
@@ -8,34 +64,38 @@ On "how many PHRASE-ENTITIES are there":
 		+ SL-UC-US-ENTITIES
 		+ "/A_"
 		+ SL-MC-AB-ENTITIES
-		+ "' "
-		+ "	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
-		+ "	-H 'Accept: application/json' "
-		+ "	--data-urlencode '$top=5' "
-		+ "	--compressed "
+		+ "'  -H 'APIKey:APIKEY' "
+		+ "   -H 'Accept: application/json' "
+		+ "   --data-urlencode '$top=5' "
+		+ "   --compressed "
 		+ "| jq "
 		+ "| grep "
 		+ SL-MC-AB-ENTITIES
 		+ "FullName "
 		+ "| wc -l";
 	if not, reply "sorry, curl has failed: ...";
-	reply "..., there are ... business partners".
+	reply "..., there are ... ENTITIES".
 
-On "list the business partners":
+On "list the PHRASE-ENTITIES":
 	run "curl -sG "
-		+"	'https://SERVER/SERVICE/API_BUSINESS_PARTNER/A_BusinessPartner' "
-		+"	-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
-		+"	-H 'Accept: application/json' "
-		+"	--data-urlencode '$top=5' "
-		+"	--compressed "
-		+"| jq -r '.d.results[].BusinessPartnerFullName'";
+		+"	'https://SERVER/SERVICE/API_"
+		+SL-UC-US-ENTITIES
+		+"/A_"
+		+SL-MC-AB-ENTITIES
+		+"'  -H 'APIKey:APIKEY' "
+		+"	 -H 'Accept: application/json' "
+		+"	 --data-urlencode '$top=5' "
+		+"	 --compressed "
+		+"| jq -r '.d.results[]."
+		+SL-MC-AB-ENTITIES
+		+"FullName'";
 	if not, reply "sorry, curl has failed: ...";
 	reply "the business partners are ...".
 	
 On "obtain metadata":
 	run "curl -sG "
 		+"'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER/$metadata' "
-		+"-H 'APIKey:r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR' "
+		+"-H 'APIKey:APIKEY' "
 		+"-H 'Accept: application/json'   "
 		+"--data-urlencode '$top=5' --compressed "
 		+"| jq -r '.error.message.value'";
@@ -52,8 +112,7 @@ On "obtain metadata":
 #] set service to 's4hanacloud/sap/opu/odata/sap': 
 #]		ok , service is set to 's4hanacloud/sap/opu/odata/sap'.
 
-## audit on : ok.
-#] how many business partners are there: 5 , there are 5 business partners.
+#] set apikey to r7WzrThNCGJJYN8ixUV0o7EJ2dcAakvR.
 
 #] list the business partners:
 #]		the business partners are
@@ -62,6 +121,11 @@ On "obtain metadata":
 #]			Expo technologies Plc ,
 #]			Bechtle AG Kriek street , and
 #]			Inlandskunde DE 80.
+
+#] audit on : ok.
+#] how many business partners are there:  5, there are 5 business partners.
+#] how many sales    orders   are there: 15, there are 15 sales orders.
+#] exit.
 
 #] obtain metadata: System query options '$expand,$filter,$format,$orderby,$skip,$top,$skiptoken,$inlinecount,$select' are not allowed in the requested URI.
 

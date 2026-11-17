@@ -6,7 +6,7 @@ import java.util.ListIterator;
 import java.util.Scanner;
 
 import org.enguage.Enguage;
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.audit.Test;

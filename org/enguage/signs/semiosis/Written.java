@@ -3,7 +3,7 @@ package org.enguage.signs.semiosis;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.signs.sign.Sign;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.symbol.pattern.Pattern;

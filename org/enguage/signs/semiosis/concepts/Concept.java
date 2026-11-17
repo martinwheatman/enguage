@@ -1,4 +1,4 @@
-package org.enguage.signs.repertoires.concepts;
+package org.enguage.signs.semiosis.concepts;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -13,7 +13,7 @@ import java.util.TreeSet;
 
 import org.enguage.Assets;
 import org.enguage.Enguage;
-import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.signs.semiosis.Spoken;
 import org.enguage.signs.semiosis.Written;
 import org.enguage.signs.sign.Sign;

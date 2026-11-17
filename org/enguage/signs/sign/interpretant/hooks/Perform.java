@@ -1,10 +1,10 @@
 package org.enguage.signs.sign.interpretant.hooks;
 
 import org.enguage.Assets;
-import org.enguage.signs.repertoires.Repertoires;
-import org.enguage.signs.repertoires.concepts.Concept;
-import org.enguage.signs.repertoires.concepts.Similarity;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.signs.semiosis.Spoken;
+import org.enguage.signs.semiosis.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Similarity;
 import org.enguage.signs.sign.Sign;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.interpretant.intentions.Reply;

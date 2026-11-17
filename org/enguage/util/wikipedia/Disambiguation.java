@@ -1,7 +1,7 @@
 package org.enguage.util.wikipedia;
 
 import org.enguage.Config;
-import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.signs.semiosis.Written;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;

@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Locale;
 
-import org.enguage.signs.repertoires.concepts.Autoload;
-import org.enguage.signs.repertoires.concepts.Concept;
+import org.enguage.signs.semiosis.concepts.Autoload;
+import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.interpretant.hooks.Run;
 import org.enguage.signs.sign.interpretant.intentions.Reply;

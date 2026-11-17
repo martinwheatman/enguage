@@ -1,4 +1,4 @@
-package org.enguage.signs.repertoires.concepts;
+package org.enguage.signs.semiosis.concepts;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.enguage.Config;
-import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 

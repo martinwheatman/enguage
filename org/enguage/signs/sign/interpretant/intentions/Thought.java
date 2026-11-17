@@ -1,6 +1,6 @@
 package org.enguage.signs.sign.interpretant.intentions;
 
-import org.enguage.signs.repertoires.Repertoires;
+import org.enguage.signs.semiosis.Repertoires;
 import org.enguage.signs.sign.interpretant.Intention;
 import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.signs.sign.symbol.Utterance;
