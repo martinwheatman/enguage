@@ -90,7 +90,7 @@ public class Concept {
 				if (file.endsWith( TEXT_EXT ) ||
 				    file.endsWith( REPT_EXT ) ||
 				    file.endsWith( ENTRY_EXT )   )
-					names.add( (!location.equals(".") ? location+"/" : "")+ file );
+					names.add( (location.equals(".") ? "" : location+"/")+ file );
 				else if (!file.contains( "." ))
 					names.addAll( treeAdd( base, file ));
 		return names;
@@ -159,7 +159,7 @@ public class Concept {
 	public  static final char USECASE_CONNECTOR = ',';
 	private static final char HOTSPOT_PATTERN   = '#';
 	private static final char BOILERPLATE_SPACE = '_';
-	private static final String VARIABLE_ENDING = "~";
+	public  static final String VARIABLE_ENDING = "~";
 	
 	private static boolean matchSign( Strings utt, String sign ) {
 		Strings allBplate = new Strings( sign, HOTSPOT_PATTERN ); // ["to_the_phrase", "reply", ""]
@@ -270,7 +270,11 @@ public class Concept {
 	}
 	public static String loadConceptFile( String name, String from, String to ) {
 		boolean wasLoaded   = true;
-		String  loadedName = to==null ? name : name.replace( from, to );
+		String  loadedName = name;
+		if (to!=null) {
+			loadedName = name.replace( from, to );
+			loadedName = to.charAt( 0 ) + loadedName.substring( 1 );
+		}
 		
 		Variable.set( Assets.NAME, name );
 		Concept.current( loadedName );

@@ -8,7 +8,7 @@ what do i want:      you want another pony.
 i want another pony: yes, i know.
 
 subtitle tidying up:-.
-i don't want anything.
+i don't want anything: ok , you don't want anything.
 want is unlike need: ok, want is unlike need.
 i don't want anything: I don't understand, i don't want anything.
 

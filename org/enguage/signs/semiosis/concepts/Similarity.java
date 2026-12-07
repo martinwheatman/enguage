@@ -36,13 +36,21 @@ public class Similarity {
 				!load( synonym+Concept.USECASE_CONNECTOR+Plural.plural( synonym ),
 				       existing+Concept.USECASE_CONNECTOR+Plural.plural( existing ),  existing, synonym ) &&
 				!load( Plural.plural(  synonym )+Concept.USECASE_CONNECTOR+synonym,
-				       Plural.plural( existing )+Concept.USECASE_CONNECTOR+existing, existing, synonym ))
-				audit.error( "NOT loaded (existing="+ existing +", syn="+ synonym +", "+ Concept.dictionary( existing )+")!" );
-	}	}
+				       Plural.plural( existing )+Concept.USECASE_CONNECTOR+existing, existing, synonym ) &&
+				!load( Concept.dictName(synonym)+Concept.VARIABLE_ENDING, Concept.dictName(existing)+Concept.VARIABLE_ENDING, existing, synonym)
+				)
+			{
+				audit.error( "NOT loaded (existing="+ existing +", syn="+ synonym +", "+ Concept.dictName( existing )+")!" );
+				audit.error( "NOT loaded (     syn="+ synonym +", plu="+ Concept.dictName(existing)+Concept.VARIABLE_ENDING +", "+ Concept.dictName( existing )+")!" );
+		}	}
+		//audit.out();
+	}
 	private  static void autoUnload( String name ) {
 		if (Autoload.unloadConditionally( name ) ||
 			Autoload.unloadConditionally( name+Concept.USECASE_CONNECTOR+Plural.plural( name )) ||
-			Autoload.unloadConditionally( Plural.plural( name )+Concept.USECASE_CONNECTOR+name )) ;
+			Autoload.unloadConditionally( Plural.plural( name )+Concept.USECASE_CONNECTOR+name ) ||
+			Autoload.unloadConditionally( Concept.dictName( name +Concept.VARIABLE_ENDING )))
+		;
 	}
 	public  static Strings perform( Strings cmds ) {
 		// e.g. ["create", "want", "need"]
@@ -80,7 +88,7 @@ public class Similarity {
 	public  static void test( String cmd ) {
 		perform( new Strings( cmd ));
 	}
-	public static void main( String[] args ) {
+	public static void xmain( String[] args ) {
 		Audit.on();
 		test( "create want / need" );
 		test( "save" );
