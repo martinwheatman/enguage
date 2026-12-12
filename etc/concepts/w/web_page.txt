@@ -3,7 +3,7 @@
 ## The URL is set in config.xml as: URLS="<location>:<text>;"
 ## The QUERY phrase is a search term to be added to the URL, see example.
 
-On "get the PHRASE-QUERY web page from LOCATION",
+On "get the PHRASE-QUERY web page from LOCATION":
 	perform "http get QUERY from LOCATION";
 	if not, reply "sorry, this page at LOCATION was not found";
 	set page to ... ;

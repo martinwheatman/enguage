@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 
+import org.enguage.util.audit.Audit;
+
 public class Fs {
 	
 	private Fs() {}
@@ -77,6 +79,7 @@ public class Fs {
 		return value;
 	}
 	public static String stringFromStream( InputStream is ) {
+		if (is == null) return "";
 		//audit.in( "stringFromStream" )
 		String value = "";
 		try {

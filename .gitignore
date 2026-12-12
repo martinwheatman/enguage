@@ -11,5 +11,6 @@ var/
 **.jar
 **.class
 cookies.txt
+headers.txt
 .settings/
 .metadata/

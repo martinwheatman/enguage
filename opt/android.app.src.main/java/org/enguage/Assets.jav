@@ -6,7 +6,7 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 
-import org.enguage.sign.interpretant.Felicity;
+import org.enguage.signs.sign.referent.Felicity;
 import org.enguage.util.Strings;
 
 import java.io.File;
@@ -18,6 +18,8 @@ public class Assets {
 	
 	public  static final String NAME = "assets";
 	public  static final int      ID = 20901783; //Strings.hash( NAME );
+	
+	public  static String type = "Android";
 	
 	private static Activity  context = null; // if null, not on Android
 	public  static Activity  context() {return context;}

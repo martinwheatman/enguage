@@ -13,7 +13,9 @@ public class Assets {
 	
 	public  static final String NAME = "assets";
 	public  static final int      ID = 20901783; //Strings.hash( NAME )
-		
+	
+	public  static String type = "standalone";
+	
 	private static Object    context = null; // if null, not on Android
 	public  static Object    context() {return context;}
 	public  static void      context( Object   activity ) {context = activity;}

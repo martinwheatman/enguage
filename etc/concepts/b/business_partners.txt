@@ -1,7 +1,7 @@
 ## Output switches:
 
 ## Obtain a write token... (not currently used!)
-On "get the csrf token":
+On "get a csrf token":
 	run "curl -sS "
 	  +" -D headers.txt "
 	  +" -o /dev/null "
@@ -125,6 +125,10 @@ On "obtain metadata":
 #] audit on : ok.
 #] how many business partners are there:  5, there are 5 business partners.
 #] how many sales    orders   are there: 15, there are 15 sales orders.
+
+## This seems benign, but doesn't work.
+#] get a csrf token.
+
 #] exit.
 
 #] obtain metadata: System query options '$expand,$filter,$format,$orderby,$skip,$top,$skiptoken,$inlinecount,$select' are not allowed in the requested URI.
