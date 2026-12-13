@@ -55,7 +55,7 @@ On "how many sales orders are there":
 		+ "| jq "
 		+ "| grep SalesOrderType "
 		+ "| wc -l";
-	if not, reply "sorry, curl has failed: ...";
+	if not, reply "sorry, curl has failed";
 	reply "..., there are ... sales orders".
 
 On "how many PHRASE-ENTITIES are there":
@@ -73,7 +73,7 @@ On "how many PHRASE-ENTITIES are there":
 		+ SL-MC-AB-ENTITIES
 		+ "FullName "
 		+ "| wc -l";
-	if not, reply "sorry, curl has failed: ...";
+	if not, reply "sorry, curl has failed";
 	reply "..., there are ... ENTITIES".
 
 On "list the PHRASE-ENTITIES":
@@ -89,7 +89,7 @@ On "list the PHRASE-ENTITIES":
 		+"| jq -r '.d.results[]."
 		+SL-MC-AB-ENTITIES
 		+"FullName'";
-	if not, reply "sorry, curl has failed: ...";
+	if not, reply "sorry, curl has failed";
 	reply "the business partners are ...".
 	
 On "obtain metadata":
@@ -120,11 +120,16 @@ On "obtain metadata":
 #]			Nue tech inc ,
 #]			Expo technologies Plc ,
 #]			Bechtle AG Kriek street , and
-#]			Inlandskunde DE 80.
+#]			Inlandskunde DE 80
+#]		| sorry, curl has failed.
 
 #] audit on : ok.
-#] how many business partners are there:  5, there are 5 business partners.
-#] how many sales    orders   are there: 15, there are 15 sales orders.
+#] how many business partners are there:
+#] 		  5, there are 5 business partners
+#]		| 0, there are 0 business partners.
+#] how many sales    orders   are there:
+#]		  15, there are 15 sales orders
+#]		|  0, there are  0 sales orders.
 
 ## This seems benign, but doesn't work.
 #] get a csrf token.
