@@ -5,7 +5,7 @@ sbin/connected.sh
 etc/test/connected.txt
 etc/rpts/connected_to.txt
 etc/data
-selftest/uid
+selftest/
 variable
 var/
 **.jar

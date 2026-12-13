@@ -90,7 +90,7 @@ ${ANDLIBS}/anduage.jar: ${TMP} ${MANIFEST} lib
 	rm -rf ${TMP}
 
 clean:
-	rm -f bin/swing cookies.txt
+	rm -f bin/swing cookies.txt headers.txt
 	(cd opt/swing;   make clean)
 	(cd opt/flatpak; make clean)
 	(cd opt/snapcraft; snapcraft clean; rm -f enguage.tgz enguage_*.snap)
