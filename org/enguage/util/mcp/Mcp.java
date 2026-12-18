@@ -156,6 +156,8 @@ public class Mcp {
 		return w;
 	}
 	private static Object rpc( String server, String method, Object params ) throws IOException {
+		if (env( "ENGUAGE_MCP_DEBUG", null ) != null) // see exactly what is sent
+			System.err.println( "mcp> "+ server +" "+ method +" "+ Json.str( params ));
 		Object result = wire( server ).rpc( method, params );
 		if (mode.equals( "record" )) Wire.record( server, method, params, result );
 		return result;

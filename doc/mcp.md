@@ -49,3 +49,6 @@ exactly as written. "it", "the first one" and so on refer to the last result.
 `etc/test/mcp.txt` runs offline: "set mcp mode to replay" answers every call from
 `etc/test/mcp/SERVER.json`, and "what did you just call" asserts the call that was made.
 "set mcp mode to record" writes that file from a live server.
+
+Set `ENGUAGE_MCP_DEBUG=1` to print each request to a server, with its arguments, on
+standard error.

@@ -41,6 +41,11 @@ use demo add note with text feed the cat and tags home and pets and pinned:
 go ahead: ok, note added with 2 tags.
 how many calls have you made: ok, 6.
 
+echo One value in quotes is kept as written, and joining words are dropped:-.
+use demo add note with text "Feed the Cat" and with pinned:
+	ok, add note with text Feed the Cat and pinned true, shall i go ahead.
+cancel: ok, cancelled.
+
 echo It means the last thing mentioned:-.
 use demo list notes: ok, 2 notes, buy milk and call mum.
 use demo set colour with id the first one with colour green:
