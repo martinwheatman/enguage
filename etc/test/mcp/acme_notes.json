@@ -1,0 +1,6 @@
+[
+{"method": "tools/list", "params": {}, "result": {"tools": [{"annotations": {"readOnlyHint": true}, "description": "Lists notes.", "inputSchema": {"properties": {}, "type": "object"}, "name": "acme--list-notes"}, {"annotations": {"readOnlyHint": true}, "description": "Runs a search.", "inputSchema": {"properties": {}, "type": "object"}, "name": "get_run"}, {"annotations": {"readOnlyHint": true}, "description": "Gets the items a run produced.", "inputSchema": {"properties": {"datasetId": {"type": "string"}}, "required": ["datasetId"], "type": "object"}, "name": "get_items"}]}},
+{"method": "tools/call", "params": {"arguments": {}, "name": "acme--list-notes"}, "result": {"structuredContent": {"notes": [{"id": "a1", "title": "hello"}]}}},
+{"method": "tools/call", "params": {"arguments": {}, "name": "get_run"}, "result": {"structuredContent": {"defaultDatasetId": "d9", "runId": "r1", "status": "SUCCEEDED"}}},
+{"method": "tools/call", "params": {"arguments": {"datasetId": "d9"}, "name": "get_items"}, "result": {"structuredContent": {"items": [{"title": "The Queen"}, {"title": "Queen (band)"}]}}}
+]

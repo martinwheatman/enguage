@@ -100,6 +100,7 @@ public class Concept {
 		Strings names = new Strings();
 		names.addAll( treeAdd( ro(RPTS), "." ));
 		names.addAll( treeAdd( ro(DICT), "." ));
+		names.addAll( treeAdd( rwRpts(), "." )); // repertoires written at runtime, e.g. rpts/mcp/
 
 		String[] array = new String[ names.size() ];
 		return names.toArray( array );
