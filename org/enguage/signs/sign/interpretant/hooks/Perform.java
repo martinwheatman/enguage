@@ -21,6 +21,7 @@ import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
 import org.enguage.util.html.Extract;
 import org.enguage.util.html.Http;
+import org.enguage.util.mcp.Mcp;
 import org.enguage.util.objectspace.Numeric;
 import org.enguage.util.objectspace.Temporal;
 import org.enguage.util.objectspace.Variable;
@@ -58,6 +59,7 @@ public class Perform {
 			String  type = a.remove( 0 );
 			switch (Strings.hash( type )) {
 				case Run        .ID: return         Run.perform(                     a  );
+				case Mcp        .ID: return         Mcp.perform(                     a  );
 				case Item       .ID: return        Item.perform( Attribute.expand23( a ));
 				case Link       .ID: return        Link.perform(                     a  );
 				case Http       .ID: return        Http.perform(                     a  );
