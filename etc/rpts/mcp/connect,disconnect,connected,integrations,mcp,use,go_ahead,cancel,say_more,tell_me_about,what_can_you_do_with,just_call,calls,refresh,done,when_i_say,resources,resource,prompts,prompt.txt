@@ -4,6 +4,7 @@
 # Each sign hands one command to org.enguage.util.mcp.Mcp, which answers
 # in words.  The "use SERVER TOOL ..." signs for a connected server are
 # generated into the writable rpts/mcp/SERVER.txt when it is connected.
+# A server may have a name of several words, e.g. "connect acme notes".
 
 On "set mcp mode to MODE":
 	perform "mcp mode MODE";
@@ -20,7 +21,7 @@ On "search integrations for PHRASE-WORDS":
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "connect SERVER":
+On "connect PHRASE-SERVER":
 	perform "mcp connect SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
@@ -30,7 +31,7 @@ On "done":
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "disconnect SERVER":
+On "disconnect PHRASE-SERVER":
 	perform "mcp disconnect SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
@@ -40,13 +41,13 @@ On "what is connected":
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "what can you do with SERVER":
+On "what can you do with PHRASE-SERVER":
 	perform "mcp tools SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "tell me about SERVER PHRASE-TOOL":
-	perform "mcp describe SERVER TOOL";
+On "tell me about PHRASE-WHAT":
+	perform "mcp describe WHAT";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
@@ -75,33 +76,33 @@ On "how many calls have you made":
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "refresh SERVER":
+On "refresh PHRASE-SERVER":
 	perform "mcp refresh SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "what resources does SERVER have":
+On "what resources does PHRASE-SERVER have":
 	perform "mcp resources SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "read SERVER resource PHRASE-NAME":
+On "read PHRASE-SERVER resource PHRASE-NAME":
 	perform "mcp read SERVER NAME";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "what prompts does SERVER have":
+On "what prompts does PHRASE-SERVER have":
 	perform "mcp prompts SERVER";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "get SERVER prompt PHRASE-NAME":
+On "get PHRASE-SERVER prompt PHRASE-NAME":
 	perform "mcp prompt SERVER NAME";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
-On "use SERVER PHRASE-REST":
-	perform "mcp hint SERVER";
+On "use PHRASE-REST":
+	perform "mcp hint REST";
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
