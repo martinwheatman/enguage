@@ -1,0 +1,92 @@
+# Model Context Protocol - see etc/rpts/mcp/ and org/enguage/util/mcp/
+# Everything here is replayed from etc/test/mcp/*.json: no network, no side effects.
+# "demo" is a made-up notes server.
+set mcp mode to replay: ok.
+disconnect demo: ok, demo is disconnected | sorry, demo is not connected.
+
+echo Connecting and finding out what is there:-.
+use demo list notes: sorry, demo is not connected.
+connect demo: ok, demo is connected, it has 6 tools.
+what is connected: ok, demo.
+what can you do with demo:
+	ok, demo can list notes, get note, search notes, add note, set colour, and delete note.
+tell me about demo add note:
+	ok, add note, Adds a new note, it needs text, it can take pinned and tags.
+use demo frobnicate: sorry, demo has no such tool, say what can you do with demo.
+
+echo Reading:-.
+use demo list notes: ok, 2 notes, buy milk and call mum.
+what did you just call: ok, demo list notes.
+use demo get note with id the second one:
+	ok, title call mum, body ring her on sunday.
+what did you just call: ok, demo get note with id n2.
+how many calls have you made: ok, 2.
+
+echo One unnamed argument, a number, and a long list:-.
+use demo search notes with milk:
+	ok, 7 notes, milk, oat milk, milk bottles, milkshake, milk float, and 2 more.
+say more: ok, milky way and soya milk.
+use demo search notes with query milk and limit 1: ok, 1 note, milk.
+use demo search notes with query unicorns: ok, no notes.
+
+echo Nothing that acts is sent until it is agreed:-.
+how many calls have you made: ok, 5.
+use demo add note with feed the cat: ok, add note with text feed the cat, shall i go ahead.
+how many calls have you made: ok, 5.
+cancel: ok, cancelled.
+go ahead: sorry, there is nothing to go ahead with.
+how many calls have you made: ok, 5.
+use demo add note with text feed the cat and tags home and pets and pinned:
+	ok, add note with text feed the cat and tags home and pets and pinned true, shall i go ahead.
+go ahead: ok, note added with 2 tags.
+how many calls have you made: ok, 6.
+
+echo It means the last thing mentioned:-.
+use demo list notes: ok, 2 notes, buy milk and call mum.
+use demo set colour with id the first one with colour green:
+	ok, set colour with id n1 and colour green, shall i go ahead.
+go ahead: ok, colour set.
+use demo delete note with id it: ok, delete note with id n1, shall i go ahead.
+go ahead: ok, deleted.
+what did you just call: ok, demo delete note with id n1.
+
+echo A call that cannot be made never reaches the server:-.
+how many calls have you made: ok, 9.
+use demo add note: sorry, add note needs text.
+use demo set colour with id it with colour purple: sorry, colour must be one of red, green, and blue.
+use demo search notes with query milk and limit lots: sorry, limit must be a number.
+how many calls have you made: ok, 9.
+
+echo Errors from the server are said, not swallowed:-.
+use demo delete note with id n9: ok, delete note with id n9, shall i go ahead.
+go ahead: sorry, no such note n9.
+use demo search notes with query cheese: sorry, no recording for demo search notes.
+
+echo Shortcuts are ordinary signs:-.
+when i say jot phrase variable what use demo add note with text what: ok.
+jot feed the cat: ok, add note with text feed the cat, shall i go ahead.
+go ahead: ok, note added.
+
+echo A pack of shortcuts ships with a server:-.
+what notes does demo have: ok, 2 notes, buy milk and call mum.
+tell demo to remember feed the cat: ok, add note with text feed the cat, shall i go ahead.
+cancel: ok, cancelled.
+
+echo Resources and prompts:-.
+what resources does demo have: ok, house rules.
+read demo resource house rules: ok, notes are private, keep them short.
+what prompts does demo have: ok, daily review.
+get demo prompt daily review: ok, read each note and decide what to do today.
+
+echo The server changes its tools:-.
+set mcp mode to replay changed: ok.
+refresh demo: ok, demo has changed add note, added archive note, and removed delete note.
+use demo delete note with id n1: sorry, demo has no such tool, say what can you do with demo.
+use demo add note with text feed the cat: sorry, add note needs folder.
+
+echo Finding and removing integrations:-.
+set mcp mode to replay: ok.
+search integrations for notes: ok, 2 integrations, notes and jotter.
+disconnect demo: ok, demo is disconnected.
+what is connected: sorry, nothing is connected.
+use demo list notes: sorry, demo is not connected.
