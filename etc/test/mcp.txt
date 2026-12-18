@@ -98,12 +98,12 @@ search integrations for notes:
 	ok, 4 integrations, notes trends mcp, acme notes, someone notes mcp, and notes, 1 more only runs on your own computer.
 tell me about notes trends mcp: ok, How often each note is read, A key is needed, it needs a key.
 
-echo A server can have a name of several words:-.
+echo A server can have a name of several words, and its tools awkward names (here acme--list-notes):-.
 connect acme notes: ok, acme notes is connected, it has 1 tool.
 what is connected: ok, acme notes and demo.
-what can you do with acme notes: ok, acme notes can list notes.
-use acme notes list notes: ok, 1 note, hello.
-what did you just call: ok, acme notes list notes.
+what can you do with acme notes: ok, acme notes can acme list notes.
+use acme notes acme list notes: ok, 1 note, hello.
+what did you just call: ok, acme notes acme list notes.
 disconnect acme notes: ok, acme notes is disconnected.
 disconnect demo: ok, demo is disconnected.
 what is connected: sorry, nothing is connected.
