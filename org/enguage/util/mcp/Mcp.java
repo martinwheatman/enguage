@@ -117,7 +117,9 @@ public class Mcp {
 	private static void remember( String server, Object entry ) {
 		File f = new File( root(), "servers.json" );
 		Map<String,Object> d = f.exists() ? Json.map( Json.parse( Fs.stringFromFile( f.getPath()))) : Json.obj();
-		d.put( server, entry );
+		Map<String,Object> merged = Json.map( d.get( server )); // keep a key or client id added by hand
+		merged.putAll( Json.map( entry ));
+		d.put( server, merged );
 		root().mkdirs();
 		Fs.stringToFile( f.getPath(), Json.str( d ));
 	}
@@ -199,12 +201,13 @@ public class Mcp {
 		checked.add( server );
 		return tools;
 	}
+	private static String count( int n, String what ) {return n +" "+ what + (n == 1 ? "" : "s");}
 	private static String connect( String server ) throws IOException {
 		if (!mode.equals( "replay" ) && settings( server ) == null)
 			return "sorry, "+ server +" is new to me, say search integrations for "+ server;
 		forget( server );
 		try {
-			return "ok, "+ server +" is connected, it has "+ generate( server ).size() +" tools";
+			return "ok, "+ server +" is connected, it has "+ count( generate( server ).size(), "tool" );
 		} catch (Wire.Unauthorized u) {
 			Auth.begin( server, Json.text( settings( server ), "url" ), u.challenge );
 			awaiting = server;
@@ -221,7 +224,7 @@ public class Mcp {
 		awaiting = null;
 		if (!p.equals( "ok" )) return p.isEmpty() ? "sorry, sign in failed" : p;
 		forget( server );
-		return "ok, "+ server +" is connected, it has "+ generate( server ).size() +" tools";
+		return "ok, "+ server +" is connected, it has "+ count( generate( server ).size(), "tool" );
 	}
 	private static String disconnect( String server ) {
 		if (!contractFile( server ).exists()) return "sorry, "+ server +" is not connected";
@@ -311,28 +314,68 @@ public class Mcp {
 	}
 	/** look servers up in the public MCP registry; what is found can then be connected by name */
 	private static String search( String words ) throws IOException {
-		Object found;
+		List<Object> found = new ArrayList<>();
 		if (mode.equals( "replay" ))
-			found = new Wire.Replay( "registry", variant ).rpc( "search", Json.obj( "query", words ));
+			found = Json.list( Json.at( new Wire.Replay( "registry", variant ).rpc( "search", Json.obj( "query", words )), "servers" ));
 		else {
-			HttpURLConnection c = (HttpURLConnection)new URL( env( "ENGUAGE_MCP_REGISTRY",
-					"https://registry.modelcontextprotocol.io/v0/servers" ) +"?limit=30&search="+ URLEncoder.encode( words, "UTF-8" )).openConnection();
-			c.setConnectTimeout( 15000 ); c.setReadTimeout( 15000 );
-			if (c.getResponseCode() != 200) throw new IOException( "the registry is not answering" );
-			found = Json.parse( Wire.slurp( c.getInputStream()));
-			if (mode.equals( "record" )) Wire.record( "registry", "search", Json.obj( "query", words ), found );
+			String cursor = "";
+			for (int page = 0; page < 5; page++) { // ponytail: 500 entries is plenty to read out
+				HttpURLConnection c = (HttpURLConnection)new URL( env( "ENGUAGE_MCP_REGISTRY",
+						"https://registry.modelcontextprotocol.io/v0/servers" ) +"?version=latest&limit=100&search="+ URLEncoder.encode( words, "UTF-8" )
+						+ (cursor.isEmpty() ? "" : "&cursor="+ URLEncoder.encode( cursor, "UTF-8" ))).openConnection();
+				c.setConnectTimeout( 15000 ); c.setReadTimeout( 15000 );
+				if (c.getResponseCode() != 200) throw new IOException( "the registry is not answering" );
+				Object reply = Json.parse( Wire.slurp( c.getInputStream()));
+				found.addAll( Json.list( Json.at( reply, "servers" )));
+				cursor = Json.text( reply, "metadata", "nextCursor" );
+				if (cursor.isEmpty()) break;
+			}
+			if (mode.equals( "record" )) Wire.record( "registry", "search", Json.obj( "query", words ), Json.obj( "servers", found ));
 		}
 		List<String> names = new ArrayList<>();
-		for (Object e : Json.list( Json.at( found, "servers" ))) {
+		int local = 0;
+		for (Object e : found) {
 			Object s = Json.at( e, "server" ) == null ? e : Json.at( e, "server" );
 			String url = Json.text( s, "remotes", 0, "url" ), full = Json.text( s, "name" );
-			String name = Speak.norm( full.substring( full.lastIndexOf( '/' ) + 1 ).replaceAll( "(?i)[-_]?mcp([-_]server)?$", "" ));
-			if (url.isEmpty() || name.isEmpty() || names.contains( name )) continue; // only ones we can reach by url
-			if (directory().get( name ) == null) remember( name, Json.obj( "url", url ));
+			if (full.isEmpty()) continue;
+			if (url.isEmpty()) {local++; continue;} // it has no address: it only runs on one's own machine
+			// a name to say: its title, else publisher and repository - never the repository alone,
+			// as "wikipedia" from ai.trendsmcp/wikipedia would pass for Wikipedia itself
+			String owner = full.contains( "/" ) ? full.substring( 0, full.indexOf( '/' )) : "";
+			owner = Speak.spoken( owner.substring( owner.lastIndexOf( '.' ) + 1 ), null );
+			String repo  = Speak.spoken( full.substring( full.indexOf( '/' ) + 1 ), null );
+			String title = Speak.spoken( Json.text( s, "title" ).split( "[:(|]" )[ 0 ], null );
+			String name  = title.isEmpty() || title.split( " " ).length > 5 ? (owner +" "+ repo).trim() : title;
+			if (names.contains( name ) || KNOWN.contains( "\""+ id( name ) +"\"" )) name = (owner +" "+ name).trim();
+			if (names.contains( name )) continue; // an older version of one already listed
+			boolean key = false;
+			for (Object h : Json.list( Json.at( s, "remotes", 0, "headers" ))) key |= Boolean.TRUE.equals( Json.at( h, "isRequired" ));
+			remember( id( name ), Json.obj( "url", url, "registry", full, "description", Json.text( s, "description" ), "needs_key", key ));
 			names.add( name );
 		}
-		return names.isEmpty() ? "sorry, i found no integrations for "+ words
-		                       : "ok, "+ names.size() +" integrations, "+ Speak.join( names );
+		String also = local == 0 ? "" : ", "+ local +" more only "+ (local == 1 ? "runs" : "run") +" on your own computer";
+		if (names.isEmpty()) return "sorry, i found no integrations for "+ words + also;
+		String list = Speak.join( names );
+		session.more = "";
+		if (names.size() > Speak.LIST_CAP) {
+			session.more = Speak.join( names.subList( Speak.LIST_CAP, names.size()));
+			list = String.join( ", ", names.subList( 0, Speak.LIST_CAP )) +", and "+ (names.size() - Speak.LIST_CAP) +" more";
+		}
+		return "ok, "+ names.size() +" integrations, "+ list + also;
+	}
+	/** "faceabot wikipedia" => faceabot_wikipedia: one word for files, concepts and signs */
+	static String id( String name ) {
+		return name.trim().toLowerCase().replaceAll( "[^a-z0-9]+", "_" ).replaceAll( "^_|_$", "" );
+	}
+	private static boolean known( String server ) {
+		return contractFile( server ).exists() || directory().get( server ) != null
+				|| (mode.equals( "replay" ) && Wire.fixture( server + variant ).exists());
+	}
+	/** the server named at the start of these words: the longest known one, else the first word */
+	private static int serverWords( List<String> w, int from ) {
+		for (int n = w.size(); n > from; n--)
+			if (known( id( String.join( " ", w.subList( from, n ))))) return n - from;
+		return Math.min( 1, w.size() - from );
 	}
 
 	// ---------------------------------------------------------------- perform
@@ -353,12 +396,15 @@ public class Mcp {
 	public static Strings perform( Strings a ) {
 		List<String> w = words( a );
 		String cmd    = w.isEmpty()   ? "" : w.get( 0 );
-		String server = w.size() > 1 ? w.get( 1 ).toLowerCase() : "";
+		boolean whole = Arrays.asList( "connect", "disconnect", "refresh", "tools", "resources", "prompts" ).contains( cmd );
+		int n = whole ? w.size() - 1 : serverWords( w, 1 ); // how many words name the server
+		String server = n < 1 ? "" : id( String.join( " ", w.subList( 1, 1 + n )));
+		int next = 1 + Math.max( n, 0 );                    // where the rest begins
 		String reply;
 		try {
 			switch (cmd) {
 				case "mode":
-					mode = server; variant = w.size() > 2 ? "-"+ w.get( 2 ) : "";
+					mode = w.size() > 1 ? w.get( 1 ) : "live"; variant = w.size() > 2 ? "-"+ w.get( 2 ) : "";
 					for (String s : new ArrayList<>( wires.keySet())) forget( s );
 					contracts.clear(); journal.clear(); checked.clear(); session.items.clear();
 					pending = null; awaiting = null;
@@ -370,7 +416,7 @@ public class Mcp {
 				case "disconnect": reply = disconnect( server ); break;
 				case "refresh":    reply = refresh( server ); break;
 				case "servers":
-					reply = connected().isEmpty() ? "sorry, nothing is connected" : "ok, "+ Speak.join( connected());
+					reply = connected().isEmpty() ? "sorry, nothing is connected" : "ok, "+ Speak.join( connected()).replace( '_', ' ' );
 					break;
 				case "tools": {
 					List<String> names = new ArrayList<>();
@@ -380,11 +426,15 @@ public class Mcp {
 					break;
 				}
 				case "describe": {
-					Object t = tool( server, rest( w, 2 ));
-					reply = t == null ? "sorry, "+ server +" has no "+ rest( w, 2 ) : "ok, "+ Speak.describe( t, server );
+					Object t = tool( server, rest( w, next )), entry = directory().get( id( rest( w, 1 )));
+					if (t != null) reply = "ok, "+ Speak.describe( t, server );
+					else if (entry != null && !Json.text( entry, "description" ).isEmpty()) // an integration, not a tool
+						reply = "ok, "+ Speak.say( Json.text( entry, "description" ))
+								+ (Boolean.TRUE.equals( Json.at( entry, "needs_key" )) ? ", it needs a key" : "");
+					else reply = "sorry, "+ server +" has no "+ rest( w, next );
 					break;
 				}
-				case "call":      reply = call( server, w.size() > 2 ? w.get( 2 ) : "", rest( w, 3 )); break;
+				case "call":      reply = call( server, w.size() > next ? w.get( next ) : "", rest( w, next + 1 )); break;
 				case "confirm":   reply = confirm(); break;
 				case "cancel":
 					reply = pending == null ? "sorry, there is nothing to cancel" : "ok, cancelled";
@@ -395,13 +445,13 @@ public class Mcp {
 					session.more = "";
 					break;
 				case "journal":
-					if (server.equals( "count" )) reply = "ok, "+ journal.size();
+					if (w.contains( "count" )) reply = "ok, "+ journal.size();
 					else reply = journal.isEmpty() ? "sorry, nothing has been called" : "ok, "+ journal.get( journal.size() - 1 );
 					break;
 				case "resources": reply = named( server, "resources/list", "resources", "resources" ); break;
 				case "prompts":   reply = named( server, "prompts/list",   "prompts",   "prompts"   ); break;
-				case "read":      reply = read(   server, rest( w, 2 )); break;
-				case "prompt":    reply = prompt( server, rest( w, 2 )); break;
+				case "read":      reply = read(   server, rest( w, next )); break;
+				case "prompt":    reply = prompt( server, rest( w, next )); break;
 				case "hint": // "use SERVER ..." matched nothing more specific
 					reply = contractFile( server ).exists()
 							? "sorry, "+ server +" has no such tool, say what can you do with "+ server
@@ -414,6 +464,7 @@ public class Mcp {
 		} catch (IOException|IllegalArgumentException e) {
 			reply = "sorry, "+ Speak.say( e.getMessage() == null ? "that did not work" : e.getMessage());
 		}
-		return new Strings( reply );
+		// a server is one word to the machinery and several to the listener
+		return new Strings( server.contains( "_" ) ? reply.replace( server, server.replace( '_', ' ' )) : reply );
 	}
 }

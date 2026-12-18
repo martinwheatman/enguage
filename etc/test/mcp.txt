@@ -3,6 +3,7 @@
 # "demo" is a made-up notes server.
 set mcp mode to replay: ok.
 disconnect demo: ok, demo is disconnected | sorry, demo is not connected.
+disconnect acme notes: ok, acme notes is disconnected | sorry, acme notes is not connected.
 
 echo Connecting and finding out what is there:-.
 use demo list notes: sorry, demo is not connected.
@@ -91,7 +92,17 @@ use demo add note with text feed the cat: sorry, add note needs folder.
 
 echo Finding and removing integrations:-.
 set mcp mode to replay: ok.
-search integrations for notes: ok, 2 integrations, notes and jotter.
+search integrations for notes:
+	ok, 4 integrations, notes trends mcp, acme notes, someone notes mcp, and notes, 1 more only runs on your own computer.
+tell me about notes trends mcp: ok, How often each note is read, A key is needed, it needs a key.
+
+echo A server can have a name of several words:-.
+connect acme notes: ok, acme notes is connected, it has 1 tool.
+what is connected: ok, acme notes and demo.
+what can you do with acme notes: ok, acme notes can list notes.
+use acme notes list notes: ok, 1 note, hello.
+what did you just call: ok, acme notes list notes.
+disconnect acme notes: ok, acme notes is disconnected.
 disconnect demo: ok, demo is disconnected.
 what is connected: sorry, nothing is connected.
 use demo list notes: sorry, demo is not connected.

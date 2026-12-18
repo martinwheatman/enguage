@@ -21,7 +21,10 @@ public class Speak {
 		String s = name.replaceAll( "([a-z0-9])([A-Z])", "$1 $2" )
 		               .replaceAll( "[^A-Za-z0-9]+", " " )
 		               .trim().toLowerCase();
-		if (server != null && s.startsWith( server +" " )) s = s.substring( server.length() + 1 );
+		if (server != null) { // faceabot_wikipedia is said "faceabot wikipedia"
+			String said = server.replace( '_', ' ' );
+			if (s.startsWith( said +" " )) s = s.substring( said.length() + 1 );
+		}
 		return s;
 	}
 	/** for comparing identifiers however they were tokenised */
@@ -271,7 +274,7 @@ public class Speak {
 		for (Object t : tools) {
 			String name = spoken( Json.text( t, "name" ), server ), id = ident( Json.text( t, "name" ));
 			for (String var : new String[]{ " with QUOTED-ARGS", " with PHRASE-ARGS", "" })
-				sb.append( "On \"use "+ server +" "+ name + var +"\":\n" )
+				sb.append( "On \"use "+ server.replace( '_', ' ' ) +" "+ name + var +"\":\n" )
 				  .append( "\tperform \"mcp call "+ server +" "+ id + (var.isEmpty() ? "" : " ARGS") +"\";\n" )
 				  .append( "\tif not, reply \"sorry, ...\";\n" )
 				  .append( "\treply \"ok, ...\".\n\n" );

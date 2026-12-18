@@ -1,0 +1,4 @@
+[
+{"method": "tools/list", "params": {}, "result": {"tools": [{"annotations": {"readOnlyHint": true}, "description": "Lists notes.", "inputSchema": {"properties": {}, "type": "object"}, "name": "list_notes"}]}},
+{"method": "tools/call", "params": {"arguments": {}, "name": "list_notes"}, "result": {"structuredContent": {"notes": [{"id": "a1", "title": "hello"}]}}}
+]

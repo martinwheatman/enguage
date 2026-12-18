@@ -102,6 +102,8 @@ public abstract class Wire {
 			if (!token.isEmpty()) c.setRequestProperty( "Authorization", "Bearer "+ token );
 			if (session  != null) c.setRequestProperty( "Mcp-Session-Id", session );
 			if (protocol != null) c.setRequestProperty( "MCP-Protocol-Version", protocol );
+			for (Map.Entry<String,Object> h : Json.map( Json.at( Mcp.settings( server ), "headers" )).entrySet())
+				c.setRequestProperty( h.getKey(), String.valueOf( h.getValue())); // e.g. a key the provider issued
 			try (OutputStream os = c.getOutputStream()) {
 				os.write( request( method, params, note ).getBytes( StandardCharsets.UTF_8 ));
 			}
