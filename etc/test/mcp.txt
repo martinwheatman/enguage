@@ -13,6 +13,8 @@ what can you do with demo:
 	ok, demo can list notes, get note, search notes, add note, set colour, and delete note.
 tell me about demo add note:
 	ok, add note, Adds a new note, it needs text, it can take pinned and tags.
+tell me about demo frobnicate:
+	sorry, demo has no frobnicate, it can list notes, get note, search notes, add note, set colour, and delete note.
 use demo frobnicate: sorry, demo has no such tool, say what can you do with demo.
 
 echo Reading:-.
