@@ -126,7 +126,7 @@ public class Speak {
 						if (same) {found = p; len = pw.length;}
 				}	}
 			if (found != null) {
-				if (current != null) raw.put( current, value.toString().replaceAll( "[\\s,]*\\b(and|with)?$", "" ).trim());
+				if (current != null) raw.put( current, tidy( value.toString()));
 				current = found;
 				value.setLength( 0 );
 				i += len - 1;
@@ -138,7 +138,7 @@ public class Speak {
 				}
 				value.append( value.length() > 0 ? " " : "" ).append( words[ i ]);
 		}	}
-		if (current != null) raw.put( current, value.toString().replaceAll( "[\\s,]*\\b(and|with)?$", "" ).trim());
+		if (current != null) raw.put( current, tidy( value.toString()));
 
 		List<String> missing = new ArrayList<>();
 		for (Object r : required) if (!raw.containsKey( r.toString())) missing.add( spoken( r.toString(), null ));
@@ -149,6 +149,12 @@ public class Speak {
 		for (Map.Entry<String,String> e : raw.entrySet())
 			out.put( e.getKey(), convert( e.getKey(), props.get( e.getKey()), e.getValue(), s ));
 		return out;
+	}
+	/** a value as collected: drop the joining words after it, and quotes put round it alone */
+	private static String tidy( String v ) {
+		v = v.replaceAll( "([\\s,]+|\\b(and|with)\\b)+$", "" ).trim();
+		if (v.length() > 1 && v.startsWith( "\"" ) && v.endsWith( "\"" )) v = v.substring( 1, v.length() - 1 );
+		return v;
 	}
 	private static String names( Iterable<String> props ) {
 		List<String> l = new ArrayList<>();
