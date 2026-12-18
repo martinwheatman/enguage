@@ -199,7 +199,7 @@ public abstract class Wire {
 				}
 			if (method.endsWith( "/list" )) return Json.obj(); // nothing recorded = nothing offered
 			throw new IOException( "no recording for "+ server +" "+
-					(method.equals( "tools/call" ) ? Json.text( params, "name" ) : method));
+					(method.equals( "tools/call" ) ? Speak.spoken( Json.text( params, "name" ), null ) : method));
 	}	}
 
 	// -- fixtures

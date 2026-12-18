@@ -33,7 +33,7 @@ public class Speak {
 	}
 	/** an identifier that survives being written in a repertoire */
 	public static String ident( String name ) {
-		return name.replaceAll( "[^A-Za-z0-9]", "_" );
+		return name.replaceAll( "[^A-Za-z0-9]+", "_" ); // one underscore: the engine breaks a word at two
 	}
 	/** text that can be read aloud and passed back through the engine */
 	public static String say( String text ) {
