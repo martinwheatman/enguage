@@ -1,0 +1,3 @@
+# Shortcuts for the made-up demo server used by etc/test/mcp.txt
+On "what notes does demo have", use demo list notes.
+On "tell demo to remember PHRASE-WHAT", use demo add note with text WHAT.
