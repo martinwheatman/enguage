@@ -99,11 +99,16 @@ search integrations for notes:
 tell me about notes trends mcp: ok, How often each note is read, A key is needed, it needs a key.
 
 echo A server can have a name of several words, and its tools awkward names (here acme--list-notes):-.
-connect acme notes: ok, acme notes is connected, it has 1 tool.
+connect acme notes: ok, acme notes is connected, it has 3 tools.
 what is connected: ok, acme notes and demo.
-what can you do with acme notes: ok, acme notes can acme list notes.
+what can you do with acme notes: ok, acme notes can acme list notes, get run, and get items.
 use acme notes acme list notes: ok, 1 note, hello.
 what did you just call: ok, acme notes acme list notes.
+
+echo It is taken from the matching field of the last result - the dataset, not the run:-.
+use acme notes get run: ok, status SUCCEEDED.
+use acme notes get items with dataset id it: ok, 2 items, The Queen and Queen band.
+what did you just call: ok, acme notes get items with dataset id d9.
 disconnect acme notes: ok, acme notes is disconnected.
 disconnect demo: ok, demo is disconnected.
 what is connected: sorry, nothing is connected.
