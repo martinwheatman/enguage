@@ -66,12 +66,21 @@ public class Mcp {
 		private static final List<String> ORDINALS = Arrays.asList(
 				"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth" );
 
-		/** a spoken reference => the identifier it stands for; anything else is returned as given */
-		public String resolve( String said ) {
+		public final Map<String,String> fields = new HashMap<>(); // of the last single thing: runid -> r1
+
+		/** a spoken reference => the identifier it stands for; anything else is returned as given.
+		 *  "it" for a parameter the last result had a field for means that field: after a run
+		 *  that returned a datasetId, "dataset id it" is that dataset, not the run.
+		 */
+		public String resolve( String said, String param ) {
 			String v = said.toLowerCase().replaceAll( "^(the|number) | one$", "" ).trim();
 			int n = -1;
-			if (v.matches( "it|that|this" )) n = focus >= 0 ? focus : items.size() == 1 ? 0 : -2;
-			else if (ORDINALS.contains( v )) n = ORDINALS.indexOf( v );
+			if (v.matches( "it|that|this" )) {
+				String want = Speak.norm( param );
+				for (Map.Entry<String,String> f : fields.entrySet())
+					if (f.getKey().equals( want ) || (want.length() > 2 && f.getKey().endsWith( want ))) return f.getValue();
+				n = focus >= 0 ? focus : items.size() == 1 ? 0 : -2;
+			} else if (ORDINALS.contains( v )) n = ORDINALS.indexOf( v );
 			else if (v.equals( "last" ))     n = items.size() - 1;
 			else if (v.matches( "\\d+" ) && said.toLowerCase().startsWith( "number" )) n = Integer.parseInt( v ) - 1;
 			else { // by what it was called, if that picks out exactly one
@@ -406,7 +415,7 @@ public class Mcp {
 				case "mode":
 					mode = w.size() > 1 ? w.get( 1 ) : "live"; variant = w.size() > 2 ? "-"+ w.get( 2 ) : "";
 					for (String s : new ArrayList<>( wires.keySet())) forget( s );
-					contracts.clear(); journal.clear(); checked.clear(); session.items.clear();
+					contracts.clear(); journal.clear(); checked.clear(); session.items.clear(); session.fields.clear();
 					pending = null; awaiting = null;
 					reply = "ok";
 					break;

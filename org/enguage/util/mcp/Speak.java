@@ -102,7 +102,7 @@ public class Speak {
 			catch (IllegalArgumentException e) {
 				throw new IllegalArgumentException( spoken( prop, null ) +" cannot be spoken" );
 			}
-		if (idLike( prop )) return s.resolve( value );
+		if (idLike( prop )) return s.resolve( value, prop );
 		if (addressLike( prop, schema ) && !value.contains( "@" )) return s.address( value );
 		return value;
 	}
@@ -217,6 +217,7 @@ public class Speak {
 	}
 	private static String list( String noun, List<Object> items, Mcp.Session s ) {
 		s.items.clear();
+		s.fields.clear();
 		List<String> labels = new ArrayList<>();
 		for (Object i : items) {
 			s.items.add( new String[]{ id( i ), label( i )});
@@ -257,6 +258,9 @@ public class Speak {
 			s.items.clear();
 			s.items.add( new String[]{ id( m ), label( m )});
 			s.focus = 0;
+			s.fields.clear();
+			for (Map.Entry<String,Object> e : m.entrySet())
+				if (e.getValue() instanceof String || e.getValue() instanceof Number) s.fields.put( norm( e.getKey()), e.getValue().toString());
 			List<String> fields = new ArrayList<>();
 			for (Map.Entry<String,Object> e : m.entrySet())
 				if (!idLike( e.getKey()) && e.getValue() != null && !(e.getValue() instanceof Map) && fields.size() < 4)
