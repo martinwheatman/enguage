@@ -148,7 +148,7 @@ public abstract class Wire {
 		public Stdio( String command ) throws IOException {
 			// argument list, never a shell
 			p   = new ProcessBuilder( Arrays.asList( command.trim().split( "\\s+" )))
-						.redirectError( ProcessBuilder.Redirect.DISCARD )
+						.redirectError( new File( System.getProperty( "os.name", "" ).startsWith( "Windows" ) ? "NUL" : "/dev/null" ))
 						.start();
 			out = new BufferedWriter( new OutputStreamWriter( p.getOutputStream(), StandardCharsets.UTF_8 ));
 			in  = new BufferedReader( new InputStreamReader(  p.getInputStream(),  StandardCharsets.UTF_8 ));
