@@ -431,7 +431,11 @@ public class Mcp {
 					else if (entry != null && !Json.text( entry, "description" ).isEmpty()) // an integration, not a tool
 						reply = "ok, "+ Speak.say( Json.text( entry, "description" ))
 								+ (Boolean.TRUE.equals( Json.at( entry, "needs_key" )) ? ", it needs a key" : "");
-					else reply = "sorry, "+ server +" has no "+ rest( w, next );
+					else if (!tools( server ).isEmpty()) { // not one of its tools: say what they are
+						List<String> names = new ArrayList<>();
+						for (Object each : tools( server )) names.add( Speak.spoken( Json.text( each, "name" ), server ));
+						reply = "sorry, "+ server +" has no "+ rest( w, next ) +", it can "+ Speak.join( names );
+					} else reply = "sorry, "+ server +" is not connected";
 					break;
 				}
 				case "call":      reply = call( server, w.size() > next ? w.get( next ) : "", rest( w, next + 1 )); break;
