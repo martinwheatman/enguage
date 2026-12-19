@@ -43,3 +43,10 @@ what is the factorial of 0:  1.
 the factorial of n is n times the factorial of n minus 1:
 					ok, the factorial of n is n times the factorial of n minus 1.
 what is the factorial of 4: the factorial of 4 is 24.
+
+echo Running total:-.
+10:            ok, subtotal is set to 10.
+plus 5:        plus 5 makes 15.
+minus 3:       minus 3 makes 12.
+divided by 4:  divided by 4 makes 3.
+equals:        3.
