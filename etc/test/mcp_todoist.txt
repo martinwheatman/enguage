@@ -1,0 +1,49 @@
+# Todoist, through the tasks role.
+# Runs offline against the contract stored in etc/test/mcp/todoist.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect todoist:
+	ok, todoist is disconnected | sorry, todoist is not connected.
+connect todoist: ok, todoist is connected, it has 5 tools.
+check todoist shortcuts: ok, 6 shortcuts, all usable.
+add buy milk to my to do list:
+	ok, would call todoist add tasks with tasks content buy milk.
+add buy milk to my list:
+	ok, would call todoist add tasks with tasks content buy milk.
+put buy milk on my list:
+	ok, would call todoist add tasks with tasks content buy milk.
+remind me to buy milk:
+	ok, would call todoist add tasks with tasks content buy milk.
+new task buy milk:
+	ok, would call todoist add tasks with tasks content buy milk.
+add a task to call the plumber:
+	ok, would call todoist add tasks with tasks content call the plumber.
+what is on my to do list:
+	ok, would call todoist find tasks by date with start date today.
+what are my tasks:
+	ok, would call todoist find tasks by date with start date today.
+what do i have to do today:
+	ok, would call todoist find tasks by date with start date today.
+list my tasks:
+	ok, would call todoist find tasks by date with start date today.
+what are my tasks this week:
+	ok, would call todoist find tasks by date with start date today and days count 7.
+what do i have to do this week:
+	ok, would call todoist find tasks by date with start date today and days count 7.
+search my tasks for milk:
+	ok, would call todoist find tasks with search text milk.
+is milk on my list:
+	ok, would call todoist find tasks with search text milk.
+do i have a task about the plumber:
+	ok, would call todoist find tasks with search text the plumber.
+mark the task "8001" as done:
+	ok, would call todoist complete tasks with ids 8001.
+tick "8001" off my list:
+	ok, would call todoist complete tasks with ids 8001.
+mark the task "8001" as not done:
+	ok, would call todoist uncomplete tasks with ids 8001.
+use todoist find tasks with search text milk:
+	ok, would call todoist find tasks with search text milk.
+disconnect todoist:
+	ok, todoist is disconnected | sorry, todoist is not connected.
