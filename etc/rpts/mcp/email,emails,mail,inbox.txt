@@ -1,0 +1,200 @@
+####################################################
+### Concept: email, on any service
+####################################################
+# What people say, whichever service answers.  Each phrase becomes one
+# role action, which a connected server's etc/mcp/SERVER/roles.txt carries out.
+# WHOSE stands where "my" is said: the engine does not match that word literally.
+
+On "do i have any new email":
+	perform "mcp do mail unread";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "do i have any email", do i have any new email.
+
+On "do i have any new emails", do i have any new email.
+
+On "do i have any unread email", do i have any new email.
+
+On "do i have any new mail", do i have any new email.
+
+On "any new email", do i have any new email.
+
+On "any new emails", do i have any new email.
+
+On "any new mail", do i have any new email.
+
+On "check WHOSE email", do i have any new email.
+
+On "check WHOSE inbox", do i have any new email.
+
+On "check WHOSE mail", do i have any new email.
+
+On "what is in WHOSE inbox", do i have any new email.
+
+On "what is new in WHOSE inbox", do i have any new email.
+
+On "have i got any email", do i have any new email.
+
+On "have i got any new email", do i have any new email.
+
+
+On "do i have any email from PHRASE-WHO":
+	perform "mcp do mail from WHO";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "any email from PHRASE-WHO", do i have any email from WHO.
+
+On "any emails from PHRASE-WHO", do i have any email from WHO.
+
+On "is there any email from PHRASE-WHO", do i have any email from WHO.
+
+On "has PHRASE-WHO sent me an email", do i have any email from WHO.
+
+On "show me emails from PHRASE-WHO", do i have any email from WHO.
+
+On "find emails from PHRASE-WHO", do i have any email from WHO.
+
+On "find the email from PHRASE-WHO", do i have any email from WHO.
+
+On "what email do i have from PHRASE-WHO", do i have any email from WHO.
+
+
+On "search WHOSE email for PHRASE-WHAT":
+	perform "mcp do mail search WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "search WHOSE inbox for PHRASE-WHAT", search the email for WHAT.
+
+On "search WHOSE mail for PHRASE-WHAT", search the email for WHAT.
+
+On "find the email about PHRASE-WHAT", search the email for WHAT.
+
+On "find emails about PHRASE-WHAT", search the email for WHAT.
+
+On "find an email about PHRASE-WHAT", search the email for WHAT.
+
+On "look in WHOSE email for PHRASE-WHAT", search the email for WHAT.
+
+On "do i have any email about PHRASE-WHAT", search the email for WHAT.
+
+
+On "read PHRASE-WHICH email":
+	perform "mcp do mail read WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "read me PHRASE-WHICH email", read WHICH email.
+
+On "open PHRASE-WHICH email", read WHICH email.
+
+On "what does PHRASE-WHICH email say", read WHICH email.
+
+On "read out PHRASE-WHICH email", read WHICH email.
+
+
+On "email PHRASE-WHO about PHRASE-SUBJECT saying PHRASE-WHAT":
+	perform "mcp do mail send WHO about SUBJECT saying WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "send an email to PHRASE-WHO about PHRASE-SUBJECT saying PHRASE-WHAT", email WHO about SUBJECT saying WHAT.
+
+On "send PHRASE-WHO an email about PHRASE-SUBJECT saying PHRASE-WHAT", email WHO about SUBJECT saying WHAT.
+
+
+On "email PHRASE-WHO saying PHRASE-WHAT":
+	perform "mcp do mail send WHO saying WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "send an email to PHRASE-WHO saying PHRASE-WHAT", email WHO saying WHAT.
+
+On "send PHRASE-WHO an email saying PHRASE-WHAT", email WHO saying WHAT.
+
+On "write an email to PHRASE-WHO saying PHRASE-WHAT", email WHO saying WHAT.
+
+On "send a message by email to PHRASE-WHO saying PHRASE-WHAT", email WHO saying WHAT.
+
+
+On "draft an email to PHRASE-WHO saying PHRASE-WHAT":
+	perform "mcp do mail draft WHO saying WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "write a draft email to PHRASE-WHO saying PHRASE-WHAT", draft an email to WHO saying WHAT.
+
+On "start an email to PHRASE-WHO saying PHRASE-WHAT", draft an email to WHO saying WHAT.
+
+On "save a draft email to PHRASE-WHO saying PHRASE-WHAT", draft an email to WHO saying WHAT.
+
+
+On "delete PHRASE-WHICH email":
+	perform "mcp do mail trash WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "bin PHRASE-WHICH email", delete WHICH email.
+
+On "trash PHRASE-WHICH email", delete WHICH email.
+
+On "get rid of PHRASE-WHICH email", delete WHICH email.
+
+On "put PHRASE-WHICH email in the bin", delete WHICH email.
+
+
+On "archive PHRASE-WHICH email":
+	perform "mcp do mail archive WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "file PHRASE-WHICH email", archive WHICH email.
+
+On "take PHRASE-WHICH email out of WHOSE inbox", archive WHICH email.
+
+
+On "mark PHRASE-WHICH email as read":
+	perform "mcp do mail seen WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+
+On "mark PHRASE-WHICH email as unread":
+	perform "mcp do mail unseen WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "keep PHRASE-WHICH email as new", mark WHICH email as unread.
+
+
+On "star PHRASE-WHICH email":
+	perform "mcp do mail star WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "put a star on PHRASE-WHICH email", star WHICH email.
+
+On "flag PHRASE-WHICH email", star WHICH email.
+
+
+On "unstar PHRASE-WHICH email":
+	perform "mcp do mail unstar WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "take the star off PHRASE-WHICH email", unstar WHICH email.
+
+On "unflag PHRASE-WHICH email", unstar WHICH email.
+
+
+On "what email labels do i have":
+	perform "mcp do mail labels";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what labels does WHOSE email have", what email labels do i have.
+
+On "list WHOSE email labels", what email labels do i have.
+

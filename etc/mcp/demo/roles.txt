@@ -1,0 +1,12 @@
+# The made-up demo server's answers, used by etc/test/mcp.txt
+notes list
+	list_notes {}
+notes search WHAT
+	search_notes {"query":"{WHAT}"}
+notes read WHICH
+	get_note {"id":"{id WHICH}"}
+notes add WHAT
+	sure add_note {"text":"{WHAT}"}
+notes delete WHICH
+	delete_note {"id":"{id WHICH}"}
+	say delete that note

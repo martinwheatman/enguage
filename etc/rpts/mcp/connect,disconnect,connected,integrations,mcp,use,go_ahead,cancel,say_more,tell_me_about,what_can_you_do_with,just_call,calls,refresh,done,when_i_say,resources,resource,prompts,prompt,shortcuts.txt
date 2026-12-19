@@ -1,0 +1,121 @@
+####################################################
+### Concept: using Model Context Protocol servers
+####################################################
+# Each sign hands one command to org.enguage.util.mcp.Mcp, which answers
+# in words.  The "use SERVER TOOL ..." signs for a connected server are
+# generated into the writable rpts/mcp/SERVER.txt when it is connected.
+# A server may have a name of several words, e.g. "connect acme notes".
+
+On "set mcp mode to MODE":
+	perform "mcp mode MODE";
+	if not, reply "sorry, ...";
+	reply "ok".
+
+On "set mcp mode to MODE VARIANT":
+	perform "mcp mode MODE VARIANT";
+	if not, reply "sorry, ...";
+	reply "ok".
+
+On "search integrations for PHRASE-WORDS":
+	perform "mcp search WORDS";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "connect PHRASE-SERVER":
+	perform "mcp connect SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "done":
+	perform "mcp done";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "disconnect PHRASE-SERVER":
+	perform "mcp disconnect SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what is connected":
+	perform "mcp servers";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what can you do with PHRASE-SERVER":
+	perform "mcp tools SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "tell me about PHRASE-WHAT":
+	perform "mcp describe WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "go ahead":
+	perform "mcp confirm";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "cancel":
+	perform "mcp cancel";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "say more":
+	perform "mcp more";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what did you just call":
+	perform "mcp journal last";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "how many calls have you made":
+	perform "mcp journal count";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "refresh PHRASE-SERVER":
+	perform "mcp refresh SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what resources does PHRASE-SERVER have":
+	perform "mcp resources SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "read PHRASE-SERVER resource PHRASE-NAME":
+	perform "mcp read SERVER NAME";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what prompts does PHRASE-SERVER have":
+	perform "mcp prompts SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "get PHRASE-SERVER prompt PHRASE-NAME":
+	perform "mcp prompt SERVER NAME";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "use PHRASE-REST":
+	perform "mcp hint REST";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "use PHRASE-SERVER for ROLE":
+	perform "mcp prefer ROLE SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "check PHRASE-SERVER shortcuts":
+	perform "mcp lint SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+# a shortcut: when i say email variable who saying phrase variable what
+#             use gmail send message with to who and body what
+On "when i say SAID-X use SAID-Y", to the phrase X think use Y.

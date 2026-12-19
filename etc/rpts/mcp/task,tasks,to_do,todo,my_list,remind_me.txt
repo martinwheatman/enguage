@@ -1,0 +1,144 @@
+####################################################
+### Concept: tasks and to-do lists, on any service
+####################################################
+# What people say, whichever service answers.  Each phrase becomes one
+# role action, which a connected server's etc/mcp/SERVER/roles.txt carries out.
+# WHOSE stands where "my" is said: the engine does not match that word literally.
+
+On "add PHRASE-WHAT to WHOSE to do list":
+	perform "mcp do tasks add WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "add PHRASE-WHAT to WHOSE list", add WHAT to the to do list.
+
+On "add PHRASE-WHAT to WHOSE todo list", add WHAT to the to do list.
+
+On "add PHRASE-WHAT to WHOSE tasks", add WHAT to the to do list.
+
+On "put PHRASE-WHAT on WHOSE list", add WHAT to the to do list.
+
+On "put PHRASE-WHAT on WHOSE to do list", add WHAT to the to do list.
+
+On "remind me to PHRASE-WHAT", add WHAT to the to do list.
+
+On "remind me about PHRASE-WHAT", add WHAT to the to do list.
+
+On "new task PHRASE-WHAT", add WHAT to the to do list.
+
+On "add a task to PHRASE-WHAT", add WHAT to the to do list.
+
+On "add a task saying PHRASE-WHAT", add WHAT to the to do list.
+
+On "make a task to PHRASE-WHAT", add WHAT to the to do list.
+
+
+On "what is on WHOSE to do list":
+	perform "mcp do tasks today";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what is on WHOSE list", what is on the to do list.
+
+On "what is on WHOSE todo list", what is on the to do list.
+
+On "what are WHOSE tasks", what is on the to do list.
+
+On "what are WHOSE tasks today", what is on the to do list.
+
+On "what are WHOSE tasks for today", what is on the to do list.
+
+On "what tasks do i have", what is on the to do list.
+
+On "what tasks do i have today", what is on the to do list.
+
+On "what do i have to do", what is on the to do list.
+
+On "what do i have to do today", what is on the to do list.
+
+On "list WHOSE tasks", what is on the to do list.
+
+On "show WHOSE tasks", what is on the to do list.
+
+On "show me WHOSE tasks", what is on the to do list.
+
+On "read WHOSE to do list", what is on the to do list.
+
+On "read me WHOSE to do list", what is on the to do list.
+
+On "what is left on WHOSE list", what is on the to do list.
+
+On "what is left to do", what is on the to do list.
+
+
+On "what is on WHOSE to do list this week":
+	perform "mcp do tasks week";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "what are WHOSE tasks this week", what is on the to do list this week.
+
+On "what are WHOSE tasks for this week", what is on the to do list this week.
+
+On "what tasks do i have this week", what is on the to do list this week.
+
+On "what do i have to do this week", what is on the to do list this week.
+
+
+On "search WHOSE tasks for PHRASE-WHAT":
+	perform "mcp do tasks find WHAT";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "find tasks about PHRASE-WHAT", search the tasks for WHAT.
+
+On "find the task about PHRASE-WHAT", search the tasks for WHAT.
+
+On "find WHOSE task about PHRASE-WHAT", search the tasks for WHAT.
+
+On "do i have a task about PHRASE-WHAT", search the tasks for WHAT.
+
+On "do i have a task to PHRASE-WHAT", search the tasks for WHAT.
+
+On "is PHRASE-WHAT on WHOSE list", search the tasks for WHAT.
+
+On "is PHRASE-WHAT on WHOSE to do list", search the tasks for WHAT.
+
+
+On "mark the task PHRASE-WHICH as done":
+	perform "mcp do tasks done WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "mark task PHRASE-WHICH as done", mark the task WHICH as done.
+
+On "mark PHRASE-WHICH task as done", mark the task WHICH as done.
+
+On "tick off the task PHRASE-WHICH", mark the task WHICH as done.
+
+On "tick PHRASE-WHICH off WHOSE list", mark the task WHICH as done.
+
+On "cross PHRASE-WHICH off WHOSE list", mark the task WHICH as done.
+
+On "cross off the task PHRASE-WHICH", mark the task WHICH as done.
+
+On "complete the task PHRASE-WHICH", mark the task WHICH as done.
+
+On "i have done the task PHRASE-WHICH", mark the task WHICH as done.
+
+On "i have finished the task PHRASE-WHICH", mark the task WHICH as done.
+
+On "the task PHRASE-WHICH is done", mark the task WHICH as done.
+
+
+On "mark the task PHRASE-WHICH as not done":
+	perform "mcp do tasks undo WHICH";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "untick the task PHRASE-WHICH", mark the task WHICH as not done.
+
+On "put PHRASE-WHICH back on WHOSE list", mark the task WHICH as not done.
+
+On "reopen the task PHRASE-WHICH", mark the task WHICH as not done.
+

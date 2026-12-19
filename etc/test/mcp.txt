@@ -4,6 +4,9 @@
 set mcp mode to replay: ok.
 disconnect demo: ok, demo is disconnected | sorry, demo is not connected.
 disconnect acme notes: ok, acme notes is disconnected | sorry, acme notes is not connected.
+disconnect gmail: ok, gmail is disconnected | sorry, gmail is not connected.
+disconnect todoist: ok, todoist is disconnected | sorry, todoist is not connected.
+disconnect notion: ok, notion is disconnected | sorry, notion is not connected.
 
 echo Connecting and finding out what is there:-.
 use demo list notes: sorry, demo is not connected.
@@ -80,6 +83,21 @@ what notes does demo have: ok, 2 notes, buy milk and call mum.
 tell demo to remember feed the cat: ok, add note with text feed the cat, shall i go ahead.
 cancel: ok, cancelled.
 
+echo A role is the same request whichever service answers it (etc/mcp/demo/roles.txt):-.
+check demo shortcuts: ok, 5 shortcuts, all usable.
+do i have any new email: sorry, nothing connected does mail, say connect gmail.
+what is on my to do list: sorry, nothing connected does tasks, say connect todoist.
+what notes do i have: ok, 2 notes, buy milk and call mum.
+what did you just call: ok, demo list notes.
+read the second note: ok, title call mum, body ring her on sunday.
+make a note saying feed the cat: ok, Note added.
+what did you just call: ok, demo add note with text feed the cat.
+search my notes for milk:
+	ok, 7 notes, milk, oat milk, milk bottles, milkshake, milk float, and 2 more.
+show my notes: ok, 2 notes, buy milk and call mum.
+delete the first note: ok, delete that note, shall i go ahead.
+cancel: ok, cancelled.
+
 echo Resources and prompts:-.
 what resources does demo have: ok, house rules.
 read demo resource house rules: ok, notes are private, keep them short.
@@ -89,6 +107,7 @@ get demo prompt daily review: ok, read each note and decide what to do today.
 echo The server changes its tools:-.
 set mcp mode to replay changed: ok.
 refresh demo: ok, demo has changed add note, added archive note, and removed delete note.
+check demo shortcuts: sorry, 2 of 5 shortcuts are no use with demo, notes add and notes delete.
 use demo delete note with id n1: sorry, demo has no such tool, say what can you do with demo.
 use demo add note with text feed the cat: sorry, add note needs folder.
 
@@ -109,6 +128,12 @@ echo It is taken from the matching field of the last result - the dataset, not t
 use acme notes get run: ok, status SUCCEEDED.
 use acme notes get items with dataset id it: ok, 2 items, The Queen and Queen band.
 what did you just call: ok, acme notes get items with dataset id d9.
+
+echo Two services can do notes, so one is chosen:-.
+what notes do i have: sorry, acme notes and demo can do notes, say use acme notes for notes.
+use demo for notes: ok, demo it is for notes.
+what notes do i have: ok, 2 notes, buy milk and call mum.
+use demo for tasks: sorry, demo has no shortcuts for tasks.
 disconnect acme notes: ok, acme notes is disconnected.
 disconnect demo: ok, demo is disconnected.
 what is connected: sorry, nothing is connected.
