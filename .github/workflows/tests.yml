@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Compile
+        run: find org opt/test -name '*.java' | xargs javac -nowarn
+
+      # "UnitTest -t" stops at the first failure, so each group is run on its
+      # own and every failure is reported.
+      - name: Run each test group
+        run: |
+          export PATH="$PATH:$PWD/sbin"
+          # These groups need live Wikipedia, MariaDB or SAP: not run here.
+          SKIP=" disambiguation imply,implied how database~ according_to where web_page who when business_partners extract get_the "
+          log=$(mktemp)
+          failed=0
+          for f in etc/test/*.txt etc/concepts/*/*.txt; do basename "$f" .txt; done | sort -u > groups.list
+          while IFS= read -r t; do
+            case "$SKIP" in *" $t "*) echo "SKIP  $t"; continue ;; esac
+            if timeout 60 java opt.test.UnitTest -T "$t" > "$log" 2>&1; then
+              echo "PASS  $t"
+            else
+              echo "::error::FAIL  $t"
+              tail -n 20 "$log"
+              failed=1
+            fi
+          done < groups.list
+          rm -f groups.list
+          exit $failed
