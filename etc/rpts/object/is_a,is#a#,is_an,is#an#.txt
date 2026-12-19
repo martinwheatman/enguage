@@ -15,6 +15,8 @@ On "is X an entity":
 On "X is a class":
 	assert that a instanceof link from X exists;
 	if so, reply "no, X is an entity";
+	an isa link from X exists;
+	if so, reply "yes, X is a class";
 	create an isa link from X to class;
 	reply "ok, X is a class".
 	
@@ -39,7 +41,7 @@ On "is THIS a CLASS":
 	perform "link exists THIS instanceof CLASS";
 	if so, reply "yes, THIS is an instance of a CLASS";
 	perform "link get THIS instanceof";
-	perform "link transExists ... isa CLASS";
+	perform "link exists ... isa CLASS";
 	if not, reply "no, THIS is not a CLASS";
 	reply "yes, THIS is a CLASS".
 	
