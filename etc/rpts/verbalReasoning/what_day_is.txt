@@ -9,11 +9,14 @@
 On "what day is X":
 	perform "temporal dayOfWeek X";
 	if not, reply "i do not know";
-	reply "..., christmas day is on a ...".
+	reply "..., X is on a ...".
 
 On "what day is it today":
 	perform "temporal dayOfWeek";
 	if not, reply "i do not know";
 	reply "..., today is a ...".
 
-On "what day is christmas day", what day is 1225.
+On "what day is christmas day":
+	what day is 1225;
+	if not, reply "i do not know";
+	reply "..., christmas day is on a ...".
