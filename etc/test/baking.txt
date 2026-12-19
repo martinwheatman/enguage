@@ -3,3 +3,6 @@ i am     baking a cake:    ok,                 you're     baking a cake.
   am i   baking a cake:   yes,                 you're     baking a cake.
 i am not baking a cake:    ok,                 you're not baking a cake.
   am i   baking a cake:    no,                 you're not baking a cake.
+
+james is baking 2 cakes: ok, james is baking 2 cakes.
+james is baking 2 cakes: i know.
