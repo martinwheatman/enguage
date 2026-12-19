@@ -1,0 +1,11 @@
+## Other ways to say "i need": each maps onto the need concept.
+On "i want PHRASE-THIS",       i need THIS.
+On "i would like PHRASE-THIS", i need THIS.
+On "i require PHRASE-THIS",    i need THIS.
+
+#] i need nothing.
+#] i want a biscuit:      ok, you need a biscuit.
+#] i'd like a tea:        ok, you need a tea.
+#] i require some sugar:  ok, you need some sugar.
+#] what do i need:        you need a biscuit, a tea, and some sugar.
+#] i need nothing.
