@@ -1,0 +1,3 @@
+# The list repertoire counts in the list that was named.
+add 2 apples to my fruit list:    ok.
+how many apples in my fruit list: 2.
