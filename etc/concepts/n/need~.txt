@@ -169,6 +169,8 @@ On "SUBJECT does not need any PHRASE-THIS":
 #########################################
 On "we know SUBJECT", does SUBJECT exist.
 
+On "who needs PHRASE-THIS", reply "sorry, i do not know who needs THIS".
+
 On "what does SUBJECT need":
 	we know SUBJECT;
 	if not, reply "sorry, i do not know who SUBJECT is";
@@ -324,6 +326,7 @@ On "we        need nothing",      i need nothing.
 
 #] what do i need.
 #] do i need:                  i don't understand , do i need.
+#] who needs a coffee:         sorry, i don't know who needs a coffee.
 			
 #] i need nothing:             ok, you don't need anything.
 #] what do i need:	            you don't need anything.
