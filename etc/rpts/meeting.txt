@@ -75,11 +75,11 @@ On "where am i meeting PHRASE-WHOM":
 
 On "SUBJECT is not meeting PHRASE-WHOM":
 	perform "items remove SUBJECT meeting WHOM";
-	if not, "yes, i know";
+	if not, reply "yes, i know";
 	reply "ok, SUBJECT is not meeting WHOM".
 On "i am not meeting PHRASE-WHOM":
 	perform "items remove i meeting WHOM";
-	if not, "yes, i know";
+	if not, reply "yes, i know";
 	reply "ok, you are not meeting WHOM".
 
 On "is SUBJECT meeting PHRASE-WHOM":
