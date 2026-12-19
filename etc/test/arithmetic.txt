@@ -6,6 +6,8 @@ what is 36 + 4 all divided by 2:  36 plus 4 all divided by 2 is 20.
 what is 5 divided by 2:           5 divided by 2 is 2 point 5.
 what is the remainder:            the remainder is 1.
 
+3 times 3:                        ok, subtotal is set to 9.
+
 echo Simple Functions:-.
 the sum of x and y is x plus y:    ok, the sum of x and y is x plus y.
 what is the sum of 3 and 2:        the sum of 3 and 2 is 5 .
