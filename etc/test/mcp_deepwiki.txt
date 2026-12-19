@@ -1,0 +1,25 @@
+# DeepWiki, through the code role.
+# Runs offline against the contract stored in etc/test/mcp/deepwiki.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect deepwiki:
+	ok, deepwiki is disconnected | sorry, deepwiki is not connected.
+connect deepwiki: ok, deepwiki is connected, it has 3 tools.
+check deepwiki shortcuts: ok, 3 shortcuts, all usable.
+ask about the repository "facebook/react" saying what is a hook:
+	ok, would call deepwiki ask wiki question with repo name facebook divided by react and question what is a hook.
+ask deepwiki about "facebook/react" saying what is a hook:
+	ok, would call deepwiki ask wiki question with repo name facebook divided by react and question what is a hook.
+what topics does the repository "facebook/react" have:
+	ok, would call deepwiki read wiki structure with repo name facebook divided by react.
+what does deepwiki have on "facebook/react":
+	ok, would call deepwiki read wiki structure with repo name facebook divided by react.
+read about the repository "facebook/react":
+	ok, would call deepwiki read wiki contents with repo name facebook divided by react.
+read the deepwiki page for "facebook/react":
+	ok, would call deepwiki read wiki contents with repo name facebook divided by react.
+use deepwiki read wiki structure with "facebook/react":
+	ok, would call deepwiki read wiki structure with repo name facebook divided by react.
+disconnect deepwiki:
+	ok, deepwiki is disconnected | sorry, deepwiki is not connected.

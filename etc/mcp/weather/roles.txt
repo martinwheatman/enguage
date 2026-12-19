@@ -1,0 +1,12 @@
+# The Pipeworx weather server's answers to the weather role.  Tool and parameter names are
+# from the tools.json its publisher ships at github.com/pipeworx-io/mcp-weather (6 Nov 2026).
+weather now WHERE
+	get_weather {"location":"{WHERE}"}
+weather today WHERE
+	get_forecast {"location":"{WHERE}","days":1}
+weather tomorrow WHERE
+	get_forecast {"location":"{WHERE}","days":2}
+weather week WHERE
+	get_forecast {"location":"{WHERE}","days":7}
+weather forecast WHERE
+	get_forecast {"location":"{WHERE}","days":3}

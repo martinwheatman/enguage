@@ -43,6 +43,9 @@ would normally say; a **role** maps it to whichever connected service does that 
 | mail | do i have any new email · email ruth saying running late · delete that email | [Gmail](gmail/README.md) |
 | tasks | remind me to buy milk · what is on my to do list · tick milk off my list | [Todoist](todoist/README.md) |
 | notes | search my notes for the boiler · read the first note | [Notion](notion/README.md) |
+| weather | what is the weather in leeds · do i need an umbrella in leeds tomorrow | [Weather](weather/README.md) |
+| lookup | look up ada lovelace · read the wikipedia article on the pennines | [Wikipedia](faceabot_wikipedia/README.md) |
+| code | what topics does the repository "facebook/react" have | [DeepWiki](deepwiki/README.md) |
 
 If two connected services do the same job, say `use todoist for tasks`. `check todoist
 shortcuts` reports any that no longer match the service's tools.
@@ -63,9 +66,9 @@ shortcuts` reports any that no longer match the service's tools.
 | [Asana](asana/README.md) | Asana | browser | not yet |
 | [Jira](jira/README.md) | Atlassian | browser | not yet |
 | [Home Assistant](home_assistant/README.md) | you | not working yet | not yet |
-| [Weather](weather/README.md) | community | none | not yet |
-| [Wikipedia](wikipedia/README.md) | community | varies | not yet |
-| [DeepWiki](deepwiki/README.md) | Cognition | none | none |
+| [Weather](weather/README.md) | community | none | weather |
+| [Wikipedia](faceabot_wikipedia/README.md) | community | none | lookup |
+| [DeepWiki](deepwiki/README.md) | Cognition | none | code |
 
 ## How it fits together
 

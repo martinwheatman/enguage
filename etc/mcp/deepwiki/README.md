@@ -1,6 +1,6 @@
 # DeepWiki
 
-- **Maintained by:** Run by its publisher, Cognition
+- **Maintained by:** its publisher, Cognition
 - **Server:** https://mcp.deepwiki.com/mcp
 - **Say:** `connect deepwiki`
 
@@ -8,17 +8,17 @@ See the [MCP README](../README.md) for how connecting works and for the commands
 
 ## Connecting
 
-Say `connect deepwiki`. No sign-in is needed. It answers questions about public GitHub repositories and is mainly useful for trying things out.
+Say `connect deepwiki`. No sign-in is needed. It answers questions about public GitHub
+repositories.
 
 ## Shortcuts
 
-None are shipped yet. Shortcuts are only written against a server's real tool list, and this
-one has not been recorded. Until then every tool works in the generic form
-(`what can you do with deepwiki`, then `use deepwiki TOOL with ...`).
+It answers the **code** role. Say a repository as "owner/name", in double quotes.
 
-To record its tools so that shortcuts and tests can be written:
+| Say | Does |
+|---|---|
+| ask about the repository "facebook/react" saying QUESTION · ask deepwiki about "facebook/react" saying QUESTION | answers a question about it (`ask_wiki_question`) |
+| what topics does the repository "facebook/react" have · what does deepwiki have on "facebook/react" | lists its documentation topics (`read_wiki_structure`) |
+| read about the repository "facebook/react" · read the deepwiki page for "facebook/react" | reads its documentation (`read_wiki_contents`) |
 
-    set mcp mode to record
-    connect deepwiki
-
-That writes `etc/test/mcp/deepwiki.json`.
+Tool and parameter names are from the tool list this server returned when connected on 18 Dec 2026. Tested by `etc/test/mcp_deepwiki.txt` against `etc/test/mcp/deepwiki.json`.

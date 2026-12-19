@@ -49,7 +49,9 @@ public class Mcp {
 			" \"asana\":   {\"url\":\"https://mcp.asana.com/mcp\"},"+
 			" \"slack\":   {\"url\":\"https://mcp.slack.com/mcp\"},"+
 			" \"maps\":    {\"url\":\"https://mapstools.googleapis.com/mcp\"},"+
-			" \"weather\": {\"url\":\"https://gateway.pipeworx.io/weather/mcp\"}}";
+			" \"weather\": {\"url\":\"https://gateway.pipeworx.io/weather/mcp\"},"+
+			" \"jira\":    {\"url\":\"https://mcp.atlassian.com/v2/mcp\"},"+
+			" \"faceabot_wikipedia\":{\"url\":\"https://faceabot.com/tools-mcp/wikipedia\"}}";
 
 	// ------------------------------------------------------------------ state
 	private static String mode    = env( "ENGUAGE_MCP", "live" ); // live | replay | record

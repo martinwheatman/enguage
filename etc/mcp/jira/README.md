@@ -1,18 +1,15 @@
 # Jira and Confluence (Atlassian)
 
 - **Maintained by:** Official, run by Atlassian
-- **Server:** see https://github.com/atlassian/atlassian-mcp-server for the current address
+- **Server:** https://mcp.atlassian.com/v2/mcp
 - **Say:** `connect jira`
 
 See the [MCP README](../README.md) for how connecting works and for the commands that work with every server.
 
 ## Connecting
 
-The address has changed during 2026, so it is not built in. Take it from Atlassian's page and add it to `mcp/servers.json` in the writable folder:
-
-    {"jira": {"url": "ADDRESS-FROM-ATLASSIAN"}}
-
-Then say `connect jira`, sign in in the browser, and say `done`.
+Say `connect jira`, sign in in the browser that opens, then say `done`. Whether it accepts a
+client that registers itself has not been tried.
 
 Atlassian's notes: https://github.com/atlassian/atlassian-mcp-server
 

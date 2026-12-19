@@ -1,0 +1,42 @@
+# Faceabot Wikipedia, through the lookup role.
+# Runs offline against the contract stored in etc/test/mcp/faceabot_wikipedia.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect faceabot wikipedia:
+	ok, faceabot wikipedia is disconnected | sorry, faceabot wikipedia is not connected.
+connect faceabot wikipedia:
+	ok, faceabot wikipedia is connected, it has 3 tools.
+check faceabot wikipedia shortcuts: ok, 3 shortcuts, all usable.
+look up ada lovelace:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+look ada lovelace up:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+look up ada lovelace on wikipedia:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+what does wikipedia say about ada lovelace:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+tell me about ada lovelace from wikipedia:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+summarise ada lovelace from wikipedia:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+ask wikipedia about ada lovelace:
+	ok, would call faceabot wikipedia wiki summary with title ada lovelace.
+look up "Ada Lovelace":
+	ok, would call faceabot wikipedia wiki summary with title Ada Lovelace.
+search wikipedia for the pennines:
+	ok, would call faceabot wikipedia wiki search with query the pennines.
+find the pennines on wikipedia:
+	ok, would call faceabot wikipedia wiki search with query the pennines.
+is there a wikipedia page on the pennines:
+	ok, would call faceabot wikipedia wiki search with query the pennines.
+read the wikipedia article on the pennines:
+	ok, would call faceabot wikipedia wiki article with title the pennines.
+read me the wikipedia article about the pennines:
+	ok, would call faceabot wikipedia wiki article with title the pennines.
+read the wikipedia page on the pennines:
+	ok, would call faceabot wikipedia wiki article with title the pennines.
+use faceabot wikipedia wiki search with query the pennines:
+	ok, would call faceabot wikipedia wiki search with query the pennines.
+disconnect faceabot wikipedia:
+	ok, faceabot wikipedia is disconnected | sorry, faceabot wikipedia is not connected.

@@ -1,0 +1,50 @@
+# The Pipeworx weather server, through the weather role.
+# Runs offline against the contract stored in etc/test/mcp/weather.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect weather:
+	ok, weather is disconnected | sorry, weather is not connected.
+connect weather: ok, weather is connected, it has 3 tools.
+check weather shortcuts: ok, 5 shortcuts, all usable.
+what is the weather in leeds:
+	ok, would call weather get weather with location leeds.
+what is the weather like in leeds:
+	ok, would call weather get weather with location leeds.
+how is the weather in leeds:
+	ok, would call weather get weather with location leeds.
+what is the temperature in leeds:
+	ok, would call weather get weather with location leeds.
+is it raining in leeds:
+	ok, would call weather get weather with location leeds.
+weather in leeds: ok, would call weather get weather with location leeds.
+what is the weather in leeds today:
+	ok, would call weather get forecast with location leeds and days 1.
+will it rain in leeds today:
+	ok, would call weather get forecast with location leeds and days 1.
+do i need an umbrella in leeds:
+	ok, would call weather get forecast with location leeds and days 1.
+what is the weather in leeds tomorrow:
+	ok, would call weather get forecast with location leeds and days 2.
+will it rain in leeds tomorrow:
+	ok, would call weather get forecast with location leeds and days 2.
+do i need an umbrella in leeds tomorrow:
+	ok, would call weather get forecast with location leeds and days 2.
+what is the weather in leeds this week:
+	ok, would call weather get forecast with location leeds and days 7.
+what is the forecast for leeds this week:
+	ok, would call weather get forecast with location leeds and days 7.
+what is the forecast for leeds:
+	ok, would call weather get forecast with location leeds and days 3.
+what is the weather forecast for leeds:
+	ok, would call weather get forecast with location leeds and days 3.
+what will the weather be like in leeds:
+	ok, would call weather get forecast with location leeds and days 3.
+what is the weather:
+	sorry, say where, for example what is the weather in leeds.
+do i need an umbrella:
+	sorry, say where, for example what is the weather in leeds.
+use weather get weather with location leeds:
+	ok, would call weather get weather with location leeds.
+disconnect weather:
+	ok, weather is disconnected | sorry, weather is not connected.
