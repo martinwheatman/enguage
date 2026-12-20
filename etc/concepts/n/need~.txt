@@ -125,12 +125,12 @@ On "and QUANTITY UNIT of THING", we need QUANTITY UNIT of THING.
 On "SUBJECT does not need AND-LIST-THESE":
 	SUBJECT does not need FIRST-OF-THESE;
 	SUBJECT does not need  REST-OF-THESE;
-	reply "ok, SUBJECT don't need THESE".
+	reply "ok, SUBJECT does not need THESE".
 
 On "SUBJECT does not need  OR-LIST-THESE":
 	SUBJECT does not need FIRST-OF-THESE;
 	SUBJECT does not need  REST-OF-THESE;
-	reply "ok, SUBJECT don't need THESE".
+	reply "ok, SUBJECT does not need THESE".
 
 On "SUBJECT does not need anything":
 	remove everything from SUBJECT needs list;
@@ -243,7 +243,7 @@ On "i do not need AND-LIST-THESE":
 
 On "do i need PHRASE-THIS":
 	THIS exists in me needs list;
-	if not, reply "no, you does not need THIS";
+	if not, reply "no, you do not need THIS";
 	reply "yes, you need THIS".
 
 On "do i need NUMERIC-QUANTITY PHRASE-THIS":
@@ -340,6 +340,7 @@ On "we        need nothing",      i need nothing.
 #] what do i need:             you need a biscuit.
 
 #] i don't need any aeroplanes : yes, i know.
+#] do i need aeroplanes        : no, you don't need aeroplanes.
 
 #] echo Semantic Thrust:-.
 #] i need to go to town:       ok, you need to go to town.
@@ -401,6 +402,8 @@ On "we        need nothing",      i need nothing.
 #] 			         ok, martin and ruth both need a cocoa and a chocolate biscuit.
 			
 #] what does martin need: martin needs a chocolate biscuit, and a cocoa.
+#] martin doesn't need a chocolate biscuit and a cocoa:
+#] 			         ok, martin doesn't need a chocolate biscuit and a cocoa.
 #] james  doesn't need anything.
 #] martin doesn't need anything.
 #] ruth   doesn't need anything.
