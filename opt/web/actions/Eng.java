@@ -37,7 +37,7 @@ public class Eng {
 	}
 	private static String viaForm( String[] params ) {
 		return "<center><strong>"
-				+ Enguage.get().multiMediate(
+				+ Enguage.get().enguage(
 						params[ 0 ].split( "=" )[ 1 ],
 						Terminator.stripTerminator(
 								new Strings( params[ 1 ].split( "=" )[ 1 ].split( "%20" ))
@@ -46,7 +46,7 @@ public class Eng {
 				+ "</strong></center></P>";
 	}
 	private static String viaUrl( String uid, String[] params ) {
-		return  Enguage.get().multiMediate(
+		return  Enguage.get().enguage(
 					uid,
 					new Strings(
 							params[ 1 ].split( "=" )[ 1 ].split( "%20" )

@@ -8,19 +8,22 @@ public class Test {
 	public  static void ignore() {numberIgnored++;}
 	public  static void ignore(String s) {Audit.log( s ); ignore();}
 	
-	private static int  numberOfTests = 0;
-	public  static int  numberOfTests() {return numberOfTests;}
-	public  static void pass() {numberOfTests++;}
-	public  static void pass( String msg ) {Audit.log( msg ); pass();}
+	private static int  numberOfExpected = 0;
+	private static int  numberOfAlts     = 0;
+	public  static int  numberOfTests() {return numberOfExpected + numberOfAlts;}
+	public  static void pass() {numberOfExpected++;}
+	public  static void pass( String msg ) {Audit.log( msg ); numberOfExpected++;}
+	public  static void passAlts( String msg ) {Audit.log( msg ); numberOfAlts++;}
 	
 	public  static void passed() {
 		Audit.log( "+++ "
 			 + (numberIgnored==0?"ALL ":"")
-			 + numberOfTests
+			 + numberOfTests()
 			 + " tests "
+			 + (numberOfAlts==0 ? "" : "(split: "+numberOfExpected+"/"+numberOfAlts+") ")
 			 + (numberIgnored==0 ?
-			 	"passed":
-				"PASSED ("
+			 	"passed ":
+				"PASSED (plus "
 				+ numberIgnored
 				+ " IGNORED)"
 			   )

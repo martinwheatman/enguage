@@ -15,6 +15,6 @@ public class Example {
 							new Strings( defaultUtterance )
 							: new Strings( args );
 		// use default space is Enguage.RW_SPACE 
-		String reply = Enguage.get().mediateDefaultDebug( utterance );
+		String reply = Enguage.get().enguage( utterance );
 		Audit.log( reply );
 }	}

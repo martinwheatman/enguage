@@ -71,7 +71,7 @@ public class Shell {
 				Strings sentence = sentences.remove( 0 );
 				if (!sentence.isEmpty()) {
 					Audit.log(
-						Enguage.get().mediateDefaultDebug( sentence )
+						Enguage.get().enguage( sentence )
 					);
 		}	}	}
 	}

@@ -12,6 +12,7 @@ import opt.api.utils.http.HttpResponse;
 
 public class Interpret extends ActionHandler {
 
+	@Override
     protected HttpResponse post( Map<String, String> head, Map<String, String> body ) {
         String utterance = body.get("utterance");
         String sessionId = body.get("sessionId");
@@ -20,7 +21,7 @@ public class Interpret extends ActionHandler {
             new Strings( utterance.split(" ") ).normalise()
         );
 
-        String reply = Enguage.get().multiMediate(sessionId, utteranceStrippedOfTerminator);
+        String reply = Enguage.get().enguage(sessionId, utteranceStrippedOfTerminator);
 
         return new HttpResponse(reply);
     }

@@ -85,7 +85,7 @@ public class EnguagePanel extends JPanel {
 		public void actionPerformed(ActionEvent e) {
 			String  uid= "swing"; // see ./var/swing
 			Strings utterance = new Strings( t1.getText() );
-			String  reply = Enguage.get().multiMediate( uid, utterance );
+			String  reply = Enguage.get().enguage( uid, utterance );
 			t2.setText( reply );
 			t2.setBackground( 
 				whatColourShouldIbe( t2.getBackground() )

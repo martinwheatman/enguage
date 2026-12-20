@@ -51,7 +51,7 @@ public class UnitTest {
 	public  static void utest( String  cmd, String expected ) throws UnitTestException {
 		utest( cmd, expected, null );
 	}
-	private static void utest( String  cmd, String expected, String unexpected ) throws UnitTestException {
+	private static void utest( String  cmd, String expected, String alt ) throws UnitTestException {
 		// decapitalise the first letter in command...
 		char capital = cmd.charAt( 0 );
 		if (Character.isUpperCase( capital ))
@@ -64,7 +64,7 @@ public class UnitTest {
 		
 		if (cmd.equals( "exit" )) throw new UnitTestException();
 		
-		String reply = Enguage.get().mediateDefaultDebug( new Strings( cmd ));
+		String reply = Enguage.get().enguage( new Strings( cmd ));
 
 		if (expected == null || !expected.equals( IGNORE_VALUE )) {
 		
@@ -74,24 +74,24 @@ public class UnitTest {
 			else if (new Strings(reply).equals( new Strings( expected )))
 				Test.pass( REPLY_PROMPT+ reply +"." ); // count it
 				
-			else if (unexpected == null)                 // no second chance
+			else if (alt == null)                 // no second chance
 				audit.FATAL(
 					"reply: '"+    reply    +"',\n              "+
 					"expected: '"+ expected +"'"
 				);
 		
-			else if (new Strings(reply).equals( new Strings( unexpected )))
-				Test.pass( REPLY_PROMPT+ reply +".\n" ); // count 2nd opt
+			else if (new Strings(reply).equals( new Strings( alt )))
+				Test.passAlts( REPLY_PROMPT+ reply +".\n" ); // count 2nd opt
 			
             // second chance failed too!
-			else if (unexpected.equals( IGNORE_VALUE )) // skip alternate
+			else if (alt.equals( IGNORE_VALUE )) // skip alternate
 				Test.ignore( "("+ IGNORE_PROMPT+ reply +".)" );
 
 			else
 				//Repertoire.signs.show()
 				audit.FATAL(            "reply: '"+ reply      +"'\n"+
 				       "              expected: '"+ expected   +"'\n"+
-				       "           alternately: '"+ unexpected +"'"
+				       "           alternately: '"+ alt +"'"
 				);
 	}	}
 	

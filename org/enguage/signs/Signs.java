@@ -96,8 +96,8 @@ public class Signs extends TreeMap<Integer,Sign> {
 	
 	// used to save the positions of signs to ignore - now keys of signs to ignore
 	// think: might different matches have the same complexity? See: "no, this is a test"
-	private ArrayList<Integer> ignore = new ArrayList<>();
-	public       List<Integer> ignore() {return ignore;}
+	private final ArrayList<Integer> ignore = new ArrayList<>();
+	public        List<Integer> ignore() {return ignore;}
 	public  void               ignore( int i ) {
 		audit.debug("Ignoring: "+ i );
 		ignore.add( i );
@@ -111,11 +111,12 @@ public class Signs extends TreeMap<Integer,Sign> {
 	public  void    ignore( Strings cmd ) { // called from Engine.mediate("disamb")!
 		audit.in( "ignore", "cmd="+ cmd );
 		
-		if (       Utterance.previous()               .equals( cmd  ) // first time around
-			|| (   Utterance.previous().get(       0 ).equals( "no" ) // subsequent times
-			   	&& Utterance.previous().copyAfter( 0 ).equals( cmd  ) // no, ...
-			)
-			&& Repertoires.signs().lastFoundAt() != Integer.MAX_VALUE)
+		if (!Utterance.previous().isEmpty()
+			&&  ( (   Utterance.previous().equals( cmd  )
+				   && Repertoires.signs().lastFoundAt() != Integer.MAX_VALUE)
+				||(   Utterance.previous().get( 0 ).equals( "no" )
+			       && Utterance.previous().copyAfter( 0 ).equals( cmd )
+			       && Repertoires.signs().lastFoundAt() != Integer.MAX_VALUE)))
 		{
 			firstMatch( true );
 			Repertoires.signs().ignore( Repertoires.signs().lastFoundAt() );

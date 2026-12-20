@@ -19,13 +19,16 @@ import org.enguage.util.sys.Fs;
 import org.enguage.util.sys.Shell;
 
 public class Enguage {
-	
+
+	private static final Audit      audit = new Audit( "Enguage" );
 	private static final String COPYRIGHT = "Martin Wheatman, 2001-4, 2011-26";
 	public  static final String RO_SPACE  = "etc"+ File.separator;
 	public  static final String RW_SPACE  = "var"+ File.separator;
 
+	//Singleton
 	private Enguage() {
 		Audit.suspend();
+		Fs.root( RW_SPACE );
 		Concept.addNames( Concept.list() );
 		Config.load( "config.xml" );
 		Audit.resume();
@@ -34,20 +37,16 @@ public class Enguage {
 	}
 	private static final Enguage enguage = new Enguage();
 	public  static final Enguage get() {return enguage;}
-	
-	private static Audit   audit   = new Audit( "Enguage" );
+	// --
 
+	public         void    location( String root ) {Fs.root( root );}
+	
 	private static Shell   shell   = new Shell( "Enguage", COPYRIGHT );
 	public  static Shell   shell() {return shell;}
 	
 	private        boolean imagined = false;
 	public         boolean imagined() {return imagined;}
 	public         void    imagined( boolean img ) {imagined = img;}
-	
-	
-	public         String location = RW_SPACE;
-	public         void location( String root ) {Fs.root( root );}
-	
 	
 	private Strings mediateSingle( String uid, Strings utterance ) {
 		audit.in("mediateSingle", "uid="+ uid +", utt="+ utterance );
@@ -87,7 +86,6 @@ public class Enguage {
 			shell.aloudIs( true ); // sets aloud for whole session if reading from fp
 		}
 
-		
 		// This is only ever constructed when finally replying...
 		// reply "ok, you need ..." ===> 'ok, you need a coffee'
 		Strings reply = r.toReferent( utterance );
@@ -96,38 +94,40 @@ public class Enguage {
 		return reply;
 	}
 	
-	public String multiMediate( String uid, Strings said ) {
-		audit.in( "mediateMulti", "uid="+uid+", said="+said );
-		Strings rc = new Strings();
-		for (Strings single :
-				Utterance.conjuntionAlley(
-						said, Config.andConjunction()
-			)	)
-		{
-			Strings reply = mediateSingle( uid, single );
-			if (!rc.isEmpty()) {
-				rc.add( 
-					Felicity.typeFromStrings( reply )
-						.felicitous() ? "and" : "but"
-				);
-			}
-			rc.addAll( reply );
-		}
-		audit.out( rc );
-		return rc.toString();
-	}
-	
 	private static final Strings DEBUG_ON  = new Strings( "debug  on" );
 	private static final Strings DEBUG_OFF = new Strings( "debug off" );
-	public String mediateDefaultDebug( Strings said ) {
+	
+	public String enguage( Strings said ) {
+		return enguage( Overlay.DEFAULT_USERID, said );
+	}
+	
+	public String enguage( String uid, Strings said ) {
+		Strings rc = new Strings();
+		audit.in( "enguage", "uid="+uid+", said="+said );
+		
 		if (said.equals( DEBUG_ON ))
-			return Audit.on().toString();
+			rc = Audit.on();
 		
 		else if (said.equals( DEBUG_OFF ))
-			return Audit.off().toString();
+			rc = Audit.off();
 		
-		else
-			return multiMediate( Overlay.DEFAULT_USERID, said );
+		else {
+			for (Strings single :
+					Utterance.conjuntionAlley(
+							said, Config.andConjunction()
+				)	)
+			{
+				Strings reply = mediateSingle( uid, single );
+				if (!rc.isEmpty()) {
+					rc.add( 
+						Felicity.typeFromStrings( reply )
+							.felicitous() ? "and" : "but"
+					);
+				}
+				rc.addAll( reply );
+		}	}
+		audit.out( rc );
+		return rc.toString();
 	}
 	
 	/* ************************************************************************
@@ -182,7 +182,7 @@ public class Enguage {
 		
 		Strings cmds = new Strings( args );
 		
-		enguage.location( Enguage.doArgsGetDir( cmds, RW_SPACE ) );
+		Enguage.get().location( Enguage.doArgsGetDir( cmds, RW_SPACE ) );
 				
 		String cmd = cmds.isEmpty() ? "" : cmds.remove( 0 );
 		if (cmd.equals( "" )) {
@@ -198,5 +198,5 @@ public class Enguage {
 			cmds = cmds.toLowerCase();
 			
 			// ...and interpret
-			Audit.log( enguage.mediateDefaultDebug( cmds ));
+			Audit.log( Enguage.get().enguage( cmds ));
 }	}	}

@@ -26,7 +26,7 @@ On "run the database command PHRASE-CMD":
 On "run DATABASE command PHRASE-CMD":
 	is the database service running;
 	if not, reply "sorry, the database is not running";
-	run "mariadb -N -e 'use DATABASE ; CMD;'";
+	run "mariadb -N -e 'use DATABASE; CMD;'";
 	if not, reply "sorry, CMD failed".
 
 On "show databases",

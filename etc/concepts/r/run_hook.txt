@@ -1,4 +1,5 @@
-On "test the run hook", run "echo 'hello:world'".
+On "test the run hook",
+	run "echo 'hello:world'".
 
 On "what is the test hook":
 	run "echo 'hello:world'";
