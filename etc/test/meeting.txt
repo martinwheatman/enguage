@@ -11,3 +11,5 @@ Where am I meeting gary: you're meeting gary at the pub.
 When am I meeting dad:    i don't know if you're meeting dad.
 Where am I meeting dad:   i don't know if you're meeting dad.
 
+
+I am not meeting bob:   yes, i know.
