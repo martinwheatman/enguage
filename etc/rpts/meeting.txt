@@ -56,8 +56,8 @@ On "where is SUBJECT meeting PHRASE-WHOM":
 	# check if by checking location...
 	get the location of WHOM from SUBJECT meeting list;
 	if not, reply "i do not know where SUBJECT is meeting WHOM";
-	# ok, get the whole caboose...
-	get SUBJECT meeting list;
+	# ok, get just this meeting...
+	perform "items get SUBJECT meeting WHOM";
 	reply "SUBJECT is meeting ...".
 	
 On "where am i meeting PHRASE-WHOM":
@@ -69,8 +69,8 @@ On "where am i meeting PHRASE-WHOM":
 	# check if by checking location...
 	get the location of WHOM from i meeting list;
 	if not, reply "i do not know where you are meeting WHOM";
-	# ok, get the whole caboose...
-	get i meeting list;
+	# ok, get just this meeting...
+	perform "items get i meeting WHOM";
 	reply "you are meeting ...".
 
 On "SUBJECT is not meeting PHRASE-WHOM":
