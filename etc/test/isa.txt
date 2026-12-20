@@ -5,3 +5,12 @@
 # */
 a queen is a monarch: ok, a queen is a monarch.
 
+
+# A class keeps its parent when siblings and instances are declared later.
+a dog is a mammal:      ok, a dog is a mammal.
+a mammal is an animal:  ok, a mammal is an animal.
+a cat is a mammal:      ok, a cat is a mammal.
+fido is a dog:          ok, fido is a dog.
+is fido a mammal:       yes, fido is a mammal.
+is fido an animal:      yes, fido is an animal.
+is fido a cat:          no, fido is not a cat.
