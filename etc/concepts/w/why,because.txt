@@ -76,7 +76,7 @@ On "does SAID-EFFECT because SAID-CAUSE", do EFFECT because CAUSE.
 #] am i baking a cake     : yes, you're baking a cake.
 #] how many eggs do i need: 3, you need 3 eggs.
 #] why do i need 3 eggs   : because you're baking a cake.
-#] why am i baking a cake : i don't know.
+#] why am i baking a cake : sorry, i don't know.
 #] do i need 3 eggs because i am baking a cake:
 #] 			yes, you need 3 eggs because you're baking a cake.
 
