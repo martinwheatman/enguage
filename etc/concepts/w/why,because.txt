@@ -36,7 +36,6 @@ On "why might SAID-EFFECT":
 	if not, reply "i don't know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
-On "why does SAID-EFFECT", why do EFFECT.
 
 On "why should we PHRASE-ACTION":
 	should we ACTION;
