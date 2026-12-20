@@ -233,8 +233,8 @@ On "i need AND-LIST-THESE": #a cup of coffee and some biscuits
 
 On "i        need         NUMERIC-QUANTITY", i need QUANTITY THIS.
 
-On "i        need to get  PHRASE-THIS", me needs THIS.
-On "i do not need to get  PHRASE-THIS", me does not need THIS.
+On "i        need to get  PHRASE-THIS", i        need THIS.
+On "i do not need to get  PHRASE-THIS", i do not need THIS.
 
 On "i do not need AND-LIST-THESE":
 	i does not need THESE;
@@ -347,6 +347,8 @@ On "we        need nothing",      i need nothing.
 #] i have to go to town:       yes, i know.
 #] i don't need to go to town: ok, you don't need to go to town.
 #] what do i need:             you don't need anything.
+#] i need to get bread:        ok, you need bread.
+#] i don't need to get bread:  ok, you don't need bread.
 			
 #] echo Numerical Context:-.
 #] i need nothing.
