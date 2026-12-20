@@ -17,7 +17,7 @@
 # Affirmative statements
 On "SUBJECT must PHRASE-X":
 	X exists in SUBJECT mustNot list;
-	if so, reply "no, you must not X";
+	if so, reply "no, SUBJECT must not X";
 	X exists in SUBJECT may list;
 	if so, reply "no, SUBJECT may X";
 	add X to SUBJECT must list;
@@ -94,7 +94,7 @@ On "what must SUBJECT not do":
 
 On "what may SUBJECT do":
 	get SUBJECT may list;
-	if not, reply "there is nothing SUJECT is permitted to do";
+	if not, reply "there is nothing SUBJECT is permitted to do";
 	reply "SUBJECT may ...".
 
 
@@ -114,6 +114,9 @@ On "what may SUBJECT do":
 #] you may take a day off:         Ok, you may take a day off.
 
 #] you must wear pink:             No, you may wear pink.
+#] martin must not smoke:          OK, martin must not smoke.
+#] martin must smoke:              no, martin must not smoke.
+#] what may martin do:             there is nothing martin is permitted to do.
 
 #] must you attend the meeting:    I don't know.
 #] must you help with the project: Yes, you must help with the project.
