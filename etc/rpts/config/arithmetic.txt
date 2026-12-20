@@ -14,10 +14,11 @@ On "+ NUMERIC-X":
 	reply "plus X makes SUBTOTAL".
 
 On "add NUMERIC-X", + X.
+On "plus NUMERIC-X", + X.
      
 On "minus NUMERIC-X":
 	evaluate SUBTOTAL minus X;
-	set subtotal to ...";
+	set subtotal to ...;
 	reply "minus X makes SUBTOTAL".
     
 On "take away NUMERIC-X", minus X.
@@ -39,7 +40,7 @@ On "equals", reply "SUBTOTAL".
 
 On "divided by NUMERIC-X":
 	evaluate SUBTOTAL divided by X;
-	set subtotal to ...";
+	set subtotal to ...;
 	reply "divided by X makes SUBTOTAL".
 
 
