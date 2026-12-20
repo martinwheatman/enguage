@@ -28,7 +28,7 @@ On "why am i PHRASE-EFFECT":
 	am i EFFECT;
 	if not, reply "sorry, i didn't know you are EXT-EFFECT";
 	get the cause of i am EFFECT from our causal list;
-	if not, reply "i do not know";
+	if not, reply "sorry, i do not know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
 
