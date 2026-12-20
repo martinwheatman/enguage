@@ -3,5 +3,6 @@ On "CITY is in COUNTRY":
 	reply "ok, CITY is in COUNTRY".
 	
 On "i am in CITY":
-	get the country of CITY from i cityCountry list;
+	perform "items getAttrVal i cityCountry country CITY";
+	if not, reply "sorry, i do not know where CITY is";
 	reply "ok, you are in ...".

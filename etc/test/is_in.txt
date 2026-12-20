@@ -1,0 +1,3 @@
+i am in paris:       sorry, i don't know where paris is.
+paris is in france:  ok, paris is in france.
+i am in paris:       ok, you're in france.
