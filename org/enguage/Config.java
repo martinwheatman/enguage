@@ -44,7 +44,8 @@ public class Config {
 	private static boolean setLists( String name, String value ) {
 		     if (name.equals("ANDCONJUNCTIONS")) andConjunction( value );
 		else if (name.equals("ORCONJUNCTIONS"))   orConjunction( value );
-		else if (name.equals("PROPAGATEREPLY")) propagateReplys( new Strings( value ));
+		else if (name.equals("PROPAGATEREPLY"))  propagateReplys( new Strings( value ));
+		else if (name.equals("PROPAGATEERRORS")) propagateReplys( new Strings( value ));
 		else if (name.equals("ANDLISTFORMAT" )) andListFormat( value);
 		else if (name.equals("LISTFORMATSEP" )) listSep(       value);
 		else if (name.equals( "ORLISTFORMAT" )) orListFormat(  value );

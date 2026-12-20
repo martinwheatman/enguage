@@ -5,7 +5,12 @@ SHAR=enguage.shar
 ANDLIBS=lib
 
 default:
-	@echo "Usage: make [ snap | jar | shar | swing | android | flatpak | clean ]" >&2
+	@echo "Usage: make [ test | snap | jar | shar | swing | android | flatpak | clean ]" >&2
+
+test: opt/test/UnitTest.class
+	
+opt/test/UnitTest.class: opt/test/UnitTest.java org/enguage org/enguage/util org/enguage/signs
+	javac opt/test/UnitTest.java
 
 install: android
 	rm -rf ${INSTALL}/src/main/assets/etc

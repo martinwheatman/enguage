@@ -354,7 +354,8 @@ public class Intention {
 	 */
 	public Reply reply( Reply r, Strings values ) {
 		audit.in( "rely", "reply="+ r +", values="+ values );
-		if (values.equals( Config.propagateReplys() ))
+		if (values.equals( Config.propagateReplys() ) ||
+			values.equals( Config.propagateErrors() )	)
 			r.doneIs( true ); // just pass out this reply
 			
 		else { // reply "I don't understand" is like an exception?

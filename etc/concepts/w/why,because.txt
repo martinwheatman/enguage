@@ -5,8 +5,8 @@ On "SAID-EFFECT because SAID-CAUSE":
 	if so, reply "sorry, EXT-CAUSE because EXT-EFFECT";
 	is EFFECT because CAUSE;
 	if so, reply "yes, i know";
-	CAUSE;	if not, say so;
-	EFFECT;	if not, say so;
+	CAUSE;	if not, say why not;
+	EFFECT;	if not, say why not;
 	perform "items add our causal EFFECT CAUSE";
 	reply "ok, EXT-EFFECT because EXT-CAUSE".
 	
@@ -17,9 +17,9 @@ On "is SAID-EFFECT because SAID-CAUSE":
 
 On "why do SAID-EFFECT":
 	do EFFECT;
-	if not, say so;
+	if not, say why not;
 	get the cause of EFFECT from our causal list;
-	if not, reply "i do not know";
+	if not, reply "sorry, i do not know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
 On "why does SAID-EFFECT", why do EFFECT.
@@ -34,23 +34,23 @@ On "why am i PHRASE-EFFECT":
 
 On "why might SAID-EFFECT":
 	get the cause of EFFECT from our causal list;
-	if not, reply "i don't know";
+	if not, reply "sorry, i do not know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
 
 On "why should we PHRASE-ACTION":
 	should we ACTION;
-	if not, say so;
+	if not, say why not;
 	get the cause of we should ACTION from our causal list;
-	if not, reply "i don't know";
+	if not, reply "sorry, i do not know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
 
 On "why should you PHRASE-ACTION":
 	should you ACTION;
-	if not, say so;
+	if not, say why not;
 	get the cause of you should ACTION from our causal list;
-	if not, reply "i don't know";
+	if not, reply "sorry, i do not know";
 	set cause to ...;
 	reply "because EXT-CAUSE".
 
@@ -60,16 +60,18 @@ On "do SAID-EFFECT because SAID-CAUSE":
 	is EFFECT because CAUSE;
 	if not, reply "sorry, it is not the case EXT-EFFECT because EXT-CAUSE";
 	reply "yes, EXT-EFFECT because EXT-CAUSE".
+	
 On "does SAID-EFFECT because SAID-CAUSE", do EFFECT because CAUSE.
 
 
-## Unit test
+## - - -  Unit tests  - - -
 #] subtitle Simple action demo:-.
 #] i am baking a cake:     i know|ok, you're     baking a cake.
 #] am i baking a cake:     yes,               you're     baking a cake.
 #] i am not baking a cake: ok, you're not baking a cake.
 			
 #] subtitle Why/because:-.
+#] why do i need 3 eggs: no , you don't need 3 eggs.
 #] i am baking a cake so i need 3 eggs:
 #] 			ok, you need 3 eggs because you're baking a cake.
 #] am i baking a cake     : yes, you're baking a cake.
@@ -103,5 +105,3 @@ On "does SAID-EFFECT because SAID-CAUSE", do EFFECT because CAUSE.
 #] i do not need any eggs:  ok, you don't need any eggs.
 #] why do i need 3 eggs:    no, you don't need 3 eggs.
 #] why might i need 3 eggs: because you're baking a cake.
-
-#] Ok: ok.
