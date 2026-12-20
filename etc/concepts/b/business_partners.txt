@@ -77,7 +77,7 @@ On "how many PHRASE-ENTITIES are there":
 	reply "..., there are ... ENTITIES".
 
 On "list the PHRASE-ENTITIES":
-	run "curl -sG "
+	run "set -o pipefail; curl -sG "
 		+"	'https://SERVER/SERVICE/API_"
 		+SL-UC-US-ENTITIES
 		+"/A_"
