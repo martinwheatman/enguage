@@ -204,10 +204,10 @@ On "does SUBJECT need NUMERIC-QUANTITY UNIT of PHRASE-THIS":
 # how many...
 #########################################
 On "how many UNIT of PHRASE-THIS does SUBJECT need":
-	THIS exists in SUBJECT needs;
+	THIS exists in SUBJECT needs list;
 	if not, reply "SUBJECT does not need THIS";
-	how many UNIT of THIS in me needs list;
-	reply "..., SUBJECT needs ... UNIT of THIS".
+	how many UNIT of THIS in SUBJECT needs list;
+	reply "..., SUBJECT needs ... PLURAL-UNIT of THIS".
 
 On "how many PHRASE-THIS does SUBJECT need":
 	THIS exists in SUBJECT needs list;
@@ -401,6 +401,11 @@ On "we        need nothing",      i need nothing.
 #] martin doesn't need anything.
 #] ruth   doesn't need anything.
 			
+#] echo Units, third person:-.
+#] martin needs 2 cups of tea:            ok, martin needs 2 cups of tea.
+#] how many cups of tea does martin need: 2, martin needs 2 cups of tea.
+#] martin doesn't need anything.
+
 #] echo Pronouns - see need+needs.txt:-.
 #] i need nothing.
 			
