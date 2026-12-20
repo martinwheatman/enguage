@@ -24,9 +24,16 @@ public class Enguage {
 	public  static final String RO_SPACE  = "etc"+ File.separator;
 	public  static final String RW_SPACE  = "var"+ File.separator;
 
-	private static Enguage enguage;
-	public  static Enguage get() {return enguage;}
-	public  static void    set( Enguage e ) {enguage = e;}
+	private Enguage() {
+		Audit.suspend();
+		Concept.addNames( Concept.list() );
+		Config.load( "config.xml" );
+		Audit.resume();
+		// we should be attached here =b
+		Spoken.loadAll();
+	}
+	private static final Enguage enguage = new Enguage();
+	public  static final Enguage get() {return enguage;}
 	
 	private static Audit   audit   = new Audit( "Enguage" );
 
@@ -36,17 +43,11 @@ public class Enguage {
 	private        boolean imagined = false;
 	public         boolean imagined() {return imagined;}
 	public         void    imagined( boolean img ) {imagined = img;}
-		
-	public  Enguage() {this( RW_SPACE );}
-	public  Enguage( String root ) {
-		Audit.suspend();
-		Fs.root( root );
-		Concept.addNames( Concept.list() );
-		Config.load( "config.xml" );
-		Audit.resume();
-		// we should be attached here =b
-		Spoken.loadAll();
-	}
+	
+	
+	public         String location = RW_SPACE;
+	public         void location( String root ) {Fs.root( root );}
+	
 	
 	private Strings mediateSingle( String uid, Strings utterance ) {
 		audit.in("mediateSingle", "uid="+ uid +", utt="+ utterance );
@@ -181,7 +182,7 @@ public class Enguage {
 		
 		Strings cmds = new Strings( args );
 		
-		enguage = new Enguage( Enguage.doArgsGetDir( cmds, RW_SPACE ) );
+		enguage.location( Enguage.doArgsGetDir( cmds, RW_SPACE ) );
 				
 		String cmd = cmds.isEmpty() ? "" : cmds.remove( 0 );
 		if (cmd.equals( "" )) {

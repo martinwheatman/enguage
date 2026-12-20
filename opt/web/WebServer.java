@@ -4,31 +4,29 @@ import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 
-import org.enguage.Enguage;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
 
 public class WebServer {
 	
-	static private int     port = 8080;
-	static public  int     port() {return port;}
-	static public  boolean port( String p ) {
+	private static int     port = 8080;
+	public  static int     port() {return port;}
+	public  static boolean port( String p ) {
 		try{ port = Integer.valueOf( p );
 			 return true;
 		} catch (NumberFormatException ignore) {
 			 return false;
 	}	}
 	
-	static private String root = "";
-	static public  String root() {return root;}
-	static public  void   root( String r ) {
-		if (!r.contains( ".." ))
-			new File( root = r ).mkdirs();
-	}
+	private static String root = "";
+	public  static String root() {return root;}
+	public  static void   root( String r ) {
+		if (!r.contains( ".." )) {
+			root = r; 
+			new File( r ).mkdirs();
+	}	}
 	
-	static public void server( int port ) {
-
-		Enguage.set( new Enguage() );
+	public  static  void server( int port ) {
 
 		try (ServerSocket server = new ServerSocket( port, 5 )) {	
 			Audit.log(
@@ -42,7 +40,7 @@ public class WebServer {
 			e.printStackTrace();
 	}	}
 	
-	public static void main( String arg[]) {
+	public static void main( String[] arg) {
 		Strings args = new Strings( arg );
 
 		for (String argc : args)

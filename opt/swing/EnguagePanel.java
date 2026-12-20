@@ -105,7 +105,7 @@ public class EnguagePanel extends JPanel {
 	}
 	public static void main(String[] args) {
 		
-		Enguage.set( new Enguage( Enguage.RW_SPACE ));
+		Enguage.get().location( Enguage.RW_SPACE );
 		
 		javax.swing.SwingUtilities.invokeLater( new Runnable() {
 			public void run() {
