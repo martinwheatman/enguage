@@ -93,7 +93,12 @@ On "am i meeting PHRASE-WHOM":
 	reply "yes, you are meeting WHOM".
 
 On "who is SUBJECT meeting":
+	set output format to "WHOM,LOCATOR LOCATION,WHEN";
 	perform "items get SUBJECT meeting";
 	if not, reply "SUBJECT is not meeting anybody";
 	reply "SUBJECT is meeting ...".
-On "who am i meeting", who is i meeting.
+On "who am i meeting":
+	set output format to "WHOM,LOCATOR LOCATION,WHEN";
+	perform "items get i meeting";
+	if not, reply "you are not meeting anybody";
+	reply "you are meeting ...".
