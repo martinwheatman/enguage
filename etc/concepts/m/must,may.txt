@@ -78,7 +78,7 @@ On "may SUBJECT PHRASE-X":
 	X exists in SUBJECT mustNot list;
 	if so, reply "No, SUBJECT must not X";
 	X exists in SUBJECT may list;
-	if so, reply "Yes, SUBJECT must not X";
+	if so, reply "Yes, SUBJECT may X";
 	reply "I don't know".
 
 ## General Queries...
@@ -121,6 +121,7 @@ On "what may SUBJECT do":
 #] must you attend the meeting:    I don't know.
 #] must you help with the project: Yes, you must help with the project.
 #] may  you help with the project: no,  you must help with the project.
+#] may  you wear pink:             Yes, you may wear pink.
 
 ## General responses
 #] what must you do:               You must go to the store, and help with the project.
