@@ -1,0 +1,6 @@
+# Notion's answers to the notes role.  Tool and parameter names are those of Notion's
+# hosted MCP server as exposed by the Notion connector on 19 Dec 2026.
+notes search WHAT
+	notion-search {"query":"{WHAT}"}
+notes read WHICH
+	notion-fetch {"id":"{id WHICH}"}

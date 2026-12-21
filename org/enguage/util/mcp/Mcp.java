@@ -25,7 +25,7 @@ import org.enguage.util.sys.Fs;
  *  answers in speakable text beginning "ok," or "sorry,".  Identifiers, addresses
  *  and tokens stay in here; the engine only ever sees words.
  *
- *    mode live|replay|record        search WORDS           connect SERVER      done
+ *    mode live|replay|record|dry       search WORDS           connect SERVER      done
  *    disconnect SERVER              servers                tools SERVER
  *    describe SERVER TOOL           call SERVER TOOL ARGS  confirm | cancel    more
  *    journal last|count             refresh SERVER
@@ -43,7 +43,15 @@ public class Mcp {
 			"{\"notion\":  {\"url\":\"https://mcp.notion.com/mcp\"},"+
 			" \"deepwiki\":{\"url\":\"https://mcp.deepwiki.com/mcp\"},"+
 			" \"gmail\":   {\"url\":\"https://gmailmcp.googleapis.com/mcp/v1self\"},"+
-			" \"calendar\":{\"url\":\"https://calendarmcp.googleapis.com/mcp/v1self\"}}";
+			" \"calendar\":{\"url\":\"https://calendarmcp.googleapis.com/mcp/v1self\"},"+
+			" \"todoist\": {\"url\":\"https://ai.todoist.net/mcp\"},"+
+			" \"linear\":  {\"url\":\"https://mcp.linear.app/mcp\"},"+
+			" \"asana\":   {\"url\":\"https://mcp.asana.com/mcp\"},"+
+			" \"slack\":   {\"url\":\"https://mcp.slack.com/mcp\"},"+
+			" \"maps\":    {\"url\":\"https://mapstools.googleapis.com/mcp\"},"+
+			" \"weather\": {\"url\":\"https://gateway.pipeworx.io/weather/mcp\"},"+
+			" \"jira\":    {\"url\":\"https://mcp.atlassian.com/v2/mcp\"},"+
+			" \"faceabot_wikipedia\":{\"url\":\"https://faceabot.com/tools-mcp/wikipedia\"}}";
 
 	// ------------------------------------------------------------------ state
 	private static String mode    = env( "ENGUAGE_MCP", "live" ); // live | replay | record
@@ -116,7 +124,12 @@ public class Mcp {
 	private static Map<String,Object> directory() {
 		Map<String,Object> d = Json.map( Json.parse( KNOWN ));
 		File f = new File( root(), "servers.json" );
-		if (f.exists()) d.putAll( Json.map( Json.parse( Fs.stringFromFile( f.getPath()))));
+		if (f.exists())
+			for (Map.Entry<String,Object> e : Json.map( Json.parse( Fs.stringFromFile( f.getPath()))).entrySet()) {
+				Map<String,Object> entry = Json.map( d.get( e.getKey())); // add to a built-in one, e.g. a client id
+				entry.putAll( Json.map( e.getValue()));
+				d.put( e.getKey(), entry );
+			}
 		return d;
 	}
 	/** url, command, client_id, client_secret for a server; null if unknown */
@@ -158,7 +171,7 @@ public class Mcp {
 		Wire w = wires.get( server );
 		if (w == null) {
 			Object s = settings( server );
-			if (mode.equals( "replay" ))                    w = new Wire.Replay( server, variant );
+			if (offline())                                  w = new Wire.Replay( server, variant );
 			else if (s == null)                             throw new IOException( server +" is new to me" );
 			else if (!Json.text( s, "command" ).isEmpty())  w = new Wire.Stdio( Json.text( s, "command" ));
 			else                                            w = new Wire.Http( server, Json.text( s, "url" ));
@@ -166,6 +179,8 @@ public class Mcp {
 		}
 		return w;
 	}
+	/** replay answers from recordings; dry needs only the stored contract and says what it would call */
+	private static boolean offline() {return mode.equals( "replay" ) || mode.equals( "dry" );}
 	private static Object rpc( String server, String method, Object params ) throws IOException {
 		if (env( "ENGUAGE_MCP_DEBUG", null ) != null) // see exactly what is sent
 			System.err.println( "mcp> "+ server +" "+ method +" "+ Json.str( params ));
@@ -200,7 +215,7 @@ public class Mcp {
 		Fs.stringToFile( contractFile( server ).getPath(), Json.str( Json.obj( "tools", tools )));
 		contracts.remove( server );
 
-		File pack = new File( "etc/rpts/mcp/packs", server +".pack" ); // optional hand-written shortcuts
+		File pack = Roles.file( server, "pack.txt" ); // optional hand-written shortcuts that name the server
 		File rpt  = repertoireFile( server );
 		rpt.getParentFile().mkdirs();
 		Fs.stringToFile( rpt.getPath(), Speak.repertoire(
@@ -211,12 +226,46 @@ public class Mcp {
 		return tools;
 	}
 	private static String count( int n, String what ) {return n +" "+ what + (n == 1 ? "" : "s");}
+	private static String connected( String server, List<Object> tools ) {
+		int bad = Roles.misfits( server, tools ).size();
+		return "ok, "+ server +" is connected, it has "+ count( tools.size(), "tool" )
+				+ (bad == 0 ? "" : ", "+ count( bad, "shortcut" ) +" no longer fit it, say check "+ server +" shortcuts");
+	}
+	// ------------------------------------------------------------------ roles
+	private static File prefs() {return new File( root(), "roles.json" );}
+	private static String provider( String role ) {
+		List<String> able = new ArrayList<>();
+		for (String s : connected()) if (Roles.plays( s, role )) able.add( s );
+		String pref = prefs().exists() ? Json.text( Json.parse( Fs.stringFromFile( prefs().getPath())), role ) : "";
+		if (able.contains( pref )) return pref;
+		if (able.size() == 1) return able.get( 0 );
+		if (able.isEmpty()) {
+			List<String> could = Roles.known( role );
+			throw new IllegalArgumentException( could.isEmpty() ? "nothing here does "+ role
+					: "nothing connected does "+ role +", say connect "+ String.join( " or connect ", could ).replace( '_', ' ' ));
+		}
+		throw new IllegalArgumentException( Speak.join( able ).replace( '_', ' ' ) +" can do "+ role
+				+", say use "+ able.get( 0 ).replace( '_', ' ' ) +" for "+ role );
+	}
+	/** "tasks add milk": find who does tasks, and what "add milk" is to them */
+	private static String role( String role, String said ) throws IOException {
+		String server = provider( role );
+		session.server = server;
+		Roles.Answer a = Roles.find( server, role +" "+ said, session );
+		if (a == null) return "sorry, "+ server +" has no way to "+ said;
+		Object t = null;
+		for (Object each : tools( server )) if (Json.text( each, "name" ).equals( a.tool )) t = each;
+		if (t == null) return "sorry, "+ server +" no longer has "+ Speak.spoken( a.tool, server );
+		if (a.sure || Speak.readOnly( t, server )) return "ok, "+ execute( server, t, a.args );
+		pending = new Object[]{ server, t, a.args };
+		return "ok, "+ (a.say.isEmpty() ? Speak.call( t, a.args, server ) : a.say) +", shall i go ahead";
+	}
 	private static String connect( String server ) throws IOException {
-		if (!mode.equals( "replay" ) && settings( server ) == null)
+		if (!offline() && settings( server ) == null)
 			return "sorry, "+ server +" is new to me, say search integrations for "+ server;
 		forget( server );
 		try {
-			return "ok, "+ server +" is connected, it has "+ count( generate( server ).size(), "tool" );
+			return connected( server, generate( server ));
 		} catch (Wire.Unauthorized u) {
 			Auth.begin( server, Json.text( settings( server ), "url" ), u.challenge );
 			awaiting = server;
@@ -233,7 +282,7 @@ public class Mcp {
 		awaiting = null;
 		if (!p.equals( "ok" )) return p.isEmpty() ? "sorry, sign in failed" : p;
 		forget( server );
-		return "ok, "+ server +" is connected, it has "+ count( generate( server ).size(), "tool" );
+		return connected( server, generate( server ));
 	}
 	private static String disconnect( String server ) {
 		if (!contractFile( server ).exists()) return "sorry, "+ server +" is not connected";
@@ -285,6 +334,7 @@ public class Mcp {
 	}
 	private static String execute( String server, Object t, Map<String,Object> args ) throws IOException {
 		journal.add( server +" "+ Speak.call( t, args, server ));
+		if (mode.equals( "dry" )) return "would call "+ server +" "+ Speak.call( t, args, server );
 		Object res = rpc( server, "tools/call", Json.obj( "name", Json.text( t, "name" ), "arguments", args ));
 		session.server = server;
 		return Speak.result( res, session );
@@ -378,7 +428,7 @@ public class Mcp {
 	}
 	private static boolean known( String server ) {
 		return contractFile( server ).exists() || directory().get( server ) != null
-				|| (mode.equals( "replay" ) && Wire.fixture( server + variant ).exists());
+				|| (offline() && Wire.fixture( server + variant ).exists());
 	}
 	/** the server named at the start of these words: the longest known one, else the first word */
 	private static int serverWords( List<String> w, int from ) {
@@ -407,7 +457,7 @@ public class Mcp {
 		String cmd    = w.isEmpty()   ? "" : w.get( 0 );
 		boolean whole = Arrays.asList( "connect", "disconnect", "refresh", "tools", "resources", "prompts" ).contains( cmd );
 		int n = whole ? w.size() - 1 : serverWords( w, 1 ); // how many words name the server
-		String server = n < 1 ? "" : id( String.join( " ", w.subList( 1, 1 + n )));
+		String server = n < 1 || n > w.size() - 1 ? "" : id( String.join( " ", w.subList( 1, 1 + n )));
 		int next = 1 + Math.max( n, 0 );                    // where the rest begins
 		String reply;
 		try {
@@ -465,6 +515,27 @@ public class Mcp {
 				case "prompts":   reply = named( server, "prompts/list",   "prompts",   "prompts"   ); break;
 				case "read":      reply = read(   server, rest( w, next )); break;
 				case "prompt":    reply = prompt( server, rest( w, next )); break;
+				case "do":     reply = role( w.size() > 1 ? w.get( 1 ) : "", rest( w, 2 )); server = session.server; break;
+				case "prefer": { // prefer ROLE SERVER...
+					String role = w.size() > 1 ? w.get( 1 ) : "";
+					server = id( rest( w, 2 ));
+					if (!Roles.plays( server, role )) {reply = "sorry, "+ server +" has no shortcuts for "+ role; break;}
+					Map<String,Object> p = prefs().exists() ? Json.map( Json.parse( Fs.stringFromFile( prefs().getPath()))) : Json.obj();
+					p.put( role, server );
+					root().mkdirs();
+					Fs.stringToFile( prefs().getPath(), Json.str( p ));
+					reply = "ok, "+ server +" it is for "+ role;
+					break;
+				}
+				case "lint": {
+					server = id( rest( w, 1 ));
+					List<String> bad = Roles.misfits( server, tools( server ));
+					if (tools( server ).isEmpty()) reply = "sorry, "+ server +" is not connected";
+					else if (Roles.count( server ) == 0) reply = "sorry, "+ server +" has no shortcuts";
+					else reply = bad.isEmpty() ? "ok, "+ count( Roles.count( server ), "shortcut" ) +", all usable"
+							: "sorry, "+ bad.size() +" of "+ count( Roles.count( server ), "shortcut" ) +" are no use with "+ server +", "+ Speak.join( bad );
+					break;
+				}
 				case "hint": // "use SERVER ..." matched nothing more specific
 					reply = contractFile( server ).exists()
 							? "sorry, "+ server +" has no such tool, say what can you do with "+ server

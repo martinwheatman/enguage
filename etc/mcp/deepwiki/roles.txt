@@ -1,0 +1,8 @@
+# DeepWiki's answers to the code role.  Tool and parameter names are from the tool list the
+# server returned when connected on 18 Dec 2026.  A repository is said as "owner/name".
+code ask REPO about QUESTION
+	ask_wiki_question {"repoName":"{REPO}","question":"{QUESTION}"}
+code topics REPO
+	read_wiki_structure {"repoName":"{REPO}"}
+code read REPO
+	read_wiki_contents {"repoName":"{REPO}"}

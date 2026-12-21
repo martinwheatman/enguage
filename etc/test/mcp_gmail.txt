@@ -1,0 +1,58 @@
+# Gmail, through the mail role.
+# Runs offline against the contract stored in etc/test/mcp/gmail.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect gmail:
+	ok, gmail is disconnected | sorry, gmail is not connected.
+connect gmail: ok, gmail is connected, it has 8 tools.
+check gmail shortcuts: ok, 14 shortcuts, all usable.
+do i have any new email:
+	ok, would call gmail search threads with query is unread in inbox.
+check my inbox:
+	ok, would call gmail search threads with query is unread in inbox.
+any new mail:
+	ok, would call gmail search threads with query is unread in inbox.
+do i have any email from ruth:
+	ok, would call gmail search threads with query from ruth.
+has ruth sent me an email:
+	ok, would call gmail search threads with query from ruth.
+search my email for the gas bill:
+	ok, would call gmail search threads with query the gas bill.
+find the email about the gas bill:
+	ok, would call gmail search threads with query the gas bill.
+read "t1" email: ok, would call gmail get thread with thread id t1.
+what does "t1" email say:
+	ok, would call gmail get thread with thread id t1.
+email "ruth@example.com" saying running late:
+	ok, send an email to ruth @ example.com saying running late, shall i go ahead.
+go ahead:
+	ok, would call gmail send message with to ruth at example.com and body running late.
+send an email to "ruth@example.com" saying running late:
+	ok, send an email to ruth @ example.com saying running late, shall i go ahead.
+cancel: ok, cancelled.
+email "ruth@example.com" about lunch saying see you at one:
+	ok, send an email to ruth @ example.com about lunch saying see you at one, shall i go ahead.
+cancel: ok, cancelled.
+draft an email to "ruth@example.com" saying thanks:
+	ok, would call gmail create draft with to ruth at example.com and body thanks.
+delete "t1" email: ok, move that email to the bin, shall i go ahead.
+go ahead: ok, would call gmail trash thread with thread id t1.
+bin "t1" email: ok, move that email to the bin, shall i go ahead.
+cancel: ok, cancelled.
+archive "t1" email:
+	ok, would call gmail unlabel thread with thread id t1 and label ids INBOX.
+mark "t1" email as read:
+	ok, would call gmail unlabel thread with thread id t1 and label ids UNREAD.
+mark "t1" email as unread:
+	ok, would call gmail label thread with thread id t1 and label ids UNREAD.
+star "t1" email:
+	ok, would call gmail label thread with thread id t1 and label ids STARRED.
+unstar "t1" email:
+	ok, would call gmail unlabel thread with thread id t1 and label ids STARRED.
+what email labels do i have: ok, would call gmail list labels.
+use gmail search threads with query from ruth:
+	ok, would call gmail search threads with query from ruth.
+email ruth saying hello: sorry, there is no address for ruth.
+disconnect gmail:
+	ok, gmail is disconnected | sorry, gmail is not connected.

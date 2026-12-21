@@ -1,0 +1,8 @@
+# Faceabot Wikipedia's answers to the lookup role.  Tool and parameter names are from the
+# tool list the server returned when connected on 18 Dec 2026.
+lookup search WHAT
+	wiki_search {"query":"{WHAT}"}
+lookup summary WHAT
+	wiki_summary {"title":"{WHAT}"}
+lookup article WHAT
+	wiki_article {"title":"{WHAT}"}

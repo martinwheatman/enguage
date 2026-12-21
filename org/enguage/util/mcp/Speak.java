@@ -169,13 +169,18 @@ public class Speak {
 		StringBuilder sb = new StringBuilder( spoken( Json.text( tool, "name" ), server ));
 		boolean first = true;
 		for (Map.Entry<String,Object> e : args.entrySet()) {
-			Object v = e.getValue();
-			List<String> vs = new ArrayList<>();
-			if (v instanceof List) for (Object o : (List<?>)v) vs.add( say( o.toString())); else vs.add( say( String.valueOf( v )));
-			sb.append( first ? " with " : " and " ).append( spoken( e.getKey(), null )).append( " " ).append( join( vs ));
+			sb.append( first ? " with " : " and " ).append( spoken( e.getKey(), null )).append( " " ).append( flat( e.getValue()));
 			first = false;
 		}
 		return sb.toString();
+	}
+	/** a value to say: lists joined, and the fields of anything nested named */
+	private static String flat( Object v ) {
+		List<String> vs = new ArrayList<>();
+		if (v instanceof List) for (Object o : (List<?>)v) vs.add( flat( o ));
+		else if (v instanceof Map) for (Map.Entry<?,?> e : ((Map<?,?>)v).entrySet()) vs.add( spoken( e.getKey().toString(), null ) +" "+ flat( e.getValue()));
+		else return say( String.valueOf( v ));
+		return join( vs );
 	}
 	public static String describe( Object tool, String server ) {
 		List<Object> required = Json.list( Json.at( tool, "inputSchema", "required" ));
@@ -199,7 +204,7 @@ public class Speak {
 
 	// ---------------------------------------------------------------- results
 	private static final List<String> LABELS = Arrays.asList(
-			"title", "name", "subject", "summary", "label", "displayName", "text", "snippet", "description" );
+			"title", "name", "subject", "summary", "content", "label", "displayName", "text", "snippet", "description" );
 
 	private static String label( Object item ) {
 		if (!(item instanceof Map)) return say( String.valueOf( item ));

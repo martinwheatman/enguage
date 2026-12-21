@@ -1,0 +1,14 @@
+# Todoist's answers to the tasks role.  Tool and parameter names are from the source of
+# Doist's official server, github.com/Doist/todoist-mcp, as of 18 Dec 2026.
+tasks add WHAT
+	sure add-tasks {"tasks":[{"content":"{WHAT}"}]}
+tasks today
+	find-tasks-by-date {"startDate":"today"}
+tasks week
+	find-tasks-by-date {"startDate":"today","daysCount":7}
+tasks find WHAT
+	find-tasks {"searchText":"{WHAT}"}
+tasks done WHICH
+	sure complete-tasks {"ids":["{id WHICH}"]}
+tasks undo WHICH
+	sure uncomplete-tasks {"ids":["{id WHICH}"]}

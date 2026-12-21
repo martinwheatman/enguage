@@ -1,0 +1,33 @@
+# Gmail's answers to the mail role.  Tool and parameter names are those of Google's
+# Gmail MCP server as exposed by the Gmail connector on 19 Dec 2026.
+mail unread
+	search_threads {"query":"is:unread in:inbox"}
+mail from WHO
+	search_threads {"query":"from:{WHO}"}
+mail search WHAT
+	search_threads {"query":"{WHAT}"}
+mail read WHICH
+	get_thread {"threadId":"{id WHICH}"}
+mail send WHO about SUBJECT saying WHAT
+	send_message {"to":["{address WHO}"],"subject":"{SUBJECT}","body":"{WHAT}"}
+	say send an email to {WHO} about {SUBJECT} saying {WHAT}
+mail send WHO saying WHAT
+	send_message {"to":["{address WHO}"],"body":"{WHAT}"}
+	say send an email to {WHO} saying {WHAT}
+mail draft WHO saying WHAT
+	sure create_draft {"to":["{address WHO}"],"body":"{WHAT}"}
+mail trash WHICH
+	trash_thread {"threadId":"{id WHICH}"}
+	say move that email to the bin
+mail archive WHICH
+	sure unlabel_thread {"threadId":"{id WHICH}","labelIds":["INBOX"]}
+mail seen WHICH
+	sure unlabel_thread {"threadId":"{id WHICH}","labelIds":["UNREAD"]}
+mail unseen WHICH
+	sure label_thread {"threadId":"{id WHICH}","labelIds":["UNREAD"]}
+mail star WHICH
+	sure label_thread {"threadId":"{id WHICH}","labelIds":["STARRED"]}
+mail unstar WHICH
+	sure unlabel_thread {"threadId":"{id WHICH}","labelIds":["STARRED"]}
+mail labels
+	list_labels {}

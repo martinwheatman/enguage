@@ -106,6 +106,16 @@ On "use PHRASE-REST":
 	if not, reply "sorry, ...";
 	reply "ok, ...".
 
+On "use PHRASE-SERVER for ROLE":
+	perform "mcp prefer ROLE SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
+On "check PHRASE-SERVER shortcuts":
+	perform "mcp lint SERVER";
+	if not, reply "sorry, ...";
+	reply "ok, ...".
+
 # a shortcut: when i say email variable who saying phrase variable what
 #             use gmail send message with to who and body what
 On "when i say SAID-X use SAID-Y", to the phrase X think use Y.

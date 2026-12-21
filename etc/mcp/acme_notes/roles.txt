@@ -1,0 +1,3 @@
+# A second made-up notes provider, to test choosing between two
+notes list
+	acme--list-notes {}

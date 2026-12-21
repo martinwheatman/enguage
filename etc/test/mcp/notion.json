@@ -1,0 +1,3 @@
+[
+{"method": "tools/list", "params": {}, "result": {"tools": [{"inputSchema": {"properties": {"page_size": {"type": "integer"}, "query": {"type": "string"}, "query_type": {"type": "string"}, "sort": {"type": "string"}}, "required": ["query"], "type": "object"}, "name": "notion-search"}, {"inputSchema": {"properties": {"id": {"type": "string"}, "include_discussions": {"type": "boolean"}}, "required": ["id"], "type": "object"}, "name": "notion-fetch"}]}}
+]

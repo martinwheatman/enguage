@@ -1,0 +1,30 @@
+# Notion, through the notes role.
+# Runs offline against the contract stored in etc/test/mcp/notion.json: each phrase must
+# become the right call to one of that service's real tools.  Nothing is sent.
+
+set mcp mode to dry: ok.
+disconnect notion:
+	ok, notion is disconnected | sorry, notion is not connected.
+connect notion: ok, notion is connected, it has 2 tools.
+check notion shortcuts: ok, 2 shortcuts, all usable.
+search my notes for the boiler:
+	ok, would call notion search with query the boiler.
+find my notes on the boiler:
+	ok, would call notion search with query the boiler.
+do i have any notes about the boiler:
+	ok, would call notion search with query the boiler.
+what do my notes say about the boiler:
+	ok, would call notion search with query the boiler.
+read "p1" note: ok, would call notion fetch with id p1.
+open "p1" note: ok, would call notion fetch with id p1.
+search notion for the boiler:
+	ok, would call notion search with query the boiler.
+find the boiler in notion:
+	ok, would call notion search with query the boiler.
+use notion search with query the boiler:
+	ok, would call notion search with query the boiler.
+make a note saying feed the cat:
+	sorry, notion has no way to add feed the cat.
+what notes do i have: sorry, notion has no way to list.
+disconnect notion:
+	ok, notion is disconnected | sorry, notion is not connected.
