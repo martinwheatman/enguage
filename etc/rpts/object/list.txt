@@ -42,7 +42,7 @@ On "get                                             SUBJ LIST list",            
 On "get                                             SUBJ LIST list where NAME equals PHRASE-VALUE",
                                                                                           perform "items   getWhere SUBJ LIST NAME VALUE".                                                                                          
 On "delete                                          SUBJ LIST list",                   perform "items     delete SUBJ LIST".
-On "how many             UNIT of PHRASE-THIS     in SUBJ LIST list",                   perform "items   quantity SUBJ needs THIS UNIT".
-On "how many                     PHRASE-THIS     in SUBJ LIST list",                   perform "items   quantity SUBJ needs THIS".
+On "how many             UNIT of PHRASE-THIS     in SUBJ LIST list",                   perform "items   quantity SUBJ LIST THIS UNIT".
+On "how many                     PHRASE-THIS     in SUBJ LIST list",                   perform "items   quantity SUBJ LIST THIS".
 
 On "clear the list", perform "items delete SUBJ LIST".
