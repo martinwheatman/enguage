@@ -1,0 +1,6 @@
+# Shortcuts for Notion's hosted server; appended to the generated repertoire.
+# Tool and parameter names are those of its search and fetch tools.
+On "search notion for PHRASE-WORDS", use notion search with query WORDS.
+On "find PHRASE-WORDS in notion",    use notion search with query WORDS.
+On "open it in notion",              use notion fetch with id it.
+On "read the PHRASE-WHICH from notion", use notion fetch with id WHICH.
