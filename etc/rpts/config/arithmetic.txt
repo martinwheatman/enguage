@@ -6,7 +6,7 @@ On "what is NUMERIC-X":
 	set subtotal to ...;
 	reply "X is ...".
 
-On "NUMERIC-X", set subtotal to X.
+On "NUMERIC-X", set subtotal to the evaluation of X.
     
 On "+ NUMERIC-X":
 	evaluate SUBTOTAL plus X;
