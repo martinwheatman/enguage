@@ -1,0 +1,8 @@
+## Greetings and thanks: no state, just a reply.
+On "hi",     reply "hello".
+On "thanks", reply "you are welcome".
+On "bye",    goodbye.
+
+#] hi:     hello.
+#] thanks: you're welcome.
+#] bye:    goodbye.
