@@ -50,7 +50,7 @@ On "extract a description of PHRASE-SOMEONE" :
 	
 #] extract a description of barack obama:
 #]		According to wikipedia , 
-#]			Barack Hussein Obama II president of the United States 
+#]			Barack Hussein Obama II who was the 44 th president of the United States 
 #]			from 2009 to 2017.
 
 
