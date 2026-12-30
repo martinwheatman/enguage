@@ -114,6 +114,8 @@ public class TokenStream implements AutoCloseable {
 				ch = doAscii( is );
 				break;
 			case '•':
+			case  160: // a non-breaking space, read as one character
+			case 8203: // a zero-width space
 				ch = ' ';
 				break;
 			default:

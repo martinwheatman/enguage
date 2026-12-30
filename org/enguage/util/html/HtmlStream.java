@@ -43,6 +43,19 @@ public class HtmlStream {
 		if (name.matches( "[a-zA-Z-]+")) {
 			if (ts.getString().equals("=")) { // '='
 				value = ts.getString();
+				// single quoted strings are not tokenised (see doSqString),
+				// so read to the closing quote, e.g. data-mw='{"a":"b"}'
+				if (value.startsWith( "'" ) &&
+				    (value.length() == 1 || !value.endsWith( "'" )))
+				{
+					StringBuilder sb = new StringBuilder( value );
+					while (ts.hasNext()) {
+						String s = ts.getString();
+						sb.append( s );
+						if (s.endsWith( "'" )) break;
+					}
+					value = sb.toString();
+				}
 				value = Strings.trim( value, '\'' );
 				value =	Strings.trim( value, '"' );
 			} else
@@ -60,7 +73,22 @@ public class HtmlStream {
 		while (ts.hasNext()) {
 			if (ts.getString().equals( "<" )) {
 				h.name( ts.getString() );
-				if (h.name().equals("/")) {
+				if (h.name().startsWith("!")) {
+					// a comment, <!-- ... -->, or a declaration, <!DOCTYPE ...>:
+					// skip its content, which is not for reading out
+					StringBuilder sb = new StringBuilder();
+					String end = ts.getString();
+					boolean comment = end.startsWith( "-" );
+					while (ts.hasNext() &&
+							!(end.equals( ">" ) &&
+							  (!comment || sb.toString().endsWith( "--" ))))
+					{
+						sb.append( end );
+						end = ts.getString();
+					}
+					h.type( Type.STANDALONE );
+					
+				} else if (h.name().equals("/")) {
 					h.type( Html.Type.END );
 					h.name( ts.getString() );
 					ts.expectLiteral( ">" );
@@ -123,6 +151,7 @@ public class HtmlStream {
 		String nm = html.name();
 		while (n > 0) {
 			html = getHtml(); // move to the next tag
+			if (html.isEmpty()) break; // end of file
 			if (html.name().equals( nm ))
 				n += html.type() == Type.END ? -1 : 1;
 		}
@@ -135,8 +164,9 @@ public class HtmlStream {
 		Strings text = getText();
 		Html    html = getHtml();
 		
-		while (!html.name().equals( name ) ||
-				html.type() != Type.END )
+		while (!html.isEmpty() && // end of file
+				(!html.name().equals( name ) ||
+				 html.type() != Type.END ))
 		{
 			// in case text is broken into sections
 			if (html.name().equals( "br" )) text.add( ";" );
