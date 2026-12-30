@@ -2,10 +2,14 @@ package opt.test;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ListIterator;
 import java.util.Scanner;
 
 import org.enguage.Enguage;
+import org.enguage.signs.semiosis.concepts.Autoload;
 import org.enguage.signs.semiosis.concepts.Concept;
 import org.enguage.util.Strings;
 import org.enguage.util.audit.Audit;
@@ -140,6 +144,26 @@ public class UnitTest {
 		return false;
 	}
 
+	/* Web pages are read from the copies kept in etc/test/wikipedia, so
+	 * the tests need no network and do not change when Wikipedia does.
+	 * Http finds them in its cache, and so does not go to fetch them.
+	 */
+	private static void pinWebPages( String fsys, String location ) {
+		File[] pages = new File( TEST_DIR + location ).listFiles();
+		if (pages != null) {
+			File cache = new File( fsys, location );
+			cache.mkdirs();
+			for (File page : pages)
+				if (page.getName().endsWith( ".html" )) try {
+					Files.copy(
+						page.toPath(),
+						new File( cache, page.getName() ).toPath(),
+						StandardCopyOption.REPLACE_EXISTING
+					);
+				} catch (IOException e) {
+					audit.FATAL( "failed to copy "+ page );
+	}	}		}
+	
 	/*
 	 * Full self-test...
 	 */	
@@ -148,6 +172,7 @@ public class UnitTest {
 		// remove old test data
 		String fsys = UT_LOCATION;
 		Fs.root( fsys );
+		pinWebPages( fsys, "wikipedia" );
 
 		//run test groups
 		Audit.interval(); // reset timer
@@ -156,6 +181,12 @@ public class UnitTest {
 		for (String test : tests) {
 			if (!Fs.destroy( fsys + "/uid" )) // preserve wiki
 				audit.FATAL( "failed to remove old database - "+ fsys );
+			
+			// each group starts afresh: nothing connected, and
+			// nothing left loaded by the group before it
+			Fs.destroy( fsys + "/mcp" );
+			Fs.destroy( fsys + "/rpts/mcp" );
+			Autoload.unloadAll();
 			
 			Audit.title( "TEST: "+ test );
 			

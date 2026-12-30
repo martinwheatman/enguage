@@ -76,6 +76,13 @@ public class Autoload {
 		}
 		return false;
 	}
+	/** unloads everything loaded since startup, e.g. between tests */
+	public static void unloadAll() {
+		Strings names = new Strings();
+		for (Map.Entry<String,Integer> me : autoloaded.entrySet())
+			if (me.getValue() != -1) names.add( me.getKey());
+		for (String name : names) unloadNamed( name );
+	}
 	public static void unloadAged() {
 		Strings repsToRemove = new Strings();
 		
