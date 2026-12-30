@@ -80,7 +80,8 @@ public class Utterance {
 	static Trace trace = new Trace( "utterance" );
 	public  static  Strings  externalise( Strings reply, boolean verbatim ) {
 		trace.in("externalise", "reply="+ reply +", "+ verbatim );
-		reply = Variable.derefOrPop( reply.listIterator());
+		// N.B. variables are dereferenced in Reply, before the answer
+		// is injected, so an answer is not mistaken for a variable name.
 		
 		// outbound and general colloquials
 		if (!verbatim)

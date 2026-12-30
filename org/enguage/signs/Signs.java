@@ -40,11 +40,10 @@ public class Signs extends TreeMap<Integer,Sign> {
 		int c = insertMe.complexity();
 		// Crikey! Descending order to put newest first!
 		// From old C coding!!
-		while (i > -99 && containsKey( c + i )) i--;
-		if (i < 99) // Arbitrary limit...
-			put( c + i, insertMe );
-		else // not tested...
-			audit.error( "failed to find place for sign:" );
+		// Keep looking until a free slot is found: stopping at a limit
+		// silently replaced whichever sign was already in that slot.
+		while (containsKey( c + i )) i--;
+		put( c + i, insertMe );
 		return this;
 	}
 	public  Signs insert( Sign insertMe, String concept ) {

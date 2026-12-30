@@ -12,6 +12,7 @@ import org.enguage.util.Strings;
 import org.enguage.util.Terminator;
 import org.enguage.util.attr.Context;
 import org.enguage.util.audit.Audit;
+import org.enguage.util.objectspace.Variable;
 
 public class Reply {
 
@@ -192,6 +193,11 @@ public class Reply {
 		
 		// .. then we can prepend things to say, e.g. caveats
 		reply = sayOutput().appendAll( reply );		
+		
+		// Dereference variables in the format only: the answer is someone
+		// else's text, e.g. "A key is needed" is not about a variable A.
+		// N.B. before previous(), which keeps this list as the answer goes in.
+		reply = Variable.derefOrPop( reply.listIterator());
 		
 		// finally, remember what we've said...
 		previous( reply );
