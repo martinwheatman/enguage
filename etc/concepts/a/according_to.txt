@@ -72,26 +72,26 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]		Sorry , is that Architectural height or Tip height or Top floor height.
 
 #] when was michael gove born:
-#]		According to wikipedia , michael gove was born on 26 August 1967 ( age 58 ).
+#]		According to wikipedia , michael gove was born on 26 August 1967 ( age 59 ).
 #] What is the founded date of apple inc:
 #]		According to wikipedia , 
 #]			the founded date of apple inc is 
-#]			April 1 , 1976 ( 49 years ago ) , in Los Altos , California , US.
+#]			April 1 , 1976 ( 50 years ago ) , in Los Altos , California , U . S . .
 
 #] When was apple inc founded : 
 #]		i don't understand , when was apple inc founded.
 
 #] When was Rory Stewart born:
 #]		According to wikipedia , 
-#]			Rory Stewart was born on 3 January 1973 ( age 52 ).
+#]			Rory Stewart was born on 3 January 1973 ( age 53 ).
 
 
 #] what is the population of israel:
-#]		sorry , is that 2025 estimate population or
+#]		sorry , is that 2026 estimate population or
 #]			2022 census population or Density population.
-#] 2025 estimate population: 
+#] 2026 estimate population: 
 #]		According to wikipedia ,
-#]			the 2025 estimate of Israel is 10 , 147 , 200 93 rd ).
+#]			the 2026 estimate of Israel is 10 , 147 , 200 ( 93 rd ).
 
 #] get the attribute values:
 #]		According to wikipedia , "Capital and largest city" , 
@@ -99,12 +99,11 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]			"Religion ( 2023 est . )" , "Demonym" , "Government" ,
 #]			"President" ,
 #]			"Prime Minister" ,
-#]			"Knesset Speaker" , 
-#]			"Chief Justice" , "Legislature" , 
+#]			"Legislature" , 
 #]			"Declaration of independence" ,
 #]			"Total" , 
 #]			"Water ( % )" ,
-#]			"2025 estimate" , 
+#]			"2026 estimate" , 
 #]			"2022 census" ,
 #]			"Density" , 
 #]			"Total" ,
@@ -112,6 +111,6 @@ On "according to SOURCE what is the PHRASE-ATTRIBUTE of PHRASE-GROUP from PHRASE
 #]			"Total" ,
 #]			"Per capita" , 
 #]			"Gini ( 2021 )" ,
-#]			"HDI ( 2023 )" , "Currency" , 
+#]			"HDI ( 2025 )" , "Currency" , 
 #]			"Summer ( DST )" ,
 #]			"Calling code" , "ISO 3166 code" , "Internet TLD".

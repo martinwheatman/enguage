@@ -16,9 +16,9 @@ On "who were PHRASE-NAME", who is NAME.
 
 #]	what is prog rock :
 #]		According to wikipedia , Progressive rock ( shortened to prog 
-#]			rock or simply prog ) is a broad genre of rock music that 
-#]			primarily developed in the United Kingdom through the 
-#]			mid minus to late 1960 s , peaking in the early to mid-1970s.
+#]			rock and prog ) is a broad genre of rock music that 
+#]			primarily developed in the United States and United Kingdom
+#]			through the mid to late 1960 s.
 
 #]	who is science publishing group:
 #] 		According to wikipedia ,
@@ -28,8 +28,8 @@ On "who were PHRASE-NAME", who is NAME.
 
 #]	who is barack obama:
 #]		According to wikipedia , Barack Hussein Obama II 
-#]			( born August 4 , 1961 ) is an American politician 
-#]			who served as the 44 th president of the United States from 
+#]			( born August 4 , 1961 ) is an American retired politician 
+#]			who was the 44 th president of the United States from 
 #]			2009 to 2017.
 
 
@@ -38,9 +38,9 @@ On "who were PHRASE-NAME", who is NAME.
 ##
 
 #]	who is charles morris:
-#]		sorry, are you looking for musicians , soldiers , 
+#]		sorry, are you looking for military , 
 #]			politicians , scientists and academics , sportsmen ,
-#]			writers , or fictional characters.
+#]			writers , or others.
 
 #]	scientists and academics: 
 #]		sorry , are you referring to

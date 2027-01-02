@@ -9,7 +9,7 @@ On "read line LINE from FILE":
 	reply "ok, ...".
 	
 #] read line 3 from README.md:  
-#] 		ok , Enguage is an underscore Turing Complete underscore speech interpreter; .
+#] 		ok , Enguage is an underscore Turing Complete underscore speech interpreter , .
 
 #] read file nonExistent.txt:
 #]		sorry , i can't read nonExistent.txt .

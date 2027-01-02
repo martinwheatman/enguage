@@ -24,6 +24,11 @@ public class Http implements AutoCloseable {
 	private static final Audit audit = new Audit(NAME);
 	private static final Trace trace = new Trace(NAME);
 	
+	// Sites such as Wikipedia refuse (403) a library's default user agent,
+	// e.g. "Java/1.8.0": they ask for a client name and a point of contact.
+	private static final String USER_AGENT =
+			"Enguage/1.0 (https://github.com/martinwheatman/enguage)";
+
 	private HttpURLConnection connection;
 	private HttpURLConnection connection() {return connection;}
 
@@ -35,6 +40,7 @@ public class Http implements AutoCloseable {
 			// Open a connection to the URL
 			connection = (HttpURLConnection) u.openConnection();
 			connection.setRequestMethod("GET");
+			connection.setRequestProperty( "User-Agent", USER_AGENT );
 			
 		} catch (IOException e) {
 			e.printStackTrace();

@@ -26,9 +26,9 @@ On "where did PHRASE-PERSON die":
 
 
 #]	Where did Nelson Mandela die:
-#]		According to Wikipedia, Nelson Mandela died in Johannesburg , South Africa.
+#]		According to Wikipedia, Nelson Mandela died in Johannesburg , Gauteng , South Africa.
 #]	Where was he born:
-#]		According to Wikipedia, Nelson Mandela was born in Mvezo , South Africa.
+#]		According to Wikipedia, Nelson Mandela was born in Mvezo , Transkei , South Africa.
 
 #]	Where was Barack Obama born:
 #]		According to Wikipedia, Barack Obama was born in Honolulu , Hawaii , U . S . .

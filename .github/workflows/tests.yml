@@ -22,8 +22,9 @@ jobs:
       - name: Run each test group
         run: |
           export PATH="$PATH:$PWD/sbin"
-          # These groups need live Wikipedia, MariaDB or SAP: not run here.
-          SKIP=" disambiguation imply,implied how database~ according_to where web_page who when business_partners extract get_the "
+          # These groups need MariaDB or SAP: not run here.  The Wikipedia
+          # groups do run: they read the pages kept in etc/test/wikipedia.
+          SKIP=" database~ business_partners "
           log=$(mktemp)
           failed=0
           for f in etc/test/*.txt etc/concepts/*/*.txt; do basename "$f" .txt; done | sort -u > groups.list

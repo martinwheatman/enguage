@@ -15,9 +15,9 @@ On "list the PHRASE-LIST_NAME from the PHRASE-NAME disambiguation page":
 #] is this a wikipedia disambiguation page: yes, it is.
 
 #] get the wikitext for charles morris:
-#] 		sorry , are you looking for Musicians , Soldiers , 
+#] 		sorry , are you looking for Military , 
 #]			Politicians , Scientists and academics , 
-#]			Sportsmen , Writers , or Fictional characters.
+#]			Sportsmen , Writers , or Others.
 
 #] academics : 
 #]		sorry , are you referring to 

@@ -18,7 +18,7 @@ On "how high is PHRASE-OBJECT":
 #]		According to Wikipedia, Queen Elizabeth the second died on 8 September 2022 ( aged 96 ).
 
 #]	How old is Tom Cruise:
-#]		According to Wikipedia, Tom Cruise was born on July 3 , 1962 ( age 63 ).
+#]		According to Wikipedia, Tom Cruise was born on July 3 , 1962 ( age 64 ).
 	
 #]	How high is the Eiffel Tower :
 #]		Sorry , did you mean Architectural height or Tip height or Top floor height.
