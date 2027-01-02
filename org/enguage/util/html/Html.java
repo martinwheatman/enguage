@@ -20,9 +20,9 @@ public class Html {
 	public  String name() {return name;}
 	public  Html   name( String nm ) {name = nm; return this;}
 	
-	private Attributes attributes = new Attributes();
-	public  Attributes attributes() {return attributes;}
-	public  Html add( Attribute a ) {attributes.add( a ); return this;}
+	private final Attributes attributes = new Attributes();
+	public        Attributes attributes() {return attributes;}
+	public        Html add( Attribute a ) {attributes.add( a ); return this;}
 	
 	public  boolean isEmpty() {return name.equals("");}
 	

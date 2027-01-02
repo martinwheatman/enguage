@@ -167,45 +167,39 @@ public class Reply {
 		audit.out( format );
 		return format;
 	}
-	
-	public Strings toReferent( Strings said ) {
-
-		Strings reply = format.format(); // don't alter format ;-)
-		
-		audit.in( "toRef", "[(Reply)"+ this +"]");
-		
-		if (reply.isEmpty()) { // on: run hook
-			reply.append( answer() );
+	private Strings prepareFormat() {
+		Strings fmt = format.format();
+		if (fmt.isEmpty()) { // on: run hook
+			fmt.append( answer() );
 			
 		} else { 
 			if (Utterance.understoodIs( type() != Felicity.Type.DNU )) {
 				// used in disambiguation ordering! >:-O
 				if (!repeated())
-					previous( reply );
+					previous( fmt );
 				
 			} else
 				toDnu( Utterance.previous() );
 		}
 
 		// "According to Wikipedia", ...  (set in config.xml)
-		// If we've used up a source, attribute it!
-		reply = Attribution.attributeSource( reply );
+		// If we've used a source, attribute it!
+		fmt = Attribution.attributeSource( fmt );
 		
 		// .. then we can prepend things to say, e.g. caveats
-		reply = sayOutput().appendAll( reply );		
+		fmt = sayOutput().appendAll( fmt );		
 		
-		// Dereference variables in the format only: the answer is someone
-		// else's text, e.g. "A key is needed" is not about a variable A.
-		// N.B. before previous(), which keeps this list as the answer goes in.
-		reply = Variable.derefOrPop( reply.listIterator());
+		fmt = Variable.derefOrPop( fmt.listIterator());
+		return fmt;
+	}
+	public Strings toReferent( Strings said ) {
+		Strings reply = prepareFormat(); // don't alter format ;-)
+		audit.in( "toRef", "[(Reply)"+ this +"]");
 		
 		// finally, remember what we've said...
 		previous( reply );
 		
-		/* ********************************************************************
-		 * new strings (below): with, as before, 
-		 *                      without breaks formatting of run output.
-		 */
+		// finally, remember what we've said...
 		reply = injectAnswer( reply,  answer(), said );
 		
 		reply = Utterance.externalise( reply, isVerbatim() );

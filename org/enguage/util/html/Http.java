@@ -26,29 +26,26 @@ public class Http implements AutoCloseable {
 	
 	// Sites such as Wikipedia refuse (403) a library's default user agent,
 	// e.g. "Java/1.8.0": they ask for a client name and a point of contact.
+	
 	private static final String USER_AGENT =
-			"Enguage/1.0 (https://github.com/martinwheatman/enguage)";
-
+			"[bitbucket|github]/martinwheatman/enguage, see: https://www.youtube.com/shorts/HzIdrghF7bM";
+	
 	private HttpURLConnection connection;
 	private HttpURLConnection connection() {return connection;}
 
 	public Http( String url ) {
 		try {
-			// Create a URL object with the target endpoint
 			URL u = new URL( url );
-	
-			// Open a connection to the URL
 			connection = (HttpURLConnection) u.openConnection();
-			connection.setRequestMethod("GET");
+			connection.setRequestMethod( "GET" );
 			connection.setRequestProperty( "User-Agent", USER_AGENT );
 			
 		} catch (IOException e) {
-			e.printStackTrace();
+			//
 	}	}
 	
-	public void close() {
-		connection().disconnect();
-	}
+	public void close() {connection().disconnect();}
+	
 	// ************************************************************************
 	
 	public int responseCode() throws IOException {
@@ -56,16 +53,18 @@ public class Http implements AutoCloseable {
 	}
 	public String response() {
 		StringBuilder response = new StringBuilder();
-		// Read the response
+		
 		try (BufferedReader reader = new BufferedReader(
 				new InputStreamReader( connection.getInputStream() )))
 		{
 			String line;
-			while (null != (line = reader.readLine()))
-				response.append( line+"\n" );
+			while (null != (line = reader.readLine())) {
+				response.append( line );
+				response.append( "\n" );
+			}
 			
 		} catch (IOException e) {
-			e.printStackTrace();
+			return Felicity.notOkay( "an error has occurred in 'response': "+ e ).toString();
 		}
 		return response.toString();
 	}
@@ -80,8 +79,7 @@ public class Http implements AutoCloseable {
 				String[] config = spec.split( ":" );
 				if (config.length == 2 ) // [ "locn", "url.com/query?x=" ]
 					sourceLoc.put( config[ 0 ], PROTOCOL+config[ 1 ]);
-			}
-	}
+	}		}
 	
 	// =====================================
 	private static Strings doGet( Strings cmds, String location, String url ) {
@@ -116,7 +114,6 @@ public class Http implements AutoCloseable {
 				
 			} catch (IOException e) {
 				rc = Felicity.notOkay( "an exception has been generated: "+ e );
-				e.printStackTrace();
 			}
 		return rc;
 	}

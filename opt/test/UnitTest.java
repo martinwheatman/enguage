@@ -140,7 +140,9 @@ public class UnitTest {
 			}	}	}
 			return true;
 		} catch (FileNotFoundException ignore) {/*ignore*/}
-		catch ( UnitTestException     ignoreme) { Audit.log("\n'Exit' called: goodbye!");}
+		catch ( UnitTestException     ignoreme) {
+			Audit.log("\n'Exit' called: goodbye!");
+		}
 		return false;
 	}
 
