@@ -187,8 +187,11 @@ public class Auth {
 		listener.setSoTimeout( 300000 ); // five minutes to sign in
 		progress.put( server, "waiting" );
 		Thread t = new Thread( new Runnable() { public void run() {
-			try (ServerSocket l = listener; Socket s = l.accept()) {
-				String line = new Scanner( s.getInputStream(), "UTF-8" ).nextLine(); // GET /callback?code=..&state=.. HTTP/1.1
+			try (ServerSocket l = listener; 
+				 Socket s = l.accept();
+				 Scanner scanner = new Scanner( s.getInputStream(), "UTF-8" ))
+			{
+				String line = scanner.nextLine(); // GET /callback?code=..&state=.. HTTP/1.1
 				String query = line.contains( "?" ) ? line.substring( line.indexOf( '?' ) + 1 ).split( " " )[ 0 ] : "";
 				String code = "", got = "", error = "";
 				for (String kv : query.split( "&" )) {

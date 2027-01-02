@@ -43,19 +43,6 @@ public class HtmlStream {
 		if (name.matches( "[a-zA-Z-]+")) {
 			if (ts.getString().equals("=")) { // '='
 				value = ts.getString();
-				// single quoted strings are not tokenised (see doSqString),
-				// so read to the closing quote, e.g. data-mw='{"a":"b"}'
-				if (value.startsWith( "'" ) &&
-				    (value.length() == 1 || !value.endsWith( "'" )))
-				{
-					StringBuilder sb = new StringBuilder( value );
-					while (ts.hasNext()) {
-						String s = ts.getString();
-						sb.append( s );
-						if (s.endsWith( "'" )) break;
-					}
-					value = sb.toString();
-				}
 				value = Strings.trim( value, '\'' );
 				value =	Strings.trim( value, '"' );
 			} else

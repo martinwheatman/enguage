@@ -96,7 +96,7 @@ public class Signs extends TreeMap<Integer,Sign> {
 	// used to save the positions of signs to ignore - now keys of signs to ignore
 	// think: might different matches have the same complexity? See: "no, this is a test"
 	private final ArrayList<Integer> ignore = new ArrayList<>();
-	public        List<Integer> ignore() {return ignore;}
+	public             List<Integer> ignore() {return ignore;}
 	public  void               ignore( int i ) {
 		audit.debug("Ignoring: "+ i );
 		ignore.add( i );

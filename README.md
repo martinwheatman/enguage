@@ -1,20 +1,23 @@
-# Deterministic AI
+# Enguage: Deterministic AI
 
-Enguage is a _Turing Complete_ speech interpreter,
-so you can compute _ideas_ with _ideas_.
-It works because there is a deterministic model of language,
+Enguage is a  _Turing Complete_  speech interpreter,
+so you can compute with _ideas_.
+It implements a deterministic model of language,
 [Speech Act theory](https://en.wikipedia.org/wiki/Speech_act), devised by the
 [Ordinary Language Philosophy](https://en.wikipedia.org/wiki/Ordinary_language_philosophy)
 at Oxford, in the 1950s.
-This echoes the computational model specified by Alan Turing in 1936.
+This echoes
+[Alan Turing's computational model of 1936](https://en.wikipedia.org/wiki/Turing_machine).
 
 [Enguage Installation](doc/install.md)
 
-However, 'Deterministic AI' seems a contradiction in terms: is it mere BS?
+The phrase  _Deterministic AI_ , however, seems a contradiction in terms?
 AI, when considering language,
-generally means generative text spewing from large language models (LLMs).
-This works on compute-intensive probabilistic technology, and probability ≠ determinism.
-Then, how can AI be deterministic?
+generally means generative text spewing from large language models (LLMs) which
+work on compute-intensive probabilistic technology.
+Then, how can AI be deterministic, when probability ≠ determinism?
+Turning up the power seems to be the theory.
+
 The term _Artificial Intelligence_ has been used since the 1950s;
 however, the contention here is that it is an umbrella term for several techniques; it is too vague.
 We must seek an objective definition.
@@ -69,8 +72,8 @@ each utterance is its own machine code instruction.
 For example, a [factorial function](etc/rpts/maths/the-of-is-%2Bwhat_is_the-.txt) 
 can be represented through (meta-)speech by specifying:
 
-- "The factorial of 1 is 1.", and,
-- "The factorial of N is N times the factorial of N minus 1."
+- "The factorial of 1 is 1", and,
+- "The factorial of N is N times the factorial of N minus 1".
 
 When asked, "what is the factorial of 6?",
 Enguage will choose the most appropriate of these recursing and halting interpretations;

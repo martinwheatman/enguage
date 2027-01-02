@@ -76,13 +76,6 @@ public class Autoload {
 		}
 		return false;
 	}
-	/** unloads everything loaded since startup, e.g. between tests */
-	public static void unloadAll() {
-		Strings names = new Strings();
-		for (Map.Entry<String,Integer> me : autoloaded.entrySet())
-			if (me.getValue() != -1) names.add( me.getKey());
-		for (String name : names) unloadNamed( name );
-	}
 	public static void unloadAged() {
 		Strings repsToRemove = new Strings();
 		
@@ -97,12 +90,19 @@ public class Autoload {
 				if (age > ttl)
 					repsToRemove.add( repertoire );
 				else
-					autoloaded.put( repertoire, ++age );
+					autoloaded.put( repertoire, age+1 );
 		}	}
 		
 		// then, do the removals...
 		Iterator<String> ri = repsToRemove.iterator();
 		while (ri.hasNext()) unloadNamed( ri.next() );
+	}
+	
+	public static void unloadAll() { // reset before each unit test.
+		Strings names = new Strings();
+		for (Map.Entry<String,Integer> me : autoloaded.entrySet())
+			if (me.getValue() != -1) names.add( me.getKey());
+		for (String name : names) unloadNamed( name );
 	}
 	
 	public static Strings loaded() {

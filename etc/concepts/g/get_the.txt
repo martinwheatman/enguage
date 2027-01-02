@@ -29,7 +29,9 @@ On "get the attribute values":
 #]		Ok, got the queen elizabeth the second web page from wikipedia.
 
 #]	get the attribute values:
-#]		According to wikipedia , "Reign" , "Coronation" , "Predecessor" , "Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue" , "Father" , "Mother" , "Religion" , "Signature".
+#]		According to wikipedia , "Reign" , "Coronation" , "Predecessor" , 
+#]			"Successor" , "Born" , "Died" , "Burial" , "Spouse" , "Issue" , 
+#]			"Father" , "Mother" , "Religion" , "Signature".
 #]	extract the born date of queen elizabeth the second :
 #]		According to wikipedia , the born date
 #]			of queen elizabeth the second
